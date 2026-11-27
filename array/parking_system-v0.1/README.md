@@ -6,70 +6,23 @@ Parking management for entrance, exit and payment.
 
 A web system for a multi level parking facility. An attendant issues a ticket at the entrance and the system assigns a slot that matches the vehicle type. Payment is taken at the exit and the slot is released. Managers set up levels, areas, slots and rates, and read income reports. Admins manage staff accounts.
 
-What it covers:
+The roles are admin, manager and attendant, and they are enforced by the backend. Vehicle types carry their own rates: car, motorcycle, tricycle, van and truck, and more can be added. The levels hold areas per vehicle type, and a slot is available, occupied or not accessible when it is temporarily unusable, with the reason kept on it.
 
-- Roles: admin, manager, attendant, enforced by the backend.
-- Vehicle types with their own rates: car, motorcycle, tricycle, van, truck. More can be added.
-- Levels with areas per vehicle type. Slots are available, occupied or not accessible (temporarily unusable, with a reason).
-- Ticket at entrance with plate, vehicle type, driver, contact and notes. One active ticket per plate.
-- Payment at exit by cash, card or e-wallet. Lost ticket fee supported. Receipt with change.
-- Income per floor, per vehicle type, per payment method and per attendant, plus total income, for any date range.
-- Activity log of logins, tickets, payments, slot changes and account changes.
+A ticket is issued at the entrance with the plate, the vehicle type, the driver, the contact and the notes, and one active ticket is allowed per plate. The payment is taken at the exit by cash, card or e-wallet, the lost ticket fee is supported and the receipt shows the change. The income reports cover each floor, each vehicle type, each payment method and each attendant, plus the total, for any date range. The activity log keeps the logins, the tickets, the payments, the slot changes and the account changes.
 
-Stack: Next.js, React, TypeScript, Express, SQLite (`node:sqlite`, Node 22.13 or newer).
-
-## Installation
-
-```
-cd backend
-npm install
-cp .env.example .env
-```
-
-Set `JWT_SECRET` in `.env` to a random string of 32 or more characters. Set `SEED_ADMIN_PASSWORD` to choose the first admin password. If it is empty, a random password is printed once on the first start.
-
-```
-cd frontend
-npm install
-cp .env.example .env
-```
-
-## Usage
-
-```
-cd backend && npm run dev
-cd frontend && npm run dev
-```
-
-- Frontend: `http://<device ip>:3000`
-- Backend: `http://<device ip>:4000`
-
-Both servers listen on `0.0.0.0`. The backend allows every origin with credentials. The frontend proxies `/api` to the backend, so browsers on other devices only need port 3000. `API_TARGET` is read at build time for `next build`.
-
-First login: username `admin` and the password from the seed step. Change it from Profile.
-
-| Role | Access |
-| --- | --- |
-| attendant | dashboard, entrance, exit, tickets, own payments |
-| manager | attendant access, parking setup, rates, reports, activity |
-| admin | manager access, users |
-
-Production: put both behind HTTPS. The session cookie is HttpOnly and SameSite Lax, and gets the Secure flag on HTTPS requests.
-
-## Shared Resources
-
-- Frontend components: `frontend/src/components/common/`
-- Tokens and theme: `frontend/src/styles/tokens.css`
-- Text and number helpers: `frontend/src/shared/utils/format_text.ts`, `formatters.ts`
-- Api service and data hook: `frontend/src/services/api_service.ts`, `frontend/src/shared/hooks/use_async_data.ts`
-- Roles and fee rules: `backend/src/shared/constants/user_roles.ts`, `backend/src/shared/utils/fee_utils.ts`
-- Schema and seed: `backend/src/infrastructure/database/`
+The frontend runs on port 3000 and the backend on 4000, and both listen on all interfaces. The frontend proxies the api to the backend, so browsers on other devices need port 3000 only. The session cookie is HttpOnly and SameSite Lax, and it gets the Secure flag over HTTPS. The backend is Node and Express with TypeScript over SQLite through the built in node:sqlite module, and the frontend is Next.js with React and TypeScript.
 
 ## Credits
 
-Author: arkeos-kzenon
-Published: 2026-11-27
+- Author: ryzkeos
+- Published: November 27, 2026
+- Built with: Next.js, React, TypeScript, Express, SQLite, Zod
 
-## Version History
+## Version history
 
-- v0.1: first version with roles, tickets, payments, slot monitoring, rates, reports and activity log.
+### v0.1 (2026-11-27)
+
+- Added the roles for the admin, the manager and the attendant.
+- Added the vehicle types with their own rates, the levels with the areas, and the slot states.
+- Added the entrance ticket, the exit payment, the lost ticket fee and the receipt.
+- Added the income reports, the activity log and the staff accounts.
