@@ -3,8 +3,8 @@ import { defineConfig } from 'vite';
 
 const api_target = process.env.API_PROXY_TARGET ?? 'http://127.0.0.1:4006';
 const proxy = {
-  '/api': { target: api_target, changeOrigin: false },
-  '/uploads': { target: api_target, changeOrigin: false },
+  '/api': { target: api_target, changeOrigin: true },
+  '/uploads': { target: api_target, changeOrigin: true },
 };
 
 export default defineConfig({
