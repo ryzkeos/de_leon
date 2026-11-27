@@ -18,3 +18,4 @@ backend/data/*.tmp
 .vscode/
 .idea/
 backend/data/uploads/
+.vite/
