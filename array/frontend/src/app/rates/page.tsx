@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { RoleGuard } from "@/components/auth/role_guard";
 import { Button } from "@/components/common/button";
+import { CheckboxField } from "@/components/common/checkbox_field";
 import { DataBoundary } from "@/components/common/data_boundary";
 import { IconButton } from "@/components/common/icon_button";
 import { Modal } from "@/components/common/modal";
@@ -77,9 +78,7 @@ function RateForm({ editing, on_close, on_saved }: { editing: VehicleType | null
         <TextField label="Daily Maximum (PHP)" type="number" step="0.01" value={draft.daily} onChange={set("daily")} error={errors.daily_max_cents} />
         <TextField label="Lost Ticket Fee (PHP)" type="number" step="0.01" value={draft.lost} onChange={set("lost")} error={errors.lost_ticket_fee_cents} />
       </div>
-      <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", minHeight: "var(--touch_target)" }}>
-        <input type="checkbox" checked={draft.is_active} onChange={(e) => set_draft((d) => ({ ...d, is_active: e.target.checked }))} /> Active
-      </label>
+      <CheckboxField label="Active" checked={draft.is_active} onChange={(checked) => set_draft((d) => ({ ...d, is_active: checked }))} />
     </Modal>
   );
 }

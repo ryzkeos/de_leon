@@ -1,69 +1,63 @@
 "use client";
+import { useMemo, useState } from "react";
 import { RoleGuard } from "@/components/auth/role_guard";
+import { Button } from "@/components/common/button";
 import { DataBoundary } from "@/components/common/data_boundary";
 import { PageHead } from "@/components/common/page_head";
-import { ResponsiveLabel } from "@/components/common/responsive_label";
-import { SectionHead } from "@/components/common/section_head";
 import { StatCard } from "@/components/common/stat_card";
+import { StatusTag } from "@/components/common/status_tag";
+import { BlockedSlotDialog } from "@/components/parking/blocked_slot_dialog";
+import { SlotBoard } from "@/components/parking/slot_board";
+import { SlotEntranceDialog } from "@/components/parking/slot_entrance_dialog";
+import { SlotExitDialog } from "@/components/parking/slot_exit_dialog";
+import { api_data, query_string } from "@/services/api_service";
 import { use_async_data } from "@/shared/hooks/use_async_data";
-import { api, api_data, query_string } from "@/services/api_service";
 import { format_money, format_number, start_of_day_iso } from "@/shared/utils/formatters";
 import { use_auth } from "@/state/auth_context";
-import type { IncomeReport, LevelSummary, Overview, Paged, Ticket } from "@/types/api";
+import type { Board, BoardArea, BoardLevel, BoardSlot, IncomeReport } from "@/types/api";
 
-function Meter({ level }: { level: { total: number; occupied: number; inaccessible: number } }) {
-  const total = Math.max(level.total, 1);
-  return (
-    <div className="meter" role="img" aria-label={`${level.occupied} occupied, ${level.inaccessible} not accessible, of ${level.total} slots`}>
-      <span className="meter_part meter_occupied" style={{ width: `${(level.occupied / total) * 100}%` }} />
-      <span className="meter_part meter_inaccessible" style={{ width: `${(level.inaccessible / total) * 100}%` }} />
-    </div>
-  );
-}
-
-function LevelCard({ level }: { level: LevelSummary }) {
-  return (
-    <section className="card" aria-label={level.name}>
-      <SectionHead title={level.name} note={level.is_active ? `${format_number(level.available)} Available` : "Closed"} />
-      <Meter level={level} />
-      <ul className="plain_list">
-        {level.areas.map((area) => (
-          <li key={area.id} className="area_row">
-            <span title={`${area.name} (${area.vehicle_type_name})`}>{area.name}</span>
-            <span className="muted" title={`${area.available} free, ${area.occupied} used, ${area.inaccessible} not accessible`}><ResponsiveLabel long={`${format_number(area.available)} Free, ${format_number(area.occupied)} Used, ${format_number(area.inaccessible)} Blocked`} short={`${format_number(area.available)} Free`} /></span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
+interface Pick { slot: BoardSlot; area: BoardArea; level: BoardLevel }
 
 function Dashboard() {
   const { user } = use_auth();
   const is_manager = user?.role !== "attendant";
-  const overview = use_async_data((signal) => api_data<Overview>("/parking/overview", { signal }), []);
-  const active = use_async_data(async (signal) => (await api<Paged<Ticket>>("/tickets" + query_string({ status: "active", page_size: 1 }), { signal })).meta.total, []);
+  const board = use_async_data((signal) => api_data<Board>("/parking/board", { signal }), []);
   const income = use_async_data(
     (signal) => (is_manager ? api_data<IncomeReport>("/reports/income" + query_string({ from: start_of_day_iso(new Date().toLocaleDateString("en-CA")) }), { signal }) : Promise.resolve(null)),
     [is_manager],
   );
-  const totals = overview.data?.totals;
+  const [pick, set_pick] = useState<Pick | null>(null);
+
+  const totals = useMemo(() => {
+    const result = { total: 0, available: 0, occupied: 0, inaccessible: 0 };
+    board.data?.levels.forEach((l) => l.areas.forEach((a) => a.slots.forEach((s) => { result.total += 1; result[s.status] += 1; })));
+    return result;
+  }, [board.data]);
+
+  const refresh = () => { board.reload(); income.reload(); };
+  const close = () => set_pick(null);
+
   return (
     <>
-      <PageHead title="Dashboard" subtitle="Live view of every level and area." />
-      <DataBoundary status={overview.status} error={overview.error} onRetry={overview.reload} is_empty={!overview.data?.levels.length} empty_title="No Levels Yet" empty_body="Ask a manager to add levels and areas." skeleton_lines={4}>
+      <PageHead title="Dashboard" subtitle="Tap a free slot to issue a ticket. Tap an occupied slot to take payment." actions={<Button icon="refresh" onClick={refresh}>Refresh</Button>} />
+      <DataBoundary status={board.status} error={board.error} onRetry={board.reload} is_empty={!board.data?.levels.length} empty_title="No Levels Yet" empty_body="Ask a manager to add levels, areas and slots." skeleton_lines={5}>
         <div className="stat_grid">
-          <StatCard label="Total Slots" value={format_number(totals?.total)} />
-          <StatCard label="Available" value={format_number(totals?.available)} tone="success" />
-          <StatCard label="Occupied" value={format_number(totals?.occupied)} tone="info" />
-          <StatCard label="Not Accessible" value={format_number(totals?.inaccessible)} tone="warning" />
-          <StatCard label="Active Tickets" value={format_number(active.data)} />
+          <StatCard label="Total Slots" value={format_number(totals.total)} />
+          <StatCard label="Available" value={format_number(totals.available)} tone="success" />
+          <StatCard label="Occupied" value={format_number(totals.occupied)} tone="info" />
+          <StatCard label="Not Accessible" value={format_number(totals.inaccessible)} tone="warning" />
           {is_manager && <StatCard label="Income Today" value={format_money(income.data?.total_cents)} tone="success" />}
         </div>
-        <div className="card_grid">
-          {overview.data?.levels.map((level) => <LevelCard key={level.id} level={level} />)}
+        <div className="legend" aria-label="Slot Status Legend">
+          <StatusTag status="available" />
+          <StatusTag status="occupied" />
+          <StatusTag status="inaccessible" />
         </div>
+        <SlotBoard levels={board.data?.levels ?? []} onPick={(slot, area, level) => set_pick({ slot, area, level })} />
       </DataBoundary>
+      {pick?.slot.status === "available" && <SlotEntranceDialog {...pick} onClose={close} onChanged={refresh} />}
+      {pick?.slot.status === "occupied" && <SlotExitDialog slot={pick.slot} onClose={close} onChanged={refresh} />}
+      {pick?.slot.status === "inaccessible" && <BlockedSlotDialog {...pick} onClose={close} onChanged={refresh} />}
     </>
   );
 }
