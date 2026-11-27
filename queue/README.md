@@ -1,0 +1,30 @@
+# Event Queue
+
+Register, finish, and claim without standing in line.
+
+## About
+
+Event Queue runs the line for events such as marathons. Admins create events, decide how many booths each event gets from one shared pool, and open registration. Participants sign up, get a ticket number, finish registration and join on the day. When they finish, their number is queued to a booth. Staff call the next number, mark it claimed, and the ticket leaves the queue. Expired, cancelled, skipped or removed tickets also leave the queue list. A public board shows who is being served on any device.
+
+The roles are admin, staff and participant, and they are enforced by the backend. The admin owns the events, the booths, the users and the settings. The staff check in, finish and call the tickets at their booth. The participant registers and tracks a ticket.
+
+A ticket moves through issued, registered, joined, finished and claimed, and it can also end as expired or cancelled. The booths come from one shared pool, so the admin sets the total number of booths once and then assigns them per event. The public board polls the queue, so a screen in the venue stays current without a refresh.
+
+The backend listens on port 4000 over a local SQLite file that is created on the first start, and the frontend listens on port 3000 and proxies the api to the backend. Both listen on all interfaces and the backend accepts any cors origin, so another device on the network opens the app at the computer address. The session cookies are HttpOnly and SameSite lax, and they get the Secure flag when the request is https. The seed script creates the admin from the seed admin email and a strong password.
+
+The shared resources follow the same split as the other systems: the backend keeps the domain constants, the row types, the zod helpers, the lookups, the activity log writer, the session middleware and the error shape in shared and core folders, and the frontend keeps the common components, the navigation and layouts, the formatters, the async data hook, the api client and the design tokens in shared folders.
+
+## Credits
+
+- Author: ryzkeos
+- Published: November 27, 2026
+- Built with: React, TypeScript, Vite, Node.js, Express, SQLite, Zod
+
+## Version history
+
+### v0.1 (2026-11-27)
+
+- Added the events, the shared booth pool, the registration and the ticket flow.
+- Added the roles for the admin, the staff and the participant.
+- Added the public queue board and the activity log.
+- Added the shared components, the design tokens and the light and dark themes.

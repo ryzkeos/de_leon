@@ -18,16 +18,23 @@ export function CoverCanvas() {
     const draw = (time: number) => {
       context.clearRect(0, 0, width, height);
       context.drawImage(texture, 0, 0, width, height);
-      context.fillStyle = '#d8d8e4';
-      const count = Math.max(12, Math.floor(width / 32));
-      const slot = width / count;
-      const bar_width = slot * 0.55;
-      for (let index = 0; index < count; index += 1) {
-        const wave = Math.abs(Math.sin(time / 800 + index * 0.55) * Math.sin(time / 2100 + index * 0.21));
-        const bar_height = height * (0.1 + 0.3 * wave);
-        context.globalAlpha = 0.05 + 0.16 * wave;
-        context.fillRect(index * slot + (slot - bar_width) / 2, height - bar_height, bar_width, bar_height);
+      const period = 4200;
+      const trail = 14;
+      for (let step = trail; step >= 0; step -= 1) {
+        const progress = (((time - step * 26) % period) + period) % period / period;
+        const x = width * (0.06 + 0.88 * progress);
+        const bounce = Math.abs(Math.sin(progress * Math.PI * 3));
+        const y = height * 0.82 - height * 0.5 * bounce * (1 - progress * 0.35);
+        const radius = Math.max(4, Math.min(width, height) * 0.018) * (1 - step / (trail * 1.6));
+        context.globalAlpha = step === 0 ? 1 : 0.32 * (1 - step / trail);
+        context.fillStyle = '#c8ff2e';
+        context.beginPath();
+        context.arc(x, y, radius, 0, Math.PI * 2);
+        context.fill();
       }
+      context.globalAlpha = 0.18;
+      context.fillStyle = '#000';
+      context.fillRect(0, height * 0.84, width, 2);
       context.globalAlpha = 1;
     };
 

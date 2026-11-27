@@ -202,7 +202,7 @@ textarea {
   top: 0;
   z-index: 20;
   border-bottom: 1px solid var(--border);
-  background: rgba(4, 4, 6, 0.68);
+  background: rgba(5, 16, 11, 0.78);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
 }
@@ -1106,8 +1106,8 @@ textarea {
   height: 100vh;
   height: 100dvh;
   overflow: hidden;
-  background: #060608;
-  color: #f2f2f5;
+  background: #06110c;
+  color: #eefaf3;
 }
 
 .cover_canvas {
@@ -1137,7 +1137,7 @@ textarea {
 
 .cover_tagline {
   max-width: 32rem;
-  color: #a9a9b5;
+  color: #a8c7b6;
   font-size: var(--text_lg);
 }
 
@@ -2060,4 +2060,205 @@ a.stack_nav_button:hover {
 
 .standings_table {
   min-width: 36rem;
+}
+
+/* stadium night identity */
+h1,
+h2,
+.app_title,
+.section_title,
+.cover_title,
+.modal_title,
+.card_placeholder,
+.player_number,
+.match_score,
+.stack_chip {
+  font-family: var(--font_display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.app_title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space_2);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 800;
+}
+
+.app_title::before {
+  content: '';
+  width: 0.55rem;
+  height: 1.5rem;
+  background: var(--accent);
+  transform: skewX(-18deg);
+}
+
+.cover_title {
+  font-size: var(--text_hero);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 0.92;
+  letter-spacing: 0.01em;
+}
+
+.cover_title::after {
+  content: '';
+  display: block;
+  width: 40%;
+  height: 0.35rem;
+  margin: var(--space_4) auto 0;
+  background: var(--accent);
+  transform: skewX(-28deg);
+}
+
+.cover_tagline {
+  letter-spacing: 0.04em;
+}
+
+.page_head h1 {
+  font-size: clamp(2rem, 1.2rem + 4vw, 3.5rem);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.section_title {
+  display: flex;
+  align-items: center;
+  gap: var(--space_3);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+}
+
+.section_title::before {
+  content: '';
+  width: 0.4rem;
+  height: 1.4rem;
+  background: var(--accent);
+  transform: skewX(-18deg);
+}
+
+.button {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.entity_card {
+  overflow: hidden;
+  border-top: 3px solid var(--accent);
+  background: linear-gradient(160deg, rgba(200, 255, 46, 0.06), transparent 40%), var(--bg_surface);
+}
+
+.entity_card:hover {
+  box-shadow: 0 0 0 1px var(--accent), 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.card_media {
+  aspect-ratio: 4 / 3;
+  background: repeating-linear-gradient(135deg, rgba(200, 255, 46, 0.1) 0 12px, rgba(200, 255, 46, 0.03) 12px 24px);
+}
+
+.card_placeholder {
+  font-size: 3rem;
+  font-style: italic;
+  font-weight: 800;
+}
+
+.player_row {
+  grid-template-columns: 3.25rem auto minmax(0, 1fr) auto;
+}
+
+.player_number {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--accent);
+  border-radius: var(--radius_sm);
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.match_row {
+  background: linear-gradient(90deg, rgba(200, 255, 46, 0.05), transparent 30%);
+}
+
+.match_score {
+  padding: 0.2rem 0.75rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius_sm);
+  background: #030a06;
+  color: var(--accent);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.badge {
+  border-radius: var(--radius_sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.data_table th {
+  color: var(--accent);
+  font-family: var(--font_display);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.standings_table tbody tr:first-child {
+  background: rgba(200, 255, 46, 0.1);
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
+.standings_table tbody tr:first-child td:first-child {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.info_item {
+  border-left: 3px solid var(--accent);
+}
+
+.info_item dt {
+  font-family: var(--font_display);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.chip_active {
+  background: var(--accent);
+  color: var(--accent_text);
+}
+
+.info_item {
+  padding-left: var(--space_3);
+}
+
+.stack_chip {
+  font-size: 1.1rem;
+  letter-spacing: 0.06em;
+}
+
+.player_number {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 40rem) {
+  .app_title {
+    min-width: 0;
+    overflow: hidden;
+    font-size: 1.1rem;
+    text-overflow: ellipsis;
+  }
 }
