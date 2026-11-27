@@ -14,7 +14,7 @@ Ticket flow: issued, registered, joined, finished (queued), claimed. Other end s
 
 Needs node 22 or newer.
 
-Backend (port 4000, sqlite file created on first start):
+Backend (port 4010, sqlite file created on first start):
 
 ```
 cd queue/backend
@@ -26,7 +26,7 @@ npm run dev
 
 Edit `.env` before seeding: set `SEED_ADMIN_EMAIL` and a strong `SEED_ADMIN_PASSWORD`.
 
-Frontend (port 3000, proxies `/api` to the backend):
+Frontend (port 6010, proxies `/api` to the backend):
 
 ```
 cd queue/frontend
@@ -35,7 +35,7 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Open `http://<your_ip>:3000` from any device on the network. Both servers listen on all interfaces and the backend accepts any cors origin. Set `BACKEND_URL` in `.env.local` if the backend runs elsewhere, and `ALLOWED_DEV_ORIGINS` for dev access from other hosts.
+Open `http://<your_ip>:6010` from any device on the network. Both servers listen on all interfaces and the backend accepts any cors origin. Set `BACKEND_URL` in `.env.local` if the backend runs elsewhere, and `ALLOWED_DEV_ORIGINS` for dev access from other hosts.
 
 First steps: log in as the seeded admin, set total booths in settings, create an event, assign staff to booths, open registration, then start the event.
 
