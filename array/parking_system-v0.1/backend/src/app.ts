@@ -1,0 +1,36 @@
+import express from "express";
+import cors from "cors";
+import cookie_parser from "cookie-parser";
+import { error_middleware, not_found_middleware } from "./core/middleware/error_middleware";
+import { authentication_router } from "./modules/authentication/authentication_routes";
+import { users_router } from "./modules/users/users_routes";
+import { vehicle_types_router } from "./modules/vehicle_types/vehicle_types_routes";
+import { parking_router } from "./modules/parking/parking_routes";
+import { tickets_router } from "./modules/tickets/tickets_routes";
+import { payments_router } from "./modules/payments/payments_routes";
+import { reports_router } from "./modules/reports/reports_routes";
+import { audit_router } from "./modules/audit/audit_routes";
+
+export const app = express();
+app.set("trust proxy", true);
+app.disable("x-powered-by");
+app.use(cors({ origin: true, credentials: true }));
+app.use(express.json({ limit: "100kb" }));
+app.use(cookie_parser());
+app.use((_req, res, next) => {
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Cache-Control", "no-store");
+  next();
+});
+
+app.get("/api/health", (_req, res) => res.json({ data: { status: "ok" } }));
+app.use("/api/auth", authentication_router);
+app.use("/api/users", users_router);
+app.use("/api/vehicle_types", vehicle_types_router);
+app.use("/api/parking", parking_router);
+app.use("/api/tickets", tickets_router);
+app.use("/api/payments", payments_router);
+app.use("/api/reports", reports_router);
+app.use("/api/audit_logs", audit_router);
+app.use(not_found_middleware);
+app.use(error_middleware);
