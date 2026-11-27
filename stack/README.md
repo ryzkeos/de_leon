@@ -6,41 +6,21 @@ Browse sports, teams, players and match results in one place.
 
 Sports Information System lets visitors drill down from a sport to its teams, then to a team's players and matches, and finally to a player's profile. Standings are calculated from final match results. Admins add and edit sports, teams, players and matches with pictures. Users sign up with a name, email and password and can set a profile photo. A stack trail with Back and Forward buttons keeps navigation simple on phones and laptops.
 
-## Installation
+The backend runs on port 4001 and the frontend on 6001, and both listen on all interfaces, so another device on the same network can open the app at the computer address. The frontend proxies the api and the uploads to the backend, so no extra setting is needed for other devices. Private network origins are allowed by default and can be turned off in production. The first admin is created on the first start from the admin name, the admin email, the admin password and the session secret.
 
-Requires Node 22.13 or newer.
-
-```
-cd backend
-npm install
-cp .env.example .env
-npm run dev
-```
-
-In a second terminal:
-
-```
-cd frontend
-npm install
-npm run dev
-```
-
-Set `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` and `SESSION_SECRET` in `backend/.env`. The first admin is created from these values on start.
-
-## Usage
-
-- Backend: http://0.0.0.0:4001. Frontend: http://0.0.0.0:6001. Both listen on all interfaces, so another device on the same network can open `http://<your_ip>:6001`.
-- The frontend proxies `/api` and `/uploads` to the backend, so no extra setting is needed for other devices. Set `VITE_API_URL` only if the backend runs elsewhere, and add that frontend address to `CORS_ORIGINS`.
-- Private network origins are allowed by default (`CORS_ALLOW_LAN=true`). Turn it off in production.
-- Browse: Sports, then a sport (teams, standings, recent matches), then a team (players, matches), then a player.
-- Admin: use the Add, Edit and Delete buttons on each page. Matches need two different teams of the same sport. Final matches need both scores.
-- Search: use the search box in the header. Filter by sports, teams or players.
-- Data is stored in `backend/data/sports_information_system.sqlite`. Uploads go to `backend/data/uploads/`.
+The browse path goes from Sports to a sport with its teams, its standings and its recent matches, then to a team with its players and its matches, then to a player. The admin side has the add, edit and delete buttons on every page, a match needs two different teams of the same sport, and a final match needs both scores. The search box in the header covers the sports, the teams and the players. The data is stored in a local SQLite file and the uploads go to the uploads folder beside it.
 
 ## Credits
 
-Author: ryzkeos. Published: 2026-11-27.
+- Author: ryzkeos
+- Published: November 27, 2026
+- Built with: React, TypeScript, Vite, Node.js, Express, SQLite
 
 ## Version history
 
-- v0.1: first release with sports, teams, players, matches, standings, search, accounts, profile photos and admin tools.
+### v0.1 (2026-11-27)
+
+- Added the sports, the teams, the players and the matches with the standings.
+- Added the accounts with the sign up, the profile photos and the search.
+- Added the admin tools for the sports, the teams, the players and the matches.
+- Added the stack trail with the back and forward buttons.
