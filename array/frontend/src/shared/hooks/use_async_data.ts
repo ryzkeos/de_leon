@@ -12,7 +12,7 @@ export function use_async_data<T>(loader: (signal: AbortSignal) => Promise<T>, d
 
   useEffect(() => {
     const controller = new AbortController();
-    set_state((prev) => ({ ...prev, status: "loading" }));
+    set_state((prev) => ({ ...prev, status: prev.data ? prev.status : "loading" }));
     loader_ref.current(controller.signal)
       .then((data) => set_state({ status: "success", data, error: "" }))
       .catch((error) => {

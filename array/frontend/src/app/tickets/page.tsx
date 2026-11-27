@@ -9,37 +9,32 @@ import { Pagination } from "@/components/common/pagination";
 import { StatusTag } from "@/components/common/status_tag";
 import { TableWrapper } from "@/components/common/table_wrapper";
 import { TextField } from "@/components/common/text_field";
+import { FilterSelect } from "@/components/common/filter_select";
 import { TicketSlip } from "@/components/common/ticket_slip";
 import { api, query_string } from "@/services/api_service";
 import { use_async_data } from "@/shared/hooks/use_async_data";
-import { use_debounced_value } from "@/shared/hooks/use_debounced_value";
 import { format_datetime, format_value } from "@/shared/utils/formatters";
 import type { Paged, Ticket } from "@/types/api";
 
-const FILTERS = [["", "All"], ["active", "Active"], ["paid", "Paid"]] as const;
+const FILTERS = [{ value: "", label: "All" }, { value: "active", label: "Active" }, { value: "paid", label: "Paid" }];
 const PAGE_SIZE = 15;
 
 function TicketList() {
   const [status, set_status] = useState("");
   const [search, set_search] = useState("");
+  const [q, set_q] = useState("");
   const [page, set_page] = useState(1);
   const [selected, set_selected] = useState<Ticket | null>(null);
-  const q = use_debounced_value(search);
   const list = use_async_data((signal) => api<Paged<Ticket>>("/tickets" + query_string({ status, q, page, page_size: PAGE_SIZE }), { signal }), [status, q, page]);
   const rows = list.data?.data ?? [];
   return (
     <>
       <PageHead title="Tickets" subtitle="All tickets issued at the entrance." />
-      <div className="card">
-        <div className="form_row">
-          <TextField label="Search Ticket Or Plate" type="search" value={search} onChange={(v) => { set_search(v); set_page(1); }} autoComplete="off" />
-        </div>
-        <div className="segmented" role="group" aria-label="Ticket Status">
-          {FILTERS.map(([value, label]) => (
-            <button key={label} type="button" aria-pressed={status === value} onClick={() => { set_status(value); set_page(1); }}>{label}</button>
-          ))}
-        </div>
-      </div>
+      <form className="card toolbar" role="search" onSubmit={(event) => { event.preventDefault(); set_q(search.trim()); set_page(1); }}>
+        <TextField compact label="Search" type="search" value={search} onChange={set_search} autoComplete="off" />
+        <IconButton icon="search" label="Search" type="submit" className="icon_button_primary" />
+        <FilterSelect label="Filter Tickets" value={status} onChange={(value) => { set_status(value); set_page(1); }} options={FILTERS} />
+      </form>
       <DataBoundary status={list.status} error={list.error} onRetry={list.reload} is_empty={rows.length === 0} empty_title="No Tickets Found" empty_body="Issued tickets appear here.">
         <TableWrapper label="Tickets">
           <table className="data_table">

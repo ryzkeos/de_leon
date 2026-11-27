@@ -7,7 +7,7 @@ import "@/styles/tokens.css";
 import "@/styles/base.css";
 import "@/styles/components.css";
 
-export const metadata: Metadata = { title: "De Leon Parking", description: "Parking management for entrance, exit and payment", icons: { icon: "/favicon.svg" } };
+export const metadata: Metadata = { title: "Parkwise", description: "Slot based parking management with tickets and payments", icons: { icon: "/favicon.svg" } };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 const THEME_SCRIPT = `try{var t=localStorage.getItem("parking_theme");if(!t){t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}document.documentElement.dataset.theme=t}catch(e){}`;

@@ -48,3 +48,11 @@ export interface AuditEntry {
   ip_address: string | null; created_at: string; user_name: string | null; user_role: UserRole | null;
 }
 export interface Paged<T> { data: T[]; meta: { page: number; page_size: number; total: number } }
+
+export interface BoardSlot {
+  id: number; code: string; status: SlotStatus; inaccessible_reason: string | null;
+  ticket_id: number | null; ticket_no: string | null; plate_number: string | null; entry_at: string | null;
+}
+export interface BoardArea { id: number; name: string; vehicle_type_id: number; vehicle_type_name: string; slots: BoardSlot[] }
+export interface BoardLevel { id: number; name: string; level_number: number; is_active: boolean; areas: BoardArea[] }
+export interface Board { levels: BoardLevel[] }

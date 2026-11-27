@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { RoleGuard } from "@/components/auth/role_guard";
 import { Button } from "@/components/common/button";
+import { CheckboxField } from "@/components/common/checkbox_field";
 import { DataBoundary } from "@/components/common/data_boundary";
 import { IconButton } from "@/components/common/icon_button";
 import { Modal } from "@/components/common/modal";
@@ -78,9 +79,7 @@ function UserForm({ editing, on_close, on_saved }: { editing: UserRecord | null;
       <SelectField label="Role" value={role} onChange={set_role} options={ROLE_OPTIONS} error={errors.role} disabled={is_self} />
       <TextField label={editing ? "New Password" : "Password"} type="password" value={password} onChange={set_password} error={errors.password} autoComplete="new-password" />
       {editing && (
-        <label style={{ display: "flex", gap: "0.5rem", alignItems: "center", minHeight: "var(--touch_target)" }}>
-          <input type="checkbox" checked={is_active} disabled={is_self} onChange={(e) => set_is_active(e.target.checked)} /> Account Active
-        </label>
+        <CheckboxField label="Account Active" checked={is_active} disabled={is_self} onChange={set_is_active} />
       )}
     </Modal>
   );
