@@ -159,7 +159,7 @@ function ParkingManager() {
         {overview.data?.levels.map((level) => (
           <section key={level.id} className="card" aria-label={level.name}>
             <SectionHead title={level.name} note={<>{format_number(level.available)} Free Of {format_number(level.total)} {level.is_active ? "" : "(Closed)"}</>} />
-            <div className="form_actions" style={{ justifyContent: "flex-start" }}>
+            <div className="form_actions">
               <Button icon="plus" onClick={() => set_dialog({ kind: "area", level })}>Add Area</Button>
               <Button onClick={() => toggle_level(level)}>{level.is_active ? "Close Level" : "Open Level"}</Button>
             </div>

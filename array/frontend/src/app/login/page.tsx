@@ -44,6 +44,7 @@ export default function LoginPage() {
 
   return (
     <div className="auth_page">
+      <div className="auth_theme"><ThemeToggle /></div>
       <form className="card auth_card" onSubmit={submit} noValidate>
         <div style={{ display: "grid", justifyItems: "center", gap: "0.5rem" }}>
           <span className="state_badge"><Icon name="car" size={32} /></span>
@@ -56,7 +57,6 @@ export default function LoginPage() {
           <TextField label="Password" type="password" value={password} onChange={set_password} error={errors.password} autoComplete="current-password" />
         </div>
         <Button type="submit" variant="primary" loading={busy} grow>Log In</Button>
-        <div style={{ display: "flex", justifyContent: "center" }}><ThemeToggle /></div>
       </form>
     </div>
   );

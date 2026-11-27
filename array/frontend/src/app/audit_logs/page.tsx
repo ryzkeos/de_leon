@@ -4,7 +4,7 @@ import { RoleGuard } from "@/components/auth/role_guard";
 import { DataBoundary } from "@/components/common/data_boundary";
 import { PageHead } from "@/components/common/page_head";
 import { Pagination } from "@/components/common/pagination";
-import { SelectField } from "@/components/common/select_field";
+import { FilterSelect } from "@/components/common/filter_select";
 import { TableWrapper } from "@/components/common/table_wrapper";
 import { api, query_string } from "@/services/api_service";
 import { use_async_data } from "@/shared/hooks/use_async_data";
@@ -24,7 +24,7 @@ function Activity() {
   return (
     <>
       <PageHead title="Activity" subtitle="Who did what and when." />
-      <div className="card"><div className="form_row"><SelectField label="Action" value={action} onChange={(v) => { set_action(v); set_page(1); }} options={ACTIONS.map((a) => ({ value: a, label: label_of(a) }))} placeholder="All Actions" /></div></div>
+      <div className="card toolbar"><FilterSelect label="Filter Activity" value={action} onChange={(v) => { set_action(v); set_page(1); }} options={[{ value: "", label: "All Actions" }, ...ACTIONS.map((a) => ({ value: a, label: label_of(a) }))]} /></div>
       <DataBoundary status={list.status} error={list.error} onRetry={list.reload} is_empty={rows.length === 0} empty_title="No Activity Found" empty_body="Actions are recorded as staff use the system.">
         <TableWrapper label="Activity">
           <table className="data_table">
