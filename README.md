@@ -1,16 +1,18 @@
 # De Leon
 
-Two Data Structures and Algorithms projects: the Array parking system and the Stack sports information system.
+Three Data Structures and Algorithms projects: the Array parking system, the Stack sports information system and the Queue event system.
 
 ## About
 
-This repository holds two projects for the De Leon section.
+This repository holds three projects for the De Leon section.
 
-The Array project is the De Leon Parking web system, a management app for a multi level parking facility. An attendant issues a ticket at the entrance and the system assigns a slot that matches the vehicle type. Payment is taken at the exit and the slot is released. Managers set up the levels, the areas, the slots and the rates and read the income reports, while admins manage the staff accounts. It lives in the array folder, under parking_system-v0.1.
+The Array project is the De Leon Parking web system, a management app for a multi level parking facility. An attendant issues a ticket at the entrance and the system assigns a slot that matches the vehicle type. Payment is taken at the exit and the slot is released. Managers set up the levels, the areas, the slots and the rates and read the income reports, while admins manage the staff accounts. It lives in the array folder.
 
 The Stack project is the Sports Information System. Visitors drill down from a sport to its teams, then to a team's players and matches, and finally to a player's profile. The standings are calculated from the final match results, admins add and edit the sports, the teams, the players and the matches with pictures, and users sign up with a name, an email and a password and can set a profile photo. It lives in the stack folder.
 
-Both projects use the same shape. The backend is Node and Express with TypeScript over a local SQLite file, the frontend is React, TypeScript and Vite, and the roles are enforced by the backend only. The frontend proxies the api and the uploads to the backend, so another device on the same network needs one address only, and private network origins are allowed by default.
+The Queue project is Event Queue. Admins create events, assign booths from one shared pool and open registration, participants sign up and get a ticket number, and on the day the staff call the next number to a booth and mark it claimed. A public board shows who is being served on any device. It lives in the queue folder.
+
+All three use the same shape. The backend is Node and Express with TypeScript over a local SQLite file, the frontend is React, TypeScript and Vite, and the roles are enforced by the backend only. The frontend proxies the api and the uploads to the backend, so another device on the same network needs one address only, and private network origins are allowed by default.
 
 ## Credits
 
@@ -26,3 +28,8 @@ Both projects use the same shape. The backend is Node and Express with TypeScrip
 - Added the Sports Information System with the sports, the teams, the players, the matches, the standings, the search, the accounts, the profile photos and the admin tools.
 - Added the Parking System with the roles, the tickets, the payments, the slot monitoring, the rates, the reports and the activity log.
 - Added the readme with the shared resources.
+
+### v0.2 (2026-11-27)
+
+- Added the stadium night look to the Sports Information System, with the sample database and the ports moved to 4006 and 6006.
+- Added the Event Queue system with the events, the shared booth pool, the ticket flow, the public board and the activity log.
