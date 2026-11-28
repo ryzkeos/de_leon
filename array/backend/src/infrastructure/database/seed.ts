@@ -25,10 +25,11 @@ export function seed_database(): { admin_password: string | null } {
     if (!query_one("SELECT id FROM users LIMIT 1")) {
       admin_password = ENV.seed_admin_password || crypto.randomBytes(9).toString("base64url");
       run(
-        "INSERT INTO users (employee_no, full_name, username, role, password_hash) VALUES (?,?,?,?,?)",
+        "INSERT INTO users (employee_no, full_name, username, email, role, password_hash) VALUES (?,?,?,?,?,?)",
         "EMP-0001",
         "System Admin",
         "admin",
+        ENV.seed_admin_email,
         "admin",
         bcrypt.hashSync(admin_password, 12),
       );

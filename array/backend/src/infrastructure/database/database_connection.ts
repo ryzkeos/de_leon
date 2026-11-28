@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { ENV } from "../../config/environment";
 
-type Param = string | number | null;
+type Param = string | number | null | Uint8Array;
 
 fs.mkdirSync(path.dirname(path.resolve(ENV.database_path)), { recursive: true });
 export const db = new DatabaseSync(ENV.database_path);
