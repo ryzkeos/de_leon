@@ -4,11 +4,11 @@ Register, finish, and claim without standing in line.
 
 ## About
 
-Event Queue runs the line for events such as marathons. Admins create events, decide how many booths each event gets from one shared pool, and open registration. Participants sign up, get a ticket number, finish registration and join on the day. When they finish, their number is queued to a booth. Staff call the next number, mark it claimed, and the ticket leaves the queue. Expired, cancelled, skipped or removed tickets also leave the queue list. A public board shows who is being served on any device.
+Event Queue runs the line for events such as marathons. Admins create events, set how many booths each event has, and open registration. Participants sign up, get a ticket number, finish registration and join on the day. When they finish, their number is queued to a booth. Staff call the next number, mark it claimed, and the ticket leaves the queue. Expired, cancelled, skipped or removed tickets also leave the queue list. A public board shows who is being served on any device.
 
-The roles are admin, staff and participant, and they are enforced by the backend. The admin owns the events, the booths, the users and the settings. The staff check in, finish and call the tickets at their booth. The participant registers and tracks a ticket.
+The roles are admin, staff and participant, and they are enforced by the backend. The admin owns the events, the booths and the users. The staff check in, finish and call the tickets at their booth. The participant registers and tracks a ticket.
 
-A ticket moves through issued, registered, joined, finished and claimed, and it can also end as expired or cancelled. The booths come from one shared pool, so the admin sets the total number of booths once and then assigns them per event. The public board polls the queue, so a screen in the venue stays current without a refresh.
+A ticket moves through issued, registered, joined, finished and claimed, and it can also end as expired or cancelled. Each event has its own booths with no shared limit, and a finished participant goes to the open booth with the fewest people waiting. When a booth closes, its waiting numbers move to the other open booths. The public board polls the queue, so a screen in the venue stays current without a refresh.
 
 The backend listens on port 4010 over a local SQLite file created on the first start, and the frontend listens on port 6010 and proxies the api to the backend. Both listen on all interfaces and the backend accepts any cors origin, so another device on the network opens the app at the computer address. The session cookies are HttpOnly and SameSite lax, and they get the Secure flag when the request is https. The seed script creates the admin from the seed admin email and a strong password.
 
@@ -18,7 +18,7 @@ The shared resources follow the same split as the other systems: the backend kee
 
 - Author: ryzkeos
 - Published: November 28, 2026
-- Built with: React, TypeScript, Next.js, Node.js, Express, SQLite, Zod
+- Built with: React, TypeScript, Next.js, Node.js, Fastify, SQLite, Zod
 
 ## Version history
 
