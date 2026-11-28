@@ -1,15 +1,17 @@
 import Link from "next/link";
+import { Row } from "@/components/common/row";
 import { useState } from "react";
 import { Banner } from "@/components/common/banner";
 import { Button } from "@/components/common/button";
 import { CheckboxField } from "@/components/common/checkbox_field";
 import { ConfirmDialog } from "@/components/common/confirm_dialog";
 import { Modal } from "@/components/common/modal";
+import { QueueSteps } from "@/components/feature/queue_steps";
 import { StatusTag } from "@/components/common/status_tag";
 import { use_toast } from "@/components/common/toast";
 import { api_get, api_post } from "@/services/api_service";
 import { error_message } from "@/shared/utils/form_utils";
-import { format_clock, format_date, format_date_time } from "@/shared/utils/formatters";
+import { format_clock, format_date, format_date_time, format_queue_number } from "@/shared/utils/formatters";
 import { format_text } from "@/shared/utils/format_text";
 import type { EventItem, Ticket } from "@/types/models";
 
@@ -89,28 +91,32 @@ export function TicketCard({ ticket, on_changed, show_event_link = true }: { tic
   return (
     <article className="ticket_card">
       <div className="card_row">
-        <span className="ticket_number">{ticket.number}</span>
-        <StatusTag value={ticket.status} />
+        <div className="slip_number">
+          <span className="muted">{format_text(queue ? "Your Queue Number" : "Ticket Number")}</span>
+          <span className="ticket_number">{queue ? format_queue_number(queue.queue_number) : ticket.number}</span>
+          {queue ? <span className="muted">{ticket.number}</span> : null}
+        </div>
+        <StatusTag value={queue ? queue.status : ticket.status} />
       </div>
       <div className="page_head_text">
         <h2>{show_event_link ? <Link href={`/events/${ticket.event_id}`}>{format_text(ticket.event.title)}</Link> : format_text(ticket.event.title)}</h2>
         <p className="muted">{format_date(ticket.event.event_date)} at {ticket.event.venue}</p>
       </div>
+      <QueueSteps ticket={ticket} />
       <Banner kind={ticket.status === "expired" || ticket.status === "cancelled" ? "warning" : "info"}>{STEP_HELP[ticket.status] ?? ""}</Banner>
       {queue ? (
         <div className="queue_panel" aria-live="polite">
-          <div><span className="muted">{format_text("Queue Number")}</span><span className="queue_big">{queue.queue_number}</span></div>
           <div><span className="muted">{format_text("Booth")}</span><span className="queue_big">{queue.booth_number ?? "Pending"}</span></div>
-          <div><span className="muted">{format_text(queue.status === "serving" ? "Status" : "People Ahead")}</span><span className="queue_big">{queue.status === "serving" ? format_text("Go Now") : queue.ahead}</span></div>
+          <div><span className="muted">{format_text(queue.status === "serving" ? "Status" : "People Ahead")}</span><span className="queue_big">{queue.status === "serving" ? format_text("Your Turn") : queue.ahead}</span></div>
           <div><span className="muted">{format_text("Claim Before")}</span><span className="queue_big">{format_clock(queue.expires_at)}</span></div>
         </div>
       ) : null}
       <p className="muted">{format_text("Issued")} {format_date_time(ticket.created_at)}</p>
       {ticket.status === "issued" || can_cancel ? (
-        <div className="button_row">
+        <Row>
           {ticket.status === "issued" ? <Button variant="primary" loading={busy} onClick={() => void start_registration()}>Finish Registration</Button> : null}
           {can_cancel ? <Button variant="danger" onClick={() => set_cancel_open(true)}>Cancel Ticket</Button> : null}
-        </div>
+        </Row>
       ) : null}
       <Modal
         open={waiver_open}

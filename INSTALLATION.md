@@ -1,0 +1,139 @@
+# Installation
+
+How to set up and run each system in this repository.
+
+## Prerequisites
+
+- Node.js 22 or newer and npm for ParkWise, Event Queue and the Sports Information System.
+- .NET 10 SDK for the Student Task Tracker.
+- No database server is needed. Every system uses a local SQLite file that is created on the first start.
+
+Each system is independent. Run only the one you need.
+
+## ParkWise (array)
+
+```bash
+cd array/backend
+npm install
+cp .env.example .env
+```
+
+Set `JWT_SECRET` to a random string of at least 32 characters and `SEED_ADMIN_PASSWORD` in `array/backend/.env`, then:
+
+```bash
+npm run seed
+npm run dev
+```
+
+In a second terminal:
+
+```bash
+cd array/frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+- Backend: http://localhost:4000
+- Frontend: http://localhost:3000
+- The admin account is created by the seed from the values in `.env`.
+- `npm run seed` loads the sample levels, areas, slots, rates and accounts.
+- The database is `backend/data/parking.db`.
+
+## Event Queue (queue)
+
+```bash
+cd queue/backend
+npm install
+cp .env.example .env
+```
+
+Set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `queue/backend/.env`, then:
+
+```bash
+npm run seed
+npm run dev
+```
+
+In a second terminal:
+
+```bash
+cd queue/frontend
+npm install
+cp .env.example .env
+npm run dev
+```
+
+- Backend: http://localhost:4010
+- Frontend: http://localhost:6010
+- The admin is created by the seed from the values in `.env`.
+- The database is `backend/data/queue.sqlite`.
+
+## Sports Information System (stack)
+
+```bash
+cd stack/backend
+npm install
+cp .env.example .env
+```
+
+Set `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` and `SESSION_SECRET` in `stack/backend/.env`, then:
+
+```bash
+npm run dev
+```
+
+In a second terminal:
+
+```bash
+cd stack/frontend
+npm install
+npm run dev
+```
+
+- Backend: http://localhost:4006
+- Frontend: http://localhost:6006
+- The first admin is created on the first start from the values in `.env`.
+- Sample data: four sports, seventeen teams, the players and the round robin matches. Set `SEED_SAMPLE_DATA=false` to start empty.
+- The database and the uploads are in `backend/data`.
+
+## Student Task Tracker (linked-list)
+
+Requires the .NET 10 SDK.
+
+```bash
+cd linked-list/backend
+cp .env.example .env
+dotnet run
+```
+
+- App: http://localhost:5080
+- Set `Seed__AdminEmail` and `Seed__AdminPassword` in `.env` before the first start. With an empty password a random one is printed once in the console.
+- Set `Seed__SampleData=true` to load the sample programs, the term and the subjects.
+- The database is `backend/data/student_task_tracker.db`, created on the first run.
+- Other devices on the network open `http://<computer-ip>:5080`.
+
+## Checks
+
+```bash
+# ParkWise
+cd array/backend && npm run typecheck
+cd array/frontend && npm run typecheck && npm run build
+
+# Event Queue
+cd queue/backend && npm run typecheck
+cd queue/frontend && npm run typecheck && npm run build
+
+# Sports Information System
+cd stack/backend && npm run typecheck
+cd stack/frontend && npm run build
+
+# Student Task Tracker
+cd linked-list/backend && dotnet build
+```
+
+## Notes
+
+- Every backend listens on all interfaces, so another device on the same network can reach it through the frontend address.
+- The frontends proxy `/api` to their backend, so the session cookie stays on one origin.
+- The SQLite files and the uploads are local and are not committed. Delete a database file to recreate it on the next start.

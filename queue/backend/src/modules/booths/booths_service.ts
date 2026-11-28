@@ -28,8 +28,7 @@ export function list_booths(event_id: number) {
       `SELECT b.id, b.event_id, b.number, b.name, b.status, b.staff_user_id,
               u.first_name AS staff_first_name, u.last_name AS staff_last_name,
               (SELECT COUNT(*) FROM queue_entries q WHERE q.booth_id = b.id AND q.status = 'waiting') AS waiting_count,
-              (SELECT t.number FROM queue_entries q JOIN tickets t ON t.id = q.ticket_id
-                 WHERE q.booth_id = b.id AND q.status = 'serving') AS serving_ticket_number
+              (SELECT q.queue_number FROM queue_entries q WHERE q.booth_id = b.id AND q.status = 'serving') AS serving_queue_number
        FROM booths b LEFT JOIN users u ON u.id = b.staff_user_id
        WHERE b.event_id = ? ORDER BY b.number`,
     )

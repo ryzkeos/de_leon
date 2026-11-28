@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Row } from "@/components/common/row";
 import { Button } from "@/components/common/button";
 import { EmptyState } from "@/components/common/empty_state";
 import { ErrorState } from "@/components/common/error_state";
@@ -87,10 +88,10 @@ export default function AdminUsersPage() {
               </tbody>
             </table>
           </TableWrapper>
-          <div className="button_row">
+          <Row>
             <Button disabled={offset === 0} onClick={() => set_offset(Math.max(offset - PAGE_SIZE, 0))}>Previous</Button>
             <Button disabled={offset + PAGE_SIZE >= total} onClick={() => set_offset(offset + PAGE_SIZE)}>Next</Button>
-          </div>
+          </Row>
         </>
       ) : null}
       {form ? (

@@ -39,6 +39,7 @@ export function Modal({ open, title, onClose, children, footer, wide = false }: 
 
     function on_key(event: KeyboardEvent) {
       if (event.key === "Escape") {
+        if (event.defaultPrevented) return;
         event.stopPropagation();
         close_ref.current();
         return;

@@ -10,4 +10,3 @@ export const db = new Database(env.database_path);
 db.pragma("journal_mode = WAL");
 db.pragma("foreign_keys = ON");
 db.exec(SCHEMA_SQL);
-db.prepare("INSERT OR IGNORE INTO settings (key, value) VALUES ('total_booths', '10')").run();

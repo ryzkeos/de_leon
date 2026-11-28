@@ -4,6 +4,7 @@ import { Banner } from "@/components/common/banner";
 import { Button } from "@/components/common/button";
 import { CheckboxField } from "@/components/common/checkbox_field";
 import { ErrorState } from "@/components/common/error_state";
+import { ResponsiveLabel } from "@/components/common/responsive_label";
 import { Modal } from "@/components/common/modal";
 import { ReceiptView } from "@/components/common/receipt_view";
 import { SelectField } from "@/components/common/select_field";
@@ -64,7 +65,7 @@ export function SlotExitDialog({ slot, onClose, onChanged }: Props) {
 
   const failed = ticket.status === "error" ? ticket.error : quote.status === "error" ? quote.error : "";
   return (
-    <Modal open title={`Exit, Slot ${slot.code}`} onClose={onClose} footer={<><Button onClick={onClose}>Cancel</Button><Button variant="primary" icon="check" loading={paying} disabled={!quote.data || Boolean(failed)} onClick={pay}>Confirm Payment</Button></>}>
+    <Modal open title={`Exit, Slot ${slot.code}`} onClose={onClose} footer={<><Button onClick={onClose}>Cancel</Button><Button variant="primary" icon="check" loading={paying} disabled={!quote.data || Boolean(failed)} onClick={pay}><ResponsiveLabel long="Confirm Payment" short="Pay" /></Button></>}>
       {failed ? (
         <ErrorState message={failed} onRetry={() => { ticket.reload(); quote.reload(); }} />
       ) : !ticket.data || !quote.data ? (

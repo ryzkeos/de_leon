@@ -11,13 +11,10 @@ interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "on
   rows?: number;
 }
 
-const ALWAYS_FLOATED = new Set(["date", "time", "datetime-local"]);
-
 export function TextField({ label, value, onChange, error, multiline = false, rows = 4, type = "text", className, ...rest }: TextFieldProps) {
   const id = useId();
   const [revealed, set_revealed] = useState(false);
   const is_password = type === "password";
-  const picker = ALWAYS_FLOATED.has(type);
   const error_id = `${id}_error`;
   const common = {
     id,
@@ -28,15 +25,8 @@ export function TextField({ label, value, onChange, error, multiline = false, ro
   };
   const handle = (event: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => onChange(event.target.value);
 
-  function open_picker(target: HTMLInputElement) {
-    if (!picker) return;
-    try {
-      target.showPicker?.();
-    } catch {}
-  }
-
   return (
-    <div className={["field", picker ? "field_picker" : "", className ?? ""].filter(Boolean).join(" ")}>
+    <div className={["field", className ?? ""].filter(Boolean).join(" ")}>
       <div className="field_box">
         {multiline ? (
           <textarea {...common} rows={rows} onChange={handle} className="field_input field_textarea" maxLength={rest.maxLength} required={rest.required} disabled={rest.disabled} />
@@ -46,8 +36,7 @@ export function TextField({ label, value, onChange, error, multiline = false, ro
             {...common}
             type={is_password && revealed ? "text" : type}
             onChange={handle}
-            onClick={(event) => open_picker(event.currentTarget)}
-            className={["field_input", is_password || picker ? "field_input_icon" : ""].join(" ")}
+            className={["field_input", is_password ? "field_input_icon" : ""].join(" ")}
           />
         )}
         <label htmlFor={id} className="field_label">{format_text(label)}</label>
@@ -61,11 +50,6 @@ export function TextField({ label, value, onChange, error, multiline = false, ro
           >
             <Icon name={revealed ? "eye_off" : "eye"} size={18} />
           </button>
-        ) : null}
-        {picker ? (
-          <span className="field_action field_action_static" aria-hidden="true">
-            <Icon name={type === "time" ? "clock" : "calendar"} size={18} />
-          </span>
         ) : null}
       </div>
       <p id={error_id} className="field_error" role={error ? "alert" : undefined}>{error ? format_text(error) : ""}</p>

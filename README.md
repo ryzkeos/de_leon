@@ -6,7 +6,7 @@ Four Data Structures and Algorithms projects: the Array parking system, the Stac
 
 This repository holds four projects for the De Leon section.
 
-The Array project is the De Leon Parking web system, a management app for a multi level parking facility. An attendant issues a ticket at the entrance and the system assigns a slot that matches the vehicle type. Payment is taken at the exit and the slot is released. Managers set up the levels, the areas, the slots and the rates and read the income reports, while admins manage the staff accounts. It lives in the array folder.
+The Array project is ParkWise, a slot based parking management app for a multi level parking facility. The dashboard shows every slot, a free slot opens the entrance dialog to issue a ticket, and an occupied slot opens the exit dialog to take payment and release the slot. The vehicle type comes from the area of the slot, the payment supports cash, card and e-wallet, and the income reports cover each floor, vehicle type, payment method and attendant. Managers set up the levels, the areas, the slots and the rates, while admins manage the staff accounts. The custom date, time and select pickers and the shared Row layout are used across the pages. It lives in the array folder.
 
 The Stack project is the Sports Information System. Visitors drill down from a sport to its teams, then to a team's players and matches, and finally to a player's profile. The standings are calculated from the final match results, admins add and edit the sports, the teams, the players and the matches with pictures, and users sign up with a name, an email and a password and can set a profile photo. It lives in the stack folder.
 
@@ -19,7 +19,7 @@ The Array, Stack and Queue projects use the same shape. The backend is Node and 
 ## Credits
 
 - Author: ryzkeos
-- Published: November 27, 2026
+- Published: November 28, 2026
 - Part of the Arkeos ecosystem
 - Built with: React, TypeScript, Vite, Node.js, Express, SQLite, Next.js, Zod, C#, .NET Razor Pages, Entity Framework Core
 
@@ -42,4 +42,8 @@ The Array, Stack and Queue projects use the same shape. The backend is Node and 
 
 ### v0.4 (2026-11-28)
 
+- Renamed the parking app to ParkWise and replaced the native date, time and select controls with the shared pickers.
+- Added the Row layout to the button groups, the modal footers, the navigation, the stat cards and the card grids.
+- Gave each event its own booths in Event Queue and used the queue numbers on the board.
+- Added the queue-first screens and the queue steps to Event Queue.
 - Added custom date and time pickers and the Row component to the Student Task Tracker.

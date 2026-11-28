@@ -9,6 +9,7 @@ import { BOARD_POLL_MS } from "@/config/app_config";
 import { api_get } from "@/services/api_service";
 import { use_async_data } from "@/shared/hooks/use_async_data";
 import { format_text } from "@/shared/utils/format_text";
+import { format_queue_number } from "@/shared/utils/formatters";
 import type { BoardBooth } from "@/types/models";
 
 interface BoardData {
@@ -32,7 +33,7 @@ export default function BoardPage() {
         <>
           <PageHead
             title={data.event.title}
-            subtitle="Now serving"
+            subtitle="Now serving and next in line"
             actions={<><StatusTag value={data.event.status} /><Link href="/board" className="button button_text">{format_text("All Events")}</Link></>}
           />
           {data.booths.length === 0 ? <EmptyState icon="booth" title="No Booths" /> : null}
@@ -40,9 +41,9 @@ export default function BoardPage() {
             {data.booths.map((booth) => (
               <section key={booth.id} className={["board_booth", booth.status === "closed" ? "board_booth_closed" : ""].join(" ")} aria-label={booth.name}>
                 <div className="card_row"><h2>{format_text(booth.name)}</h2><StatusTag value={booth.status} /></div>
-                <div className="board_now" aria-live="polite">{booth.now_serving ?? "None"}</div>
+                <div className="board_now" aria-live="polite">{format_queue_number(booth.now_serving)}</div>
                 <p className="muted">{booth.waiting_count} {format_text("Waiting")}</p>
-                <div className="board_next">{booth.next_up.map((number) => <span key={number}>{number}</span>)}</div>
+                <div className="board_next">{booth.next_up.map((number) => <span key={number}>{format_queue_number(number)}</span>)}</div>
               </section>
             ))}
           </div>
