@@ -4,6 +4,7 @@ import { RoleGuard } from "@/components/auth/role_guard";
 import { Button } from "@/components/common/button";
 import { DetailList } from "@/components/common/detail_list";
 import { PageHead } from "@/components/common/page_head";
+import { Row } from "@/components/common/row";
 import { SectionHead } from "@/components/common/section_head";
 import { TextField } from "@/components/common/text_field";
 import { use_toast } from "@/components/common/toast";
@@ -44,7 +45,7 @@ function Profile() {
   return (
     <>
       <PageHead title="Profile" subtitle="Your account details." />
-      <div className="card_grid">
+      <Row justify="center" wrap className="card_grid">
         <section className="card">
           <SectionHead title="Account" />
           {user && <DetailList items={[["Full Name", user.full_name], ["Employee No", user.employee_no], ["Username", user.username], ["Role", format_text(user.role)], ["Email", user.email], ["Phone", user.phone], ["Last Login", format_datetime(user.last_login_at)]]} />}
@@ -55,9 +56,9 @@ function Profile() {
             <TextField label="Current Password" type="password" value={current} onChange={set_current} error={errors.current_password} autoComplete="current-password" />
             <TextField label="New Password" type="password" value={next_password} onChange={set_next_password} error={errors.new_password} autoComplete="new-password" />
           </div>
-          <div className="form_actions"><Button type="submit" variant="primary" loading={busy}>Save Password</Button></div>
+          <Row justify="between"><Button type="submit" variant="primary" loading={busy}>Save Password</Button></Row>
         </form>
-      </div>
+      </Row>
     </>
   );
 }

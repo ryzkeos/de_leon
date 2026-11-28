@@ -25,6 +25,9 @@ const PATHS: Record<string, string> = {
   printer: "M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v8H6z",
   filter: "M22 3H2l8 9.46V19l4 2v-8.54z",
   refresh: "M23 4v6h-6M1 20v-6h6M3.5 9a9 9 0 0 1 14.9-3.4L23 10M1 14l4.6 4.4A9 9 0 0 0 20.5 15",
+  calendar: "M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",
+  arrow_left: "M19 12H5M11 6l-6 6 6 6",
+  arrow_right: "M5 12h14M13 6l6 6-6 6",
   help: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01",
 };
 

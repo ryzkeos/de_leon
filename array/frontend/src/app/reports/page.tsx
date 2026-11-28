@@ -6,7 +6,8 @@ import { PageHead } from "@/components/common/page_head";
 import { SectionHead } from "@/components/common/section_head";
 import { StatCard } from "@/components/common/stat_card";
 import { TableWrapper } from "@/components/common/table_wrapper";
-import { TextField } from "@/components/common/text_field";
+import { DateField } from "@/components/common/date_field";
+import { Row } from "@/components/common/row";
 import { api_data, query_string } from "@/services/api_service";
 import { use_async_data } from "@/shared/hooks/use_async_data";
 import { format_text } from "@/shared/utils/format_text";
@@ -46,24 +47,24 @@ function Reports() {
       <PageHead title="Reports" subtitle="Income per floor, vehicle type and payment method." />
       <div className="card">
         <div className="form_row">
-          <TextField label="From" type="date" value={from} onChange={set_from} />
-          <TextField label="To" type="date" value={to} onChange={set_to} error={invalid ? "End Date Must Be After The Start Date" : undefined} />
+          <DateField label="From" value={from} onChange={set_from} />
+          <DateField label="To" value={to} onChange={set_to} error={invalid ? "End Date Must Be After The Start Date" : undefined} />
         </div>
       </div>
       <DataBoundary status={report.status} error={report.error} onRetry={report.reload} is_empty={!data} empty_title="Pick A Valid Date Range">
         {data && (
           <>
-            <div className="stat_grid">
+            <Row justify="around" wrap className="stat_grid">
               <StatCard label="Total Income" value={format_money(data.total_cents)} tone="success" />
               <StatCard label="Payments" value={format_number(data.payments)} />
               <StatCard label="Lost Ticket Fees" value={format_money(data.lost_fees_cents)} tone="warning" />
-            </div>
-            <div className="card_grid">
+            </Row>
+            <Row justify="center" wrap className="card_grid">
               <BreakdownTable label="Income Per Floor" name_header="Floor" rows={data.by_level.map((r) => ({ ...r, name: r.level_name }))} />
               <BreakdownTable label="Income Per Vehicle Type" name_header="Vehicle Type" rows={data.by_vehicle_type.map((r) => ({ ...r, name: r.vehicle_type_name }))} />
               <BreakdownTable label="Income Per Method" name_header="Method" rows={data.by_method.map((r) => ({ ...r, name: format_text(r.method) }))} />
               <BreakdownTable label="Income Per Attendant" name_header="Attendant" rows={data.by_attendant.map((r) => ({ ...r, name: r.full_name }))} />
-            </div>
+            </Row>
           </>
         )}
       </DataBoundary>

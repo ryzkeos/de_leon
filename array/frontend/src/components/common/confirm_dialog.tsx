@@ -21,8 +21,8 @@ export function ConfirmDialog({ open, title, message, confirm_label, danger = fa
       onClose={onClose}
       footer={
         <>
-          <Button onClick={onClose} grow>Cancel</Button>
-          <Button variant={danger ? "danger" : "primary"} loading={loading} onClick={onConfirm} grow>{confirm_label}</Button>
+          <Button onClick={onClose}>Cancel</Button>
+          <Button variant={danger ? "danger" : "primary"} loading={loading} onClick={onConfirm}>{confirm_label}</Button>
         </>
       }
     >

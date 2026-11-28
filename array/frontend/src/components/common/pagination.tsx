@@ -5,9 +5,9 @@ export function Pagination({ page, page_size, total, onChange }: { page: number;
   const pages = Math.max(1, Math.ceil(total / page_size));
   return (
     <div className="pager">
-      <Button onClick={() => onChange(page - 1)} disabled={page <= 1} grow>Previous</Button>
+      <Button onClick={() => onChange(page - 1)} disabled={page <= 1}>Previous</Button>
       <span className="muted">Page {format_number(page)} Of {format_number(pages)}</span>
-      <Button onClick={() => onChange(page + 1)} disabled={page >= pages} grow>Next</Button>
+      <Button onClick={() => onChange(page + 1)} disabled={page >= pages}>Next</Button>
     </div>
   );
 }
