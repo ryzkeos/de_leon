@@ -1,0 +1,24 @@
+@page "/account/login"
+@model LoginModel
+@{
+    ViewData["Title"] = "Log In";
+}
+
+<section class="auth_card" aria-labelledby="auth_title">
+    <div class="auth_head">
+        <ui-icon name="layers"></ui-icon>
+        <h1 class="auth_title" id="auth_title">Student Task Tracker</h1>
+        <p class="auth_sub">@TextFormat.Format("Welcome back. Log in to see your tasks.")</p>
+    </div>
+
+    <form method="post">
+        <input type="hidden" asp-for="ReturnUrl" />
+        <ui-field asp-for="Input.Email" label="Email" type="email" autocomplete="username" required="true" />
+        <ui-field asp-for="Input.Password" label="Password" type="password" autocomplete="current-password" required="true" />
+        <div class="btn_row">
+            <ui-button type="submit" variant="primary" icon="lock">Log In</ui-button>
+        </div>
+    </form>
+
+    <p class="auth_foot">New here? <a href="/account/register">Create Account</a></p>
+</section>
