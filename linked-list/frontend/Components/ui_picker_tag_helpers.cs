@@ -157,7 +157,7 @@ public class UiDateTimeFieldTagHelper : TagHelper
 
         var inner = new StringBuilder();
         inner.Append($"<input type=\"hidden\" id=\"{id}\" name=\"{HtmlEncoder.Default.Encode(name)}\" value=\"{HtmlEncoder.Default.Encode(stored)}\" data-datetime-value />");
-        inner.Append("<div class=\"row row_between ui_datetime_row\">");
+        inner.Append("<div class=\"row row_evenly ui_datetime_row\">");
         inner.Append(PickerMarkup.Part("date", $"{id}_date", null, id, $"{label} Date", datePart, PickerMarkup.DateDisplay(datePart), "", invalid, Required));
         inner.Append(PickerMarkup.Part("time", $"{id}_time", null, id, $"{label} Time", timePart, PickerMarkup.TimeDisplay(timePart), DefaultTime, invalid, Required));
         inner.Append("</div>");

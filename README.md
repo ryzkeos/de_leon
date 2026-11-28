@@ -47,3 +47,7 @@ The Array, Stack and Queue projects use the same shape. The backend is Node and 
 - Gave each event its own booths in Event Queue and used the queue numbers on the board.
 - Added the queue-first screens and the queue steps to Event Queue.
 - Added custom date and time pickers and the Row component to the Student Task Tracker.
+
+### v0.5 (2026-11-29)
+
+- Made the rows of the Student Task Tracker fill their parent width and added search to its subjects page.

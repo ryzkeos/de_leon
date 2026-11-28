@@ -12,7 +12,7 @@ The school data is stored in a SQLite file at `backend/data/student_task_tracker
 
 The app is C# on .NET Razor Pages over SQLite through Entity Framework Core. The backend folder holds the web app, the database and the JSON API. The frontend folder is a Razor class library with the shared tag helpers, the icons, the design tokens, the styles and the scripts. The app listens on `http://0.0.0.0:5080`, and a JSON API sits under `/api` behind the session cookie.
 
-The shared pieces other systems can reuse are the tag helpers (`ui-button`, `ui-field`, `ui-icon`, `ui-page-head`, `ui-section-head`, `ui-table-wrapper`, `ui-empty-state`, `ui-chip`, `ui-modal`), the `ui-row` Row for same-type children (`justify` of start, center, end, between, around or evenly, and `wrap` off by default), the `ui-date-field`, `ui-time-field` and `ui-date-time-field` pickers with their shared popover in `pickers.js` (stored values stay `YYYY-MM-DD`, `HH:mm` and `YYYY-MM-DDTHH:mm`), the `TextFormat.Format` title case rules, the one icon set, the token based styles, the `app.js` behaviors and the backend services.
+The shared pieces other systems can reuse are the tag helpers (`ui-button`, `ui-field`, `ui-icon`, `ui-page-head`, `ui-section-head`, `ui-table-wrapper`, `ui-empty-state`, `ui-chip`, `ui-modal`), the `ui-row` Row for same-type children (`justify` defaults to evenly, children expand to fill the parent, a lone child spans the full width, and `wrap` is off by default), the `ui-date-field`, `ui-time-field` and `ui-date-time-field` pickers with their shared popover in `pickers.js` (stored values stay `YYYY-MM-DD`, `HH:mm` and `YYYY-MM-DDTHH:mm`), the `TextFormat.Format` title case rules, the one icon set, the token based styles, the `app.js` behaviors and the backend services.
 
 ## Credits
 
@@ -35,3 +35,8 @@ The shared pieces other systems can reuse are the tag helpers (`ui-button`, `ui-
 - Replaced native date and time inputs with custom date, time and date-time fields.
 - Added the Row component and moved button groups, nav, stat cards and card rows to it.
 - Hid native browser controls for date, select, number, search and password inputs.
+
+### v0.3 (2026-11-29)
+
+- Made every button, card and stat row fill its parent width with even spacing, including a lone item on mobile.
+- Added search to the subjects page with the filter button at the right of the search field.

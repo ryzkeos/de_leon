@@ -9,7 +9,7 @@
         <ui-button href="/tasks/edit" variant="primary" icon="plus" short-label="Add">Add Task</ui-button>
     </ui-page-head>
 
-    <ui-row justify="around" wrap="true" class="stat_row">
+    <ui-row justify="evenly" wrap="true" class="stat_row">
         <div class="stat_card"><span class="stat_label">Total Tasks</span><span class="stat_value">@Model.Summary.Total</span></div>
         <div class="stat_card"><span class="stat_label">To Do</span><span class="stat_value">@Model.Summary.Todo</span></div>
         <div class="stat_card"><span class="stat_label">In Progress</span><span class="stat_value">@Model.Summary.InProgress</span></div>
@@ -28,7 +28,7 @@
 
     @if (Model.StaffStats.Count > 0)
     {
-        <ui-row justify="around" wrap="true" class="stat_row">
+        <ui-row justify="evenly" wrap="true" class="stat_row">
             @foreach (var stat in Model.StaffStats)
             {
                 <div class="stat_card"><span class="stat_label">@stat.Label</span><span class="stat_value">@stat.Value</span></div>
@@ -36,7 +36,7 @@
         </ui-row>
     }
 
-    <ui-row justify="center" wrap="true" class="card_row">
+    <ui-row justify="evenly" wrap="true" class="card_row">
         <section class="card" aria-label="Due soon">
             <ui-section-head title="Due Soon"><a href="/tasks">View All</a></ui-section-head>
             @if (Model.DueSoon.Count == 0)
@@ -78,7 +78,7 @@
         </section>
     </ui-row>
 
-    <ui-row justify="center" wrap="true" class="card_row">
+    <ui-row justify="evenly" wrap="true" class="card_row">
         <section class="card" aria-label="Classes today">
             <ui-section-head title="Classes Today"><a href="/schedule">Full Schedule</a></ui-section-head>
             @if (Model.TodayClasses.Count == 0)
