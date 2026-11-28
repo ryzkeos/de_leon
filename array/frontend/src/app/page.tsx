@@ -42,7 +42,7 @@ function Dashboard() {
     <>
       <PageHead title="Dashboard" subtitle="Tap a free slot to issue a ticket. Tap an occupied slot to take payment." actions={<Button icon="refresh" onClick={refresh}>Refresh</Button>} />
       <DataBoundary status={board.status} error={board.error} onRetry={board.reload} is_empty={!board.data?.levels.length} empty_title="No Levels Yet" empty_body="Ask a manager to add levels, areas and slots." skeleton_lines={5}>
-        <Row justify="around" wrap className="stat_grid">
+        <Row justify="around" wrap fill className="stat_grid">
           <StatCard label="Total Slots" value={format_number(totals.total)} />
           <StatCard label="Available" value={format_number(totals.available)} tone="success" />
           <StatCard label="Occupied" value={format_number(totals.occupied)} tone="info" />

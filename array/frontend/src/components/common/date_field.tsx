@@ -109,7 +109,7 @@ export function DateField({ label, value, onChange, error, min_year, max_year, c
               );
             })}
           </div>
-          <Row justify="between">
+          <Row justify="between" fill>
             <Button variant="text" onClick={() => pick(today)}>Today</Button>
             {clearable && <Button variant="text" onClick={() => { onChange(""); set_open(false); trigger.current?.focus(); }}>Clear</Button>}
           </Row>

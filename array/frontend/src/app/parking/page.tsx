@@ -161,7 +161,7 @@ function ParkingManager() {
         {overview.data?.levels.map((level) => (
           <section key={level.id} className="card" aria-label={level.name}>
             <SectionHead title={level.name} note={<>{format_number(level.available)} Free Of {format_number(level.total)} {level.is_active ? "" : "(Closed)"}</>} />
-            <Row justify="between">
+            <Row justify="between" fill>
               <Button icon="plus" onClick={() => set_dialog({ kind: "area", level })}>Add Area</Button>
               <Button onClick={() => toggle_level(level)}>{level.is_active ? "Close Level" : "Open Level"}</Button>
             </Row>
@@ -169,7 +169,7 @@ function ParkingManager() {
               {level.areas.map((area) => (
                 <li key={area.id} className="area_row">
                   <span title={`${area.name} (${area.vehicle_type_name})`}>{area.name}</span>
-                  <Row justify="between">
+                  <Row justify="between" fill>
                     <Button onClick={() => set_dialog({ kind: "view", area, level })}>Slots</Button>
                     <Button icon="plus" onClick={() => set_dialog({ kind: "slots", area })}>Add</Button>
                   </Row>
