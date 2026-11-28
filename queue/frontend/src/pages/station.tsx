@@ -18,7 +18,7 @@ import { AppLayout } from "@/layouts/app_layout";
 import { api_get, api_post, query_string } from "@/services/api_service";
 import { use_async_data } from "@/shared/hooks/use_async_data";
 import { error_message } from "@/shared/utils/form_utils";
-import { full_name } from "@/shared/utils/formatters";
+import { format_queue_number, full_name } from "@/shared/utils/formatters";
 import { use_auth } from "@/state/auth_context";
 import type { Booth, EventItem, QueueRow, Ticket } from "@/types/models";
 
@@ -83,7 +83,7 @@ export default function StationPage() {
 
   return (
     <AppLayout roles={["staff", "admin"]}>
-      <PageHead title="Station" subtitle="Check in, finish, and call tickets." />
+      <PageHead title="Queue Desk" subtitle="Check in, finish, and call the next number." />
       {events.status === "loading" ? <Skeleton rows={2} /> : null}
       {events.status === "error" ? <ErrorState message={events.error?.message ?? ""} onRetry={events.reload} /> : null}
       {events.status === "success" && usable.length === 0 ? <EmptyState icon="calendar" title="No Active Events" body="Events that are open, running, or finished appear here." /> : null}
@@ -95,7 +95,7 @@ export default function StationPage() {
           {selected && selected.status !== "running" ? <Banner kind="warning">{selected.status === "open" ? "This event has not started. Check in opens when it is running." : "This event is finished. You can still finish late tickets and serve the queue."}</Banner> : null}
 
           <div className="page_block">
-            <SectionHead title="Booths" note={booth_list.length} />
+            <SectionHead title="Booth Queues" note={booth_list.length} />
             {booths.status === "loading" ? <Skeleton rows={2} height="10rem" /> : null}
             {booths.status === "error" ? <ErrorState message={booths.error?.message ?? ""} onRetry={booths.reload} /> : null}
             {booths.status === "success" && booth_list.length === 0 ? <EmptyState icon="booth" title="No Booths" body="Ask an admin to give this event booths." /> : null}
@@ -105,6 +105,7 @@ export default function StationPage() {
                   <BoothCard
                     booth={booth}
                     serving={serving_by_booth.get(booth.id)}
+                    next_up={queue_rows.filter((row) => row.booth_id === booth.id && row.status === "waiting").slice(0, 3)}
                     allowed={can_act(booth)}
                     busy={busy}
                     on_call={() => void run(() => api_post(`/booths/${booth.id}/call_next`), "Ticket called.")}
@@ -118,7 +119,7 @@ export default function StationPage() {
           </div>
 
           <div className="page_block">
-            <SectionHead title="Tickets" note={tickets.data ? `${tickets.data.total}` : undefined} />
+            <SectionHead title="Find Ticket" note={tickets.data ? `${tickets.data.total}` : undefined} />
             <div className="filter_row">
               <TextField label="Search Ticket Or Name" type="search" value={search} onChange={set_search} />
               <SelectField label="Status" value={status} onChange={set_status} options={STATUS_OPTIONS} placeholder="All" />
@@ -149,7 +150,7 @@ export default function StationPage() {
                           <td>{ticket.number}</td>
                           <td title={name}>{name}</td>
                           <td data-align="center"><StatusTag value={ticket.status} /></td>
-                          <td data-align="center">{in_queue && ticket.queue ? `No. ${ticket.queue.queue_number}, Booth ${ticket.queue.booth_number ?? "Pending"}` : "None"}</td>
+                          <td data-align="center">{in_queue && ticket.queue ? `${format_queue_number(ticket.queue.queue_number)}, Booth ${ticket.queue.booth_number ?? "Pending"}` : "None"}</td>
                           <td data-align="center">
                             <span className="table_actions">
                               {ticket.status === "registered" ? <IconButton icon="check" label="Check In" disabled={!running || busy} reason="The event is not running" onClick={() => void run(() => api_post(`/tickets/${ticket.id}/check_in`), "Ticket joined.")} /> : null}
@@ -168,7 +169,7 @@ export default function StationPage() {
           </div>
 
           <div className="page_block">
-            <SectionHead title="Queue" note={queue_rows.length} />
+            <SectionHead title="Live Queue" note={queue_rows.length} />
             {queue.status === "loading" ? <Skeleton rows={4} /> : null}
             {queue.status === "error" ? <ErrorState message={queue.error?.message ?? ""} onRetry={queue.reload} /> : null}
             {queue.status === "success" ? (

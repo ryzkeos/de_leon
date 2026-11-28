@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Row } from "@/components/common/row";
 import { useRouter } from "next/router";
 import { useEffect } from "react";
 import { EmptyState } from "@/components/common/empty_state";
@@ -29,10 +30,10 @@ export default function LandingPage() {
       <section className="hero">
         <h1>{APP_NAME}</h1>
         <p className="muted">{format_text(APP_TAGLINE)}</p>
-        <div className="button_row">
+        <Row>
           <Link href="/login" className="button button_primary">{format_text("Log In")}</Link>
           <Link href="/signup" className="button">{format_text("Sign Up")}</Link>
-        </div>
+        </Row>
       </section>
       <section className="page_block" aria-label="Open Events">
         <h2>{format_text("Open Events")}</h2>

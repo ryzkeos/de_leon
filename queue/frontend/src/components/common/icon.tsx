@@ -30,6 +30,7 @@ const PATHS = {
   alert: "M12 3l10 18H2zM12 10v5M12 18h.01",
   help: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01",
   arrow_left: "M19 12H5M11 6l-6 6 6 6",
+  arrow_right: "M5 12h14M13 6l6 6-6 6",
   megaphone: "M3 11v2a1 1 0 0 0 1 1h3l8 4V6L7 10H4a1 1 0 0 0-1 1zM19 9a4 4 0 0 1 0 6",
   tag: "M3 12V4h8l10 10-8 8z M7.5 8h.01",
 } as const;

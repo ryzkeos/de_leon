@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Row } from "@/components/common/row";
 import { useRouter } from "next/router";
 import { useState } from "react";
 import { Banner } from "@/components/common/banner";
@@ -91,17 +92,17 @@ export default function EventDetailPage() {
               <div className="card">
                 <SectionHead title="Register" />
                 <p className="muted">{format_text("You need a complete profile to get a ticket.")}</p>
-                <div className="button_row">
+                <Row>
                   <Button variant="primary" icon="ticket" loading={busy} onClick={() => void register()}>Get Ticket</Button>
                   <Link href="/profile" className="button">{format_text("Edit Profile")}</Link>
-                </div>
+                </Row>
               </div>
             ) : (
               <Banner kind="warning">{`${STATUS_LABELS[item.registration_state] ?? "Not Available"}: registration is not accepting tickets now.`}</Banner>
             )
           ) : null}
           {user?.role === "admin" ? (
-            <div className="button_row"><Link href={`/admin/events/${item.id}`} className="button button_primary">{format_text("Manage Event")}</Link></div>
+            <Row><Link href={`/admin/events/${item.id}`} className="button button_primary">{format_text("Manage Event")}</Link></Row>
           ) : null}
         </>
       ) : null}

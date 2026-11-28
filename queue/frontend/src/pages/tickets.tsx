@@ -22,11 +22,11 @@ export default function TicketsPage() {
 
   return (
     <AppLayout roles={["participant"]}>
-      <PageHead title="My Tickets" subtitle="Track your queue number and booth." />
+      <PageHead title="My Queue" subtitle="Your place in line, updated live." />
       {tickets.status === "loading" ? <Skeleton rows={3} height="10rem" /> : null}
       {tickets.status === "error" ? <ErrorState message={tickets.error?.message ?? ""} onRetry={tickets.reload} /> : null}
       {tickets.status === "success" && list.length === 0 ? (
-        <EmptyState icon="ticket" title="No Tickets Yet" body="Register for an event to get your first ticket." action={<Link href="/events" className="button button_primary">{format_text("Browse Events")}</Link>} />
+        <EmptyState icon="ticket" title="Not In Any Queue" body="Register for an event to get a ticket. Your queue number comes when you finish." action={<Link href="/events" className="button button_primary">{format_text("Browse Events")}</Link>} />
       ) : null}
       {active.length > 0 ? (
         <div className="page_block">
