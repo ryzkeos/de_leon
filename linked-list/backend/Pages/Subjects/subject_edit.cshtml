@@ -25,10 +25,10 @@
                 <ui-field asp-for="Input.Color" label="Color" items="Model.ColorOptions" />
             </div>
             <ui-field asp-for="Input.Description" label="Description" type="textarea" rows="3" max-length="500" />
-            <div class="btn_row btn_row_end">
+            <ui-row justify="between">
                 <ui-button href="/subjects" variant="secondary" icon="x">Cancel</ui-button>
                 <ui-button type="submit" variant="primary" icon="check">Save Subject</ui-button>
-            </div>
+            </ui-row>
         </form>
     </section>
 
@@ -59,13 +59,13 @@
             <form method="post" asp-page-handler="AddMeeting" asp-route-id="@Model.SubjectId">
                 <div class="field_row">
                     <ui-field asp-for="Meeting.Day" label="Day" items="Model.DayOptions" />
-                    <ui-field asp-for="Meeting.StartTime" label="Start" type="time" />
-                    <ui-field asp-for="Meeting.EndTime" label="End" type="time" />
+                    <ui-time-field asp-for="Meeting.StartTime" label="Start" default-time="08:00" />
+                    <ui-time-field asp-for="Meeting.EndTime" label="End" default-time="09:00" />
                     <ui-field asp-for="Meeting.Room" label="Room" max-length="40" />
                 </div>
-                <div class="btn_row btn_row_end">
+                <ui-row justify="between">
                     <ui-button type="submit" variant="primary" icon="plus">Add Meeting</ui-button>
-                </div>
+                </ui-row>
             </form>
         </section>
     }

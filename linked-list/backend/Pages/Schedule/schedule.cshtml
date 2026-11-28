@@ -19,7 +19,7 @@
     }
     else
     {
-        <div class="card_grid card_grid_auto">
+        <ui-row justify="center" wrap="true" class="card_row card_row_small">
             @foreach (var day in Model.Days)
             {
                 <section class="card" aria-label="@day.Day">
@@ -45,6 +45,6 @@
                     }
                 </section>
             }
-        </div>
+        </ui-row>
     }
 </div>

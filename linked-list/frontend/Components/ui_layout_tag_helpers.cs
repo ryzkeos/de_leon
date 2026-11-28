@@ -14,7 +14,7 @@ public class UiPageHeadTagHelper : TagHelper
         var encoder = HtmlEncoder.Default;
         var actions = (await output.GetChildContentAsync()).GetContent();
         var subtitle = string.IsNullOrWhiteSpace(Subtitle) ? "" : $"<p class=\"page_head_sub\">{encoder.Encode(TextFormat.Format(Subtitle))}</p>";
-        var actionHtml = string.IsNullOrWhiteSpace(actions) ? "" : $"<div class=\"page_head_actions\">{actions}</div>";
+        var actionHtml = string.IsNullOrWhiteSpace(actions) ? "" : $"<div class=\"row row_between page_head_actions\">{actions}</div>";
 
         output.TagName = "div";
         output.TagMode = TagMode.StartTagAndEndTag;

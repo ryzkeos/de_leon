@@ -74,29 +74,44 @@ ul.plain_list {
   white-space: nowrap;
 }
 
-input[type="date"]::-webkit-calendar-picker-indicator,
-input[type="time"]::-webkit-calendar-picker-indicator,
-input[type="datetime-local"]::-webkit-calendar-picker-indicator {
-  opacity: 0;
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  cursor: pointer;
-}
-
 input[type="date"],
 input[type="time"],
-input[type="datetime-local"] {
+input[type="datetime-local"],
+input[type="month"],
+input[type="week"] {
   appearance: none;
+  -webkit-appearance: none;
   -moz-appearance: textfield;
 }
 
-@supports (-moz-appearance: none) {
-  input[type="date"],
-  input[type="time"],
-  input[type="datetime-local"] {
-    padding-right: 2.75rem;
-  }
+input[type="date"]::-webkit-calendar-picker-indicator,
+input[type="time"]::-webkit-calendar-picker-indicator,
+input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+input[type="month"]::-webkit-calendar-picker-indicator,
+input[type="week"]::-webkit-calendar-picker-indicator,
+input[type="date"]::-webkit-inner-spin-button,
+input[type="time"]::-webkit-inner-spin-button,
+input[type="datetime-local"]::-webkit-inner-spin-button,
+input[type="month"]::-webkit-inner-spin-button,
+input[type="week"]::-webkit-inner-spin-button,
+input[type="date"]::-webkit-clear-button,
+input[type="time"]::-webkit-clear-button,
+input[type="datetime-local"]::-webkit-clear-button,
+input[type="month"]::-webkit-clear-button,
+input[type="week"]::-webkit-clear-button {
+  appearance: none;
+  -webkit-appearance: none;
+  display: none;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+select::-ms-expand {
+  display: none;
 }
 
 input::-ms-reveal,
@@ -106,6 +121,7 @@ input::-ms-clear {
 
 input[type="search"]::-webkit-search-cancel-button {
   appearance: none;
+  -webkit-appearance: none;
   display: none;
 }
 
@@ -117,6 +133,7 @@ input[type="number"] {
 input[type="number"]::-webkit-outer-spin-button,
 input[type="number"]::-webkit-inner-spin-button {
   appearance: none;
+  -webkit-appearance: none;
   margin: 0;
 }
 

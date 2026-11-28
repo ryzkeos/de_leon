@@ -44,10 +44,12 @@
         @if (Model.TotalPages > 1)
         {
             <nav class="pager" aria-label="Pages">
+            <ui-row justify="between">
                 <ui-button href="@(Model.PageNumber > 1 ? $"?PageNumber={Model.PageNumber - 1}" : null)" variant="secondary" icon="back" aria-disabled="@(Model.PageNumber <= 1 ? "true" : null)">Previous</ui-button>
                 <span class="pager_info">Page @Model.PageNumber of @Model.TotalPages</span>
                 <ui-button href="@(Model.PageNumber < Model.TotalPages ? $"?PageNumber={Model.PageNumber + 1}" : null)" variant="secondary" aria-disabled="@(Model.PageNumber >= Model.TotalPages ? "true" : null)">Next</ui-button>
-            </nav>
+            </ui-row>
+        </nav>
         }
     }
 </div>

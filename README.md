@@ -46,3 +46,4 @@ The Array, Stack and Queue projects use the same shape. The backend is Node and 
 - Added the Row layout to the button groups, the modal footers, the navigation, the stat cards and the card grids.
 - Gave each event its own booths in Event Queue and used the queue numbers on the board.
 - Added the queue-first screens and the queue steps to Event Queue.
+- Added custom date and time pickers and the Row component to the Student Task Tracker.

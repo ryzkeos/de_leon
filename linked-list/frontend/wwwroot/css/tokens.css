@@ -24,6 +24,7 @@
   --layer_header: 20;
   --layer_menu: 30;
   --layer_modal: 50;
+  --layer_popover: 55;
   --layer_toast: 60;
 
   --ease_out: cubic-bezier(0.2, 0.7, 0.2, 1);

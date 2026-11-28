@@ -59,7 +59,7 @@
 
   document.addEventListener("keydown", function (event) {
     var top = openModals[openModals.length - 1];
-    if (!top) return;
+    if (!top || event.defaultPrevented) return;
     if (event.key === "Escape") {
       event.preventDefault();
       closeModal(top);

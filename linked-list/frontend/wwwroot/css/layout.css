@@ -139,7 +139,7 @@
 
 .nav_link {
   display: flex;
-  flex: 1 0 auto;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   gap: var(--space_2);
