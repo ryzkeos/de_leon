@@ -12,7 +12,7 @@ The Stack project is the Sports Information System. Visitors drill down from a s
 
 The Queue project is Event Queue. Admins create events, assign booths from one shared pool and open registration, participants sign up and get a ticket number, and on the day the staff call the next number to a booth and mark it claimed. A public board shows who is being served on any device. It lives in the queue folder.
 
-The Linked List project is the Student Task Tracker. Students keep their school tasks, subtasks, subjects and schedule in one place, teachers send tasks to a whole subject, and admins manage users, terms, programs and sections. It lives in the linked-list folder, under student_task_tracker-v0.1, and is built with C# on .NET Razor Pages over SQLite.
+The Linked List project is the Student Task Tracker. Students keep their school tasks, subtasks, subjects and schedule in one place, teachers send tasks to a whole subject, and admins manage users, terms, programs and sections. It lives in the linked-list folder and is built with C# on .NET Razor Pages over SQLite.
 
 The Array, Stack and Queue projects use the same shape. The backend is Node and Express with TypeScript over a local SQLite file, the frontend is React, TypeScript and Vite, and the roles are enforced by the backend only. The frontend proxies the api and the uploads to the backend, so another device on the same network needs one address only, and private network origins are allowed by default.
 
