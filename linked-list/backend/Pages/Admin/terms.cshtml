@@ -7,22 +7,22 @@
 <div class="page_stack">
     <ui-page-head title="Terms" subtitle="School terms and the current term."></ui-page-head>
 
-    <div class="card_grid card_grid_two">
+    <ui-row justify="center" wrap="true" class="card_row">
         <section class="card" aria-label="Add term">
             <ui-section-head title="Add Term"></ui-section-head>
             <form method="post">
                 <ui-field asp-for="Input.Name" label="Name" required="true" max-length="60" />
                 <div class="field_row">
-                    <ui-field asp-for="Input.StartDate" label="Start Date" type="date" required="true" />
-                    <ui-field asp-for="Input.EndDate" label="End Date" type="date" required="true" />
+                    <ui-date-field asp-for="Input.StartDate" label="Start Date" required="true" />
+                    <ui-date-field asp-for="Input.EndDate" label="End Date" required="true" />
                 </div>
                 <label class="subject_tag">
                     <input type="checkbox" name="Input.IsCurrent" value="true" checked="@Model.Input.IsCurrent" />
                     <span>Make This The Current Term</span>
                 </label>
-                <div class="btn_row">
+                <ui-row justify="between">
                     <ui-button type="submit" variant="primary" icon="plus">Add Term</ui-button>
-                </div>
+                </ui-row>
             </form>
         </section>
 
@@ -40,7 +40,7 @@
                         <div class="line_item">
                             <span class="line_item_text" title="@item.Name">@item.Name</span>
                             <span class="line_item_meta">@Clock.DateText(item.StartDate) to @Clock.DateText(item.EndDate)</span>
-                            <span class="cell_actions">
+                            <ui-row justify="center">
                                 @if (item.IsCurrent)
                                 {
                                     <ui-chip kind="success" icon="check">Current</ui-chip>
@@ -54,11 +54,11 @@
                                 <form method="post" asp-page-handler="Delete" asp-route-id="@item.Id" class="inline_form">
                                     <ui-button type="submit" variant="ghost" icon="trash" icon-only="true" data-confirm="Delete this term?" data-confirm-action="Delete Term">Delete Term</ui-button>
                                 </form>
-                            </span>
+                            </ui-row>
                         </div>
                     }
                 </div>
             }
         </section>
-    </div>
+    </ui-row>
 </div>

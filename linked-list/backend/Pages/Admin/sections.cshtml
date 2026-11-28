@@ -7,16 +7,16 @@
 <div class="page_stack">
     <ui-page-head title="Sections" subtitle="Class sections by program and year."></ui-page-head>
 
-    <div class="card_grid card_grid_two">
+    <ui-row justify="center" wrap="true" class="card_row">
         <section class="card" aria-label="Add section">
             <ui-section-head title="Add Section"></ui-section-head>
             <form method="post">
                 <ui-field asp-for="Input.ProgramId" label="Program" items="Model.ProgramOptions" required="true" />
                 <ui-field asp-for="Input.YearLevel" label="Year Level" items="Model.YearOptions" />
                 <ui-field asp-for="Input.Name" label="Section Name" required="true" max-length="40" />
-                <div class="btn_row">
+                <ui-row justify="between">
                     <ui-button type="submit" variant="primary" icon="plus">Add Section</ui-button>
-                </div>
+                </ui-row>
             </form>
         </section>
 
@@ -41,5 +41,5 @@
                 </div>
             }
         </section>
-    </div>
+    </ui-row>
 </div>

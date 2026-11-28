@@ -24,6 +24,7 @@
 
     bool Active(string href) => href == "/" ? path == "/" : path.StartsWith(href, StringComparison.OrdinalIgnoreCase);
 
+    var icon_names = new[] { "alert", "check_circle", "back", "next", "chevron_down" };
     var toast_message = TempData["toast"] as string;
     var toast_kind = TempData["toast_kind"] as string ?? "success";
 }
@@ -36,13 +37,14 @@
     <link rel="icon" href="~/_content/StudentTaskTracker.Ui/favicon.svg" type="image/svg+xml" />
     <script>
         try { document.documentElement.dataset.theme = localStorage.getItem("stt_theme") === "light" ? "light" : "dark"; } catch (e) { }
-        window.__icons = { alert: '@Html.Raw(Icons.Inner("alert").Replace("'", "\\'"))', check_circle: '@Html.Raw(Icons.Inner("check_circle").Replace("'", "\\'"))' };
+        window.__icons = @Html.Raw(JsonSerializer.Serialize(icon_names.ToDictionary(n => n, n => Icons.Inner(n))).Replace("<", "\\u003c"));
     </script>
     <link rel="stylesheet" href="~/_content/StudentTaskTracker.Ui/css/tokens.css" />
     <link rel="stylesheet" href="~/_content/StudentTaskTracker.Ui/css/base.css" />
     <link rel="stylesheet" href="~/_content/StudentTaskTracker.Ui/css/components.css" />
     <link rel="stylesheet" href="~/_content/StudentTaskTracker.Ui/css/layout.css" />
     <script src="~/_content/StudentTaskTracker.Ui/js/app.js" defer></script>
+    <script src="~/_content/StudentTaskTracker.Ui/js/pickers.js" defer></script>
 </head>
 <body>
     <a class="skip_link" href="#main">Skip to Content</a>
@@ -75,7 +77,7 @@
                     </div>
                 </div>
             </header>
-            <nav class="main_nav" aria-label="Main">
+            <nav class="main_nav row row_around" aria-label="Main">
                 @foreach (var item in nav)
                 {
                     <a class="nav_link" href="@item.Href" aria-current="@(Active(item.Href) ? "page" : null)">
@@ -93,10 +95,10 @@
     <div id="modal_root">
         <ui-modal id="confirm_dialog" title="Please Confirm">
             <p id="confirm_message"></p>
-            <div class="modal_footer">
+            <ui-row justify="between">
                 <ui-button variant="secondary" data-close-modal="true">Cancel</ui-button>
                 <ui-button variant="danger" id="confirm_accept">Confirm</ui-button>
-            </div>
+            </ui-row>
         </ui-modal>
         <ui-modal id="password_help" title="Password Rules">
             <ul class="modal_list">
@@ -105,9 +107,9 @@
                 <li>Add a lowercase letter.</li>
                 <li>Add a number.</li>
             </ul>
-            <div class="modal_footer">
+            <ui-row justify="between">
                 <ui-button variant="primary" data-close-modal="true">Got It</ui-button>
-            </div>
+            </ui-row>
         </ui-modal>
     </div>
 

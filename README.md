@@ -39,3 +39,7 @@ The Array, Stack and Queue projects use the same shape. The backend is Node and 
 ### v0.3 (2026-11-28)
 
 - Added the Student Task Tracker with the roles, the tasks, the subjects, the schedule, the events and the admin tools.
+
+### v0.4 (2026-11-28)
+
+- Added custom date and time pickers and the Row component to the Student Task Tracker.

@@ -27,12 +27,12 @@
                 <ui-field asp-for="Input.Title" label="Title" required="true" max-length="160" />
                 <ui-field asp-for="Input.Description" label="Description" type="textarea" rows="4" max-length="2000" />
                 <div class="field_row">
-                    <ui-field asp-for="Input.DueLocal" label="Due" type="datetime-local" required="true" />
+                    <ui-date-time-field asp-for="Input.DueLocal" label="Due" required="true" default-time="23:59" />
                     <ui-field asp-for="Input.MaxScore" label="Top Score" type="number" step="any" min="0" input-mode="decimal" />
                 </div>
-                <div class="btn_row btn_row_end">
+                <ui-row justify="between">
                     <ui-button type="submit" variant="primary" icon="send">Send To Students</ui-button>
-                </div>
+                </ui-row>
             </form>
         </section>
     }

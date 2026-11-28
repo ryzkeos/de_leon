@@ -33,9 +33,9 @@
             <ui-field asp-for="Input.Password" label="Password" type="password" autocomplete="new-password" password-help="true" required="true" />
             <ui-field asp-for="Input.ConfirmPassword" label="Confirm Password" type="password" autocomplete="new-password" password-help="true" required="true" />
         </div>
-        <div class="btn_row">
+        <ui-row justify="between">
             <ui-button type="submit" variant="primary" icon="check">Create Account</ui-button>
-        </div>
+        </ui-row>
     </form>
 
     <p class="auth_foot">Already have an account? <a href="/account/login">Log In</a></p>

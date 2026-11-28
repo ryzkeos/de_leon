@@ -7,15 +7,15 @@
 <div class="page_stack">
     <ui-page-head title="Programs" subtitle="Degree programs students belong to."></ui-page-head>
 
-    <div class="card_grid card_grid_two">
+    <ui-row justify="center" wrap="true" class="card_row">
         <section class="card" aria-label="Add program">
             <ui-section-head title="Add Program"></ui-section-head>
             <form method="post">
                 <ui-field asp-for="Input.Code" label="Code" required="true" max-length="20" />
                 <ui-field asp-for="Input.Name" label="Name" required="true" max-length="120" />
-                <div class="btn_row">
+                <ui-row justify="between">
                     <ui-button type="submit" variant="primary" icon="plus">Add Program</ui-button>
-                </div>
+                </ui-row>
             </form>
         </section>
 
@@ -40,5 +40,5 @@
                 </div>
             }
         </section>
-    </div>
+    </ui-row>
 </div>

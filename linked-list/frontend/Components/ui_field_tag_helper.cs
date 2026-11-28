@@ -44,7 +44,7 @@ public class UiFieldTagHelper : TagHelper
         var value = type == "password" ? "" : entry?.AttemptedValue ?? ValueText(For.Model, type);
         var invalid = !string.IsNullOrEmpty(error);
 
-        var floatAlways = type is "date" or "time" or "datetime-local" or "select" || Items is not null;
+        var floatAlways = Items is not null;
         var kind = Items is not null ? "select" : type == "textarea" ? "textarea" : type;
 
         var attrs = new StringBuilder();
@@ -98,8 +98,6 @@ public class UiFieldTagHelper : TagHelper
     private string Adornments(string type, string kind, string id)
     {
         if (kind == "select") return $"<span class=\"ui_field_icon\">{Icons.Svg("chevron_down")}</span>";
-        if (type == "date" || type == "datetime-local") return $"<span class=\"ui_field_icon\">{Icons.Svg("calendar")}</span>";
-        if (type == "time") return $"<span class=\"ui_field_icon\">{Icons.Svg("clock")}</span>";
         if (type == "search")
         {
             return "<button type=\"submit\" class=\"ui_field_button\" aria-label=\"Search\" title=\"Search\">" + Icons.Svg("search") + "</button>";
@@ -121,9 +119,6 @@ public class UiFieldTagHelper : TagHelper
     private static string ValueText(object? value, string type) => value switch
     {
         null => "",
-        DateTime dt => type == "date" ? dt.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture) : dt.ToString("yyyy-MM-ddTHH:mm", CultureInfo.InvariantCulture),
-        DateOnly d => d.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture),
-        TimeOnly t => t.ToString("HH:mm", CultureInfo.InvariantCulture),
         bool b => b ? "true" : "false",
         IFormattable f => f.ToString(null, CultureInfo.InvariantCulture),
         _ => value.ToString() ?? ""

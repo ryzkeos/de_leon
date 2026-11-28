@@ -32,18 +32,18 @@
                 <ui-field asp-for="Input.Status" label="Status" items="Model.StatusOptions" />
             </div>
             <div class="field_row">
-                <ui-field asp-for="Input.DueLocal" label="Due" type="datetime-local" required="true" />
-                <ui-field asp-for="Input.ReminderLocal" label="Reminder" type="datetime-local" />
+                <ui-date-time-field asp-for="Input.DueLocal" label="Due" required="true" default-time="23:59" />
+                <ui-date-time-field asp-for="Input.ReminderLocal" label="Reminder" default-time="09:00" />
                 <ui-field asp-for="Input.EstimatedMinutes" label="Estimated Minutes" type="number" min="1" max="10080" input-mode="numeric" />
             </div>
             <div class="field_row">
                 <ui-field asp-for="Input.Score" label="Score" type="number" step="any" min="0" input-mode="decimal" />
                 <ui-field asp-for="Input.MaxScore" label="Top Score" type="number" step="any" min="0" input-mode="decimal" />
             </div>
-            <div class="btn_row btn_row_end">
+            <ui-row justify="between">
                 <ui-button href="/tasks" variant="secondary" icon="x">Cancel</ui-button>
                 <ui-button type="submit" variant="primary" icon="check">Save Task</ui-button>
-            </div>
+            </ui-row>
         </form>
     </section>
 
@@ -63,14 +63,14 @@
                     {
                         <div class="line_item">
                             <span class="line_item_text" title="@sub.Title">@(sub.IsDone ? "Done: " : "")@sub.Title</span>
-                            <span class="cell_actions">
+                            <ui-row justify="center">
                                 <form method="post" asp-page-handler="ToggleSubtask" asp-route-id="@Model.TaskId" asp-route-subtaskId="@sub.Id" class="inline_form">
                                     <ui-button type="submit" variant="ghost" icon="@(sub.IsDone ? "check_circle" : "circle")" icon-only="true">@(sub.IsDone ? "Mark Subtask Open" : "Mark Subtask Done")</ui-button>
                                 </form>
                                 <form method="post" asp-page-handler="RemoveSubtask" asp-route-id="@Model.TaskId" asp-route-subtaskId="@sub.Id" class="inline_form">
                                     <ui-button type="submit" variant="ghost" icon="trash" icon-only="true">Remove Subtask</ui-button>
                                 </form>
-                            </span>
+                            </ui-row>
                         </div>
                     }
                 </div>

@@ -74,6 +74,9 @@ Cookies are `SameSite=Lax`. A page on another origin can call the API, but the b
 Other agents can reuse these. Do not duplicate them.
 
 - Tag helpers (frontend/Components): `ui-button`, `ui-field`, `ui-icon`, `ui-page-head`, `ui-section-head`, `ui-table-wrapper`, `ui-empty-state`, `ui-chip`, `ui-modal`
+- `ui-row` is the Row for any wrapper of same-type children. `justify` is start, center, end, between, around or evenly. `wrap` is off by default. Children keep their natural size
+- `ui-date-field`, `ui-time-field`, `ui-date-time-field` replace native date and time inputs. Stored values stay `YYYY-MM-DD`, `HH:mm` and `YYYY-MM-DDTHH:mm`. The date-time field fills the time from `default-time` when only a date is picked
+- Popover (frontend/wwwroot/js/pickers.js) is the shared portal popover behind the pickers. It flips above, becomes a bottom sheet under 40rem and closes on outside click or Escape without closing a modal under it
 - `TextFormat.Format` applies the title case rules to every displayed label
 - `Icons` holds the one icon set
 - Styles (frontend/wwwroot/css): `tokens.css` holds every color, space, radius and layer, with light and dark themes. `base.css`, `components.css`, `layout.css` use tokens only
@@ -95,3 +98,9 @@ Other agents can reuse these. Do not duplicate them.
 - Added subjects, weekly schedule, terms, programs and sections.
 - Added events, profile, teacher task assignment and the admin activity log.
 - Added the JSON API with CORS open to all origins.
+
+### v0.2 (2026-11-28)
+
+- Replaced native date and time inputs with custom date, time and date-time fields.
+- Added the Row component and moved button groups, nav, stat cards and card rows to it.
+- Hid native browser controls for date, select, number, search and password inputs.

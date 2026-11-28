@@ -15,9 +15,9 @@
         <input type="hidden" asp-for="ReturnUrl" />
         <ui-field asp-for="Input.Email" label="Email" type="email" autocomplete="username" required="true" />
         <ui-field asp-for="Input.Password" label="Password" type="password" autocomplete="current-password" required="true" />
-        <div class="btn_row">
+        <ui-row justify="between">
             <ui-button type="submit" variant="primary" icon="lock">Log In</ui-button>
-        </div>
+        </ui-row>
     </form>
 
     <p class="auth_foot">New here? <a href="/account/register">Create Account</a></p>

@@ -17,9 +17,9 @@
         <div class="field_row">
             <ui-field asp-for="Filter.TermId" label="Term" items="Model.TermOptions" />
         </div>
-        <div class="btn_row btn_row_end">
+        <ui-row justify="between">
             <ui-button type="submit" variant="primary" icon="filter">Show Term</ui-button>
-        </div>
+        </ui-row>
     </form>
 
     @if (Model.Rows.Count == 0)
@@ -59,7 +59,7 @@
                             <td class="cell_truncate">@Model.MeetingSummary(row.Subject)</td>
                             <td data-align="center">@row.StudentCount</td>
                             <td data-align="center">
-                                <span class="cell_actions">
+                                <ui-row justify="center">
                                     @if (Model.CanEnroll)
                                     {
                                         <form method="post" asp-page-handler="@(row.IsEnrolled ? "Drop" : "Enroll")" asp-route-id="@row.Subject.Id" class="inline_form">
@@ -80,7 +80,7 @@
                                             <ui-button type="submit" variant="ghost" icon="trash" icon-only="true" data-confirm="Delete this subject? Enrollments and schedules are removed too." data-confirm-action="Delete Subject">Delete Subject</ui-button>
                                         </form>
                                     }
-                                </span>
+                                </ui-row>
                             </td>
                         </tr>
                     }
