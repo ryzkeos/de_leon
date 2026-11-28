@@ -10,7 +10,7 @@ The Array project is ParkWise, a slot based parking management app for a multi l
 
 The Stack project is the Sports Information System. Visitors drill down from a sport to its teams, then to a team's players and matches, and finally to a player's profile. The standings are calculated from the final match results, admins add and edit the sports, the teams, the players and the matches with pictures, and users sign up with a name, an email and a password and can set a profile photo. It lives in the stack folder.
 
-The Queue project is Event Queue. Admins create events, assign booths from one shared pool and open registration, participants sign up and get a ticket number, and on the day the staff call the next number to a booth and mark it claimed. A public board shows who is being served on any device. It lives in the queue folder.
+The Queue project is Event Queue. Admins create events, set the booths of each event and open registration, participants sign up and get a ticket number, and on the day the staff call the next number to a booth and mark it claimed. A public board shows who is being served on any device. It lives in the queue folder.
 
 The Linked List project is the Student Task Tracker. Students keep their school tasks, subtasks, subjects and schedule in one place, teachers send tasks to a whole subject, and admins manage users, terms, programs and sections. It lives in the linked-list folder and is built with C# on .NET Razor Pages over SQLite.
 
