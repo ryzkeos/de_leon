@@ -1,6 +1,6 @@
 # De Leon
 
-Two Data Structures and Algorithms projects: the Array parking system and the Stack sports information system.
+Three Data Structures and Algorithms projects: the Array parking system, the Stack sports information system and the Linked List student task tracker.
 
 ## About
 
@@ -10,16 +10,22 @@ The Array project is the De Leon Parking web system, a management app for a mult
 
 The Stack project is the Sports Information System. Visitors drill down from a sport to its teams, then to a team's players and matches, and finally to a player's profile. The standings are calculated from the final match results, admins add and edit the sports, the teams, the players and the matches with pictures, and users sign up with a name, an email and a password and can set a profile photo. It lives in the stack folder.
 
-Both projects use the same shape. The backend is Node and Express with TypeScript over a local SQLite file, the frontend is React, TypeScript and Vite, and the roles are enforced by the backend only. The frontend proxies the api and the uploads to the backend, so another device on the same network needs one address only, and private network origins are allowed by default.
+The Linked List project is the Student Task Tracker. Students keep their school tasks, subtasks, subjects and schedule in one place, teachers send tasks to a whole subject, and admins manage users, terms, programs and sections. It lives in the linked-list folder, under student_task_tracker-v0.1, and is built with C# on .NET Razor Pages over SQLite.
+
+The Array and Stack projects use the same shape. The backend is Node and Express with TypeScript over a local SQLite file, the frontend is React, TypeScript and Vite, and the roles are enforced by the backend only. The frontend proxies the api and the uploads to the backend, so another device on the same network needs one address only, and private network origins are allowed by default.
 
 ## Credits
 
 - Author: ryzkeos
 - Published: November 27, 2026
 - Part of the Arkeos ecosystem
-- Built with: React, TypeScript, Vite, Node.js, Express, SQLite, Next.js, Zod
+- Built with: React, TypeScript, Vite, Node.js, Express, SQLite, Next.js, Zod, C#, .NET Razor Pages, Entity Framework Core
 
 ## Version history
+
+### v0.2 (2026-11-28)
+
+- Added the Student Task Tracker with the roles, the tasks, the subjects, the schedule, the events and the admin tools.
 
 ### v0.1 (2026-11-27)
 
