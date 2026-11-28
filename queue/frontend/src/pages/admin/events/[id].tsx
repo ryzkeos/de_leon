@@ -182,7 +182,8 @@ export default function AdminEventPage() {
             <div className="stat_card"><span className="muted">{format_text("Expired")}</span><span className="stat_value">{count(summary.data?.queue, "expired")}</span></div>
           </div>
 
-          <div className="page_block">
+          <div className="table_row">
+          <div className="table_cell">
             <SectionHead title="Booths" note={booths.data?.booths.length} />
             {booths.status === "loading" ? <Skeleton rows={3} /> : null}
             {booths.status === "error" ? <ErrorState message={booths.error?.message ?? ""} onRetry={booths.reload} /> : null}
@@ -224,11 +225,12 @@ export default function AdminEventPage() {
             ) : null}
           </div>
 
-          <div className="page_block">
+          <div className="table_cell">
             <SectionHead title="Live Queue" note={queue.data?.queue.length} />
             {queue.status === "loading" ? <Skeleton rows={3} /> : null}
             {queue.status === "error" ? <ErrorState message={queue.error?.message ?? ""} onRetry={queue.reload} /> : null}
             {queue.status === "success" ? <QueueTable rows={queue.data?.queue ?? []} on_remove={(row) => void remove_entry(row)} /> : null}
+          </div>
           </div>
 
           <div className="page_block">

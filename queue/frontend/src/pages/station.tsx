@@ -31,6 +31,7 @@ export default function StationPage() {
   const [search, set_search] = useState("");
   const [debounced, set_debounced] = useState("");
   const [status, set_status] = useState("");
+  const [queue_booth, set_queue_booth] = useState("");
   const [busy, set_busy] = useState(false);
   const [cancel_target, set_cancel_target] = useState<Ticket | null>(null);
   const [remove_target, set_remove_target] = useState<QueueRow | null>(null);
@@ -78,6 +79,7 @@ export default function StationPage() {
   const queue_rows = queue.data?.queue ?? [];
   const serving_by_booth = new Map(queue_rows.filter((row) => row.status === "serving" && row.booth_id).map((row) => [row.booth_id as number, row] as const));
   const booth_list = [...(booths.data?.booths ?? [])].sort((a, b) => Number(b.staff_user_id === user?.id) - Number(a.staff_user_id === user?.id) || a.number - b.number);
+  const visible_queue = queue_rows.filter((row) => !queue_booth || String(row.booth_id) === queue_booth);
   const can_act = (booth: Booth) => user?.role === "admin" || booth.staff_user_id === user?.id;
   const booth_by_id = new Map(booth_list.map((booth) => [booth.id, booth] as const));
 
@@ -118,7 +120,8 @@ export default function StationPage() {
             </div>
           </div>
 
-          <div className="page_block">
+          <div className="table_row">
+          <div className="table_cell">
             <SectionHead title="Find Ticket" note={tickets.data ? `${tickets.data.total}` : undefined} />
             <div className="filter_row">
               <TextField label="Search Ticket Or Name" type="search" value={search} onChange={set_search} />
@@ -168,17 +171,21 @@ export default function StationPage() {
             ) : null}
           </div>
 
-          <div className="page_block">
+          <div className="table_cell">
             <SectionHead title="Live Queue" note={queue_rows.length} />
+            <div className="filter_row">
+              <SelectField label="Booth" value={queue_booth} onChange={set_queue_booth} options={booth_list.map((booth) => ({ value: String(booth.id), label: booth.name }))} placeholder="All Booths" />
+            </div>
             {queue.status === "loading" ? <Skeleton rows={4} /> : null}
             {queue.status === "error" ? <ErrorState message={queue.error?.message ?? ""} onRetry={queue.reload} /> : null}
             {queue.status === "success" ? (
               <QueueTable
-                rows={queue_rows}
+                rows={visible_queue}
                 on_remove={set_remove_target}
                 can_remove={(row) => user?.role === "admin" || (row.booth_id !== null && booth_by_id.get(row.booth_id)?.staff_user_id === user?.id)}
               />
             ) : null}
+          </div>
           </div>
         </>
       ) : null}

@@ -9,6 +9,7 @@ export interface SessionUser {
   last_name: string;
   email: string;
   role: UserRole;
+  avatar_version: number;
 }
 
 export interface Profile {
@@ -23,6 +24,7 @@ export interface Profile {
   address: string | null;
   emergency_contact_name: string | null;
   emergency_contact_phone: string | null;
+  avatar_version: number;
   profile_complete: boolean;
 }
 

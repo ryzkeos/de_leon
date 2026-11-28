@@ -5,11 +5,12 @@ export type RowJustify = "start" | "center" | "end" | "between" | "around" | "ev
 interface RowProps extends HTMLAttributes<HTMLDivElement> {
   justify?: RowJustify;
   wrap?: boolean;
+  fill?: boolean;
   children: ReactNode;
 }
 
-export function Row({ justify = "between", wrap = false, className, children, ...rest }: RowProps) {
-  const classes = ["row", `row_${justify}`, wrap ? "row_wrap" : "", className ?? ""].filter(Boolean).join(" ");
+export function Row({ justify = "between", wrap = false, fill = true, className, children, ...rest }: RowProps) {
+  const classes = ["row", `row_${justify}`, wrap ? "row_wrap" : "", fill ? "" : "row_hug", className ?? ""].filter(Boolean).join(" ");
   return (
     <div {...rest} className={classes}>
       {children}
