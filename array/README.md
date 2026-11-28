@@ -1,4 +1,4 @@
-# Parkwise
+# ParkWise
 
 Slot based parking management with tickets and payments.
 
@@ -12,18 +12,13 @@ A ticket is issued from the entrance dialog with the plate, the driver, the cont
 
 The frontend runs on port 3000 and the backend on 4000, and both listen on all interfaces. The frontend proxies the api to the backend, so browsers on other devices need port 3000 only. The session cookie is HttpOnly and SameSite Lax, and it gets the Secure flag over HTTPS. The backend is Node and Express with TypeScript over SQLite through the built in node:sqlite module, and the frontend is Next.js with React and TypeScript.
 
-## Shared resources
-
-- Frontend components in `frontend/src/components/common/`, including the new `row.tsx`, `popover.tsx`, `date_field.tsx`, `time_field.tsx`, `date_time_field.tsx`, `checkbox_field.tsx` and `filter_select.tsx`.
-- Slot components in `frontend/src/components/parking/`.
-- Date helpers in `frontend/src/shared/utils/calendar_utils.ts`.
-- Theme tokens in `frontend/src/styles/tokens.css`.
+The shared components include the `Row` layout, the `Popover`, the custom `DateField`, `TimeField` and `DateTimeField`, the `CheckboxField` and the `FilterSelect`. Native browser controls for dates, selects, number, search, password and file inputs are hidden and replaced by the shared fields.
 
 ## Credits
 
 - Author: ryzkeos
-- Published: November 27, 2026
-- Built with: Next.js, React, TypeScript, Express, SQLite, Zod
+- Published: November 28, 2026
+- Built with: Next.js, React, TypeScript, Node.js, Express, SQLite, Zod
 
 ## Version history
 
@@ -36,7 +31,7 @@ The frontend runs on port 3000 and the backend on 4000, and both listen on all i
 
 ### v0.2 (2026-11-27)
 
-- Renamed the app to Parkwise.
+- Renamed the app to ParkWise.
 - Replaced the entrance and exit pages with dialogs opened from the slots on the dashboard.
 - Added the board endpoint and the balanced slot grid.
 - Updated the tickets filter, the justified button rows and the modal footers.

@@ -17,8 +17,8 @@ The shared resources follow the same split as the other systems: the backend kee
 ## Credits
 
 - Author: ryzkeos
-- Published: November 27, 2026
-- Built with: React, TypeScript, Vite, Node.js, Express, SQLite, Zod
+- Published: November 28, 2026
+- Built with: React, TypeScript, Next.js, Node.js, Express, SQLite, Zod
 
 ## Version history
 
@@ -28,3 +28,9 @@ The shared resources follow the same split as the other systems: the backend kee
 - Added the roles for the admin, the staff and the participant.
 - Added the public queue board and the activity log.
 - Added the shared components, the design tokens and the light and dark themes.
+
+### v0.2 (2026-11-28)
+
+- Gave each event its own booths and used the queue numbers on the board.
+- Added the queue-first screens and the queue steps.
+- Added the custom date and time pickers and the justified row layout.
