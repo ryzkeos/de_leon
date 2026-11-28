@@ -1,0 +1,49 @@
+@page "/profile"
+@model ProfileModel
+@{
+    ViewData["Title"] = "Profile";
+}
+
+<div class="page_stack">
+    <ui-page-head title="Profile" subtitle="@Model.Email">
+        <ui-chip kind="info" icon="user">@Model.RoleName</ui-chip>
+    </ui-page-head>
+
+    <div class="card_grid card_grid_two">
+        <section class="card" aria-label="Personal details">
+            <ui-section-head title="Details"></ui-section-head>
+            <form method="post" asp-page-handler="Save">
+                <ui-field asp-for="Input.FirstName" label="First Name" required="true" />
+                <ui-field asp-for="Input.MiddleName" label="Middle Name" />
+                <ui-field asp-for="Input.LastName" label="Last Name" required="true" />
+                <ui-field asp-for="Input.SchoolNumber" label="@(Model.IsStudent ? "Student Number" : "Staff Number")" required="true" />
+                <ui-field asp-for="Input.Phone" label="Phone" type="tel" />
+                @if (Model.IsStudent)
+                {
+                    <ui-field asp-for="Input.ProgramId" label="Program" items="Model.Programs" />
+                    <ui-field asp-for="Input.YearLevel" label="Year Level" items="Model.Years" />
+                    <ui-field asp-for="Input.SectionId" label="Section" items="Model.Sections" />
+                }
+                else
+                {
+                    <ui-field asp-for="Input.Department" label="Department" />
+                }
+                <div class="btn_row">
+                    <ui-button type="submit" variant="primary" icon="check">Save Profile</ui-button>
+                </div>
+            </form>
+        </section>
+
+        <section class="card" aria-label="Change password">
+            <ui-section-head title="Password"></ui-section-head>
+            <form method="post" asp-page-handler="Password">
+                <ui-field asp-for="Password.Current" label="Current Password" type="password" autocomplete="current-password" required="true" />
+                <ui-field asp-for="Password.New" label="New Password" type="password" autocomplete="new-password" password-help="true" required="true" />
+                <ui-field asp-for="Password.Confirm" label="Confirm New Password" type="password" autocomplete="new-password" password-help="true" required="true" />
+                <div class="btn_row">
+                    <ui-button type="submit" variant="primary" icon="lock">Change Password</ui-button>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
