@@ -23,14 +23,13 @@ export async function board_routes(app: FastifyInstance): Promise<void> {
     const booths = db
       .prepare(
         `SELECT b.id, b.number, b.name, b.status,
-                (SELECT t.number FROM queue_entries q JOIN tickets t ON t.id = q.ticket_id
-                   WHERE q.booth_id = b.id AND q.status = 'serving') AS now_serving,
+                (SELECT q.queue_number FROM queue_entries q WHERE q.booth_id = b.id AND q.status = 'serving') AS now_serving,
                 (SELECT COUNT(*) FROM queue_entries q WHERE q.booth_id = b.id AND q.status = 'waiting') AS waiting_count
          FROM booths b WHERE b.event_id = ? ORDER BY b.number`,
       )
       .all(id) as { id: number; [key: string]: unknown }[];
     const next_stmt = db.prepare(
-      `SELECT t.number FROM queue_entries q JOIN tickets t ON t.id = q.ticket_id
+      `SELECT q.queue_number AS number FROM queue_entries q
        WHERE q.booth_id = ? AND q.status = 'waiting' ORDER BY q.queue_number LIMIT 5`,
     );
     const unassigned = (db
@@ -40,7 +39,7 @@ export async function board_routes(app: FastifyInstance): Promise<void> {
       event: { id: event.id, code: event.code, title: event.title, status: event.status },
       booths: booths.map((booth) => ({
         ...booth,
-        next_up: (next_stmt.all(booth.id) as { number: string }[]).map((row) => row.number),
+        next_up: (next_stmt.all(booth.id) as { number: number }[]).map((row) => row.number),
       })),
       unassigned_count: unassigned,
     };

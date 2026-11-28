@@ -12,17 +12,16 @@ import type { UserRole } from "@/types/models";
 const NAV_BY_ROLE: Record<UserRole, NavItem[]> = {
   participant: [
     { href: "/events", label: "Events", icon: "calendar" },
-    { href: "/tickets", label: "My Tickets", icon: "ticket" },
+    { href: "/tickets", label: "My Queue", icon: "queue" },
   ],
   staff: [
-    { href: "/station", label: "Station", icon: "booth" },
+    { href: "/station", label: "Queue Desk", icon: "queue" },
     { href: "/events", label: "Events", icon: "calendar" },
   ],
   admin: [
-    { href: "/admin/events", label: "Manage Events", icon: "calendar" },
-    { href: "/station", label: "Station", icon: "booth" },
+    { href: "/admin/events", label: "Events", icon: "calendar" },
+    { href: "/station", label: "Queue Desk", icon: "queue" },
     { href: "/admin/users", label: "Users", icon: "users" },
-    { href: "/admin/settings", label: "Settings", icon: "settings" },
   ],
 };
 

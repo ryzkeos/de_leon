@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Banner } from "@/components/common/banner";
 import { Button } from "@/components/common/button";
+import { Row } from "@/components/common/row";
 import { Icon } from "@/components/common/icon";
 import { TextField } from "@/components/common/text_field";
 import { ThemeToggle } from "@/components/navigation/theme_toggle";
@@ -56,7 +57,7 @@ export default function LoginPage() {
           <TextField label="Username" value={username} onChange={set_username} error={errors.username} autoComplete="username" autoCapitalize="none" />
           <TextField label="Password" type="password" value={password} onChange={set_password} error={errors.password} autoComplete="current-password" />
         </div>
-        <Button type="submit" variant="primary" loading={busy} grow>Log In</Button>
+        <Row justify="between"><Button type="submit" variant="primary" loading={busy}>Log In</Button></Row>
       </form>
     </div>
   );

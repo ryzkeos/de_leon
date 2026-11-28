@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { Row } from "@/components/common/row";
 import { Icon } from "@/components/common/icon";
 import { ProfileMenu } from "@/components/navigation/profile_menu";
 import { ThemeToggle } from "@/components/navigation/theme_toggle";
@@ -25,11 +26,13 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="header_right"><ThemeToggle /><ProfileMenu /></div>
           </div>
           <nav className="main_nav" aria-label="Main">
+            <Row justify="around">
             {items.map((item) => (
               <Link key={item.href} href={item.href} aria-current={is_current(item.href) ? "page" : undefined}>
                 <Icon name={item.icon} size={18} />{format_text(item.label)}
               </Link>
             ))}
+            </Row>
           </nav>
         </header>
       )}

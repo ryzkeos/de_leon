@@ -66,7 +66,7 @@ function UserForm({ editing, on_close, on_saved }: { editing: UserRecord | null;
   };
 
   return (
-    <Modal open title={editing ? `Edit ${editing.full_name}` : "Add User"} onClose={on_close} footer={<><Button onClick={on_close} grow>Cancel</Button><Button variant="primary" loading={busy} onClick={save} grow>Save User</Button></>}>
+    <Modal open title={editing ? `Edit ${editing.full_name}` : "Add User"} onClose={on_close} footer={<><Button onClick={on_close}>Cancel</Button><Button variant="primary" loading={busy} onClick={save}>Save User</Button></>}>
       <div className="form_row">
         <TextField label="Employee Number" value={employee_no} onChange={set_employee_no} error={errors.employee_no} disabled={Boolean(editing)} maxLength={30} />
         <TextField label="Username" value={username} onChange={set_username} error={errors.username} disabled={Boolean(editing)} autoCapitalize="none" autoComplete="off" maxLength={40} />

@@ -1,9 +1,11 @@
 import { useRouter } from "next/router";
+import { Row } from "@/components/common/row";
 import { useEffect, useState } from "react";
 import { Banner } from "@/components/common/banner";
 import { Button } from "@/components/common/button";
 import { ErrorState } from "@/components/common/error_state";
 import { PageHead } from "@/components/common/page_head";
+import { DateField } from "@/components/common/date_field";
 import { SectionHead } from "@/components/common/section_head";
 import { SelectField } from "@/components/common/select_field";
 import { Skeleton } from "@/components/common/skeleton";
@@ -73,7 +75,7 @@ function ProfileForm({ profile, on_saved }: { profile: Profile; on_saved: () => 
         <TextField label="Phone" type="tel" value={values.phone} onChange={set("phone")} error={errors.phone} />
         {is_participant ? (
           <>
-            <TextField label="Birth Date" type="date" value={values.birth_date} onChange={set("birth_date")} error={errors.birth_date} />
+            <DateField label="Birth Date" min_year={1900} max_year={new Date().getFullYear()} value={values.birth_date} onChange={set("birth_date")} error={errors.birth_date} />
             <SelectField label="Sex" value={values.sex} onChange={set("sex")} options={SEX_OPTIONS} placeholder="Select" error={errors.sex} />
             <TextField className="field_wide" label="Address" value={values.address} onChange={set("address")} error={errors.address} />
             <TextField label="Emergency Contact Name" value={values.emergency_contact_name} onChange={set("emergency_contact_name")} error={errors.emergency_contact_name} />
@@ -81,7 +83,7 @@ function ProfileForm({ profile, on_saved }: { profile: Profile; on_saved: () => 
           </>
         ) : null}
       </div>
-      <div className="button_row"><Button type="submit" variant="primary" loading={busy}>Save Changes</Button></div>
+      <Row><Button type="submit" variant="primary" loading={busy}>Save Changes</Button></Row>
     </form>
   );
 }
@@ -115,7 +117,7 @@ function PasswordForm() {
         <TextField label="Current Password" type="password" autoComplete="current-password" value={values.current_password} onChange={(value) => set_values((c) => ({ ...c, current_password: value }))} error={errors.current_password} />
         <TextField label="New Password" type="password" autoComplete="new-password" value={values.new_password} onChange={(value) => set_values((c) => ({ ...c, new_password: value }))} error={errors.new_password} />
       </div>
-      <div className="button_row"><Button type="submit" loading={busy}>Update Password</Button></div>
+      <Row><Button type="submit" loading={busy}>Update Password</Button></Row>
     </form>
   );
 }

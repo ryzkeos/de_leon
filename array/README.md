@@ -12,6 +12,13 @@ A ticket is issued from the entrance dialog with the plate, the driver, the cont
 
 The frontend runs on port 3000 and the backend on 4000, and both listen on all interfaces. The frontend proxies the api to the backend, so browsers on other devices need port 3000 only. The session cookie is HttpOnly and SameSite Lax, and it gets the Secure flag over HTTPS. The backend is Node and Express with TypeScript over SQLite through the built in node:sqlite module, and the frontend is Next.js with React and TypeScript.
 
+## Shared resources
+
+- Frontend components in `frontend/src/components/common/`, including the new `row.tsx`, `popover.tsx`, `date_field.tsx`, `time_field.tsx`, `date_time_field.tsx`, `checkbox_field.tsx` and `filter_select.tsx`.
+- Slot components in `frontend/src/components/parking/`.
+- Date helpers in `frontend/src/shared/utils/calendar_utils.ts`.
+- Theme tokens in `frontend/src/styles/tokens.css`.
+
 ## Credits
 
 - Author: ryzkeos
@@ -33,3 +40,9 @@ The frontend runs on port 3000 and the backend on 4000, and both listen on all i
 - Replaced the entrance and exit pages with dialogs opened from the slots on the dashboard.
 - Added the board endpoint and the balanced slot grid.
 - Updated the tickets filter, the justified button rows and the modal footers.
+
+### v0.3 (2026-11-28)
+
+- Replaced native date inputs with a custom date picker, and added a time picker and a date time field.
+- Hid native browser controls for selects, number, search, password and file inputs.
+- Added the Row component and moved button groups, modal footers, navigation, stat cards and card grids to justify-content layouts.

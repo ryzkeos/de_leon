@@ -10,7 +10,6 @@ import { booths_routes } from "./modules/booths/booths_routes.js";
 import { events_routes } from "./modules/events/events_routes.js";
 import { profile_routes } from "./modules/profile/profile_routes.js";
 import { queue_routes } from "./modules/queue/queue_routes.js";
-import { settings_routes } from "./modules/settings/settings_routes.js";
 import { tickets_routes } from "./modules/tickets/tickets_routes.js";
 import { users_routes } from "./modules/users/users_routes.js";
 
@@ -56,7 +55,6 @@ export async function build_app() {
   await app.register(auth_routes);
   await app.register(profile_routes);
   await app.register(users_routes);
-  await app.register(settings_routes);
   await app.register(events_routes);
   await app.register(booths_routes);
   await app.register(tickets_routes);

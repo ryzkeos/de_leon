@@ -13,18 +13,17 @@ import { api_get } from "@/services/api_service";
 import { use_async_data } from "@/shared/hooks/use_async_data";
 import { format_date, format_number, format_time_of_day } from "@/shared/utils/formatters";
 import { format_text } from "@/shared/utils/format_text";
-import type { EventItem, SettingsInfo } from "@/types/models";
+import type { EventItem } from "@/types/models";
 
 export default function AdminEventsPage() {
   const events = use_async_data((signal) => api_get<{ events: EventItem[] }>("/events", signal), []);
-  const settings = use_async_data((signal) => api_get<{ settings: SettingsInfo }>("/settings", signal), []);
   const [form_open, set_form_open] = useState(false);
 
   return (
     <AppLayout roles={["admin"]}>
       <PageHead
         title="Manage Events"
-        subtitle={settings.data ? `${settings.data.settings.free_booths} of ${settings.data.settings.total_booths} booths are free.` : "Create events and give them booths."}
+        subtitle="Create events and set booths for each one."
         actions={<Button variant="primary" icon="plus" onClick={() => set_form_open(true)}>New Event</Button>}
       />
       {events.status === "loading" ? <Skeleton rows={5} /> : null}
@@ -73,7 +72,6 @@ export default function AdminEventsPage() {
           onSaved={() => {
             set_form_open(false);
             events.reload();
-            settings.reload();
           }}
         />
       ) : null}

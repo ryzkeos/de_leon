@@ -4,8 +4,6 @@ export type UserRole = (typeof USER_ROLES)[number];
 export const EVENT_STATUSES = ["draft", "open", "running", "finished", "closed", "cancelled"] as const;
 export type EventStatus = (typeof EVENT_STATUSES)[number];
 
-export const BOOTH_HOLDING_EVENT_STATUSES: EventStatus[] = ["draft", "open", "running", "finished"];
-
 export const EVENT_TRANSITIONS: Record<EventStatus, EventStatus[]> = {
   draft: ["open", "cancelled"],
   open: ["draft", "running", "cancelled"],

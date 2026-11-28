@@ -4,6 +4,8 @@ import { RoleGuard } from "@/components/auth/role_guard";
 import { Button } from "@/components/common/button";
 import { DataBoundary } from "@/components/common/data_boundary";
 import { Modal } from "@/components/common/modal";
+import { ResponsiveLabel } from "@/components/common/responsive_label";
+import { Row } from "@/components/common/row";
 import { PageHead } from "@/components/common/page_head";
 import { SectionHead } from "@/components/common/section_head";
 import { SelectField } from "@/components/common/select_field";
@@ -50,7 +52,7 @@ function LevelForm({ overview, on_close, on_saved }: { overview: Overview; on_cl
     submit(() => api_data("/parking/levels", { method: "POST", body: { name, level_number: Number(number) } }), "Level Added");
   };
   return (
-    <Modal open title="Add Level" onClose={on_close} footer={<><Button onClick={on_close} grow>Cancel</Button><Button variant="primary" loading={busy} onClick={save} grow>Save Level</Button></>}>
+    <Modal open title="Add Level" onClose={on_close} footer={<><Button onClick={on_close}>Cancel</Button><Button variant="primary" loading={busy} onClick={save}>Save Level</Button></>}>
       <TextField label="Level Name" value={name} onChange={set_name} error={errors.name} maxLength={40} />
       <TextField label="Level Number" type="number" value={number} onChange={set_number} error={errors.level_number} />
     </Modal>
@@ -71,7 +73,7 @@ function AreaForm({ level, on_close, on_saved }: { level: LevelSummary; on_close
   };
   const options = (types.data ?? []).filter((t) => t.is_active).map((t) => ({ value: String(t.id), label: t.name }));
   return (
-    <Modal open title={`Add Area To ${level.name}`} onClose={on_close} footer={<><Button onClick={on_close} grow>Cancel</Button><Button variant="primary" loading={busy} onClick={save} grow>Save Area</Button></>}>
+    <Modal open title={`Add Area To ${level.name}`} onClose={on_close} footer={<><Button onClick={on_close}>Cancel</Button><Button variant="primary" loading={busy} onClick={save}>Save Area</Button></>}>
       <TextField label="Area Name" value={name} onChange={set_name} error={errors.name} maxLength={40} />
       <SelectField label="Vehicle Type" value={type_id} onChange={set_type_id} options={options} error={errors.vehicle_type_id} />
     </Modal>
@@ -90,7 +92,7 @@ function SlotsForm({ area, on_close, on_saved }: { area: AreaSummary; on_close: 
     submit(() => api_data(`/parking/areas/${area.id}/slots`, { method: "POST", body: { prefix, count: Number(count) } }), "Slots Added");
   };
   return (
-    <Modal open title={`Add Slots To ${area.name}`} onClose={on_close} footer={<><Button onClick={on_close} grow>Cancel</Button><Button variant="primary" loading={busy} onClick={save} grow>Add Slots</Button></>}>
+    <Modal open title={`Add Slots To ${area.name}`} onClose={on_close} footer={<><Button onClick={on_close}>Cancel</Button><Button variant="primary" loading={busy} onClick={save}>Add Slots</Button></>}>
       <TextField label="Slot Prefix" value={prefix} onChange={(v) => set_prefix(v.toUpperCase())} error={errors.prefix} maxLength={8} />
       <TextField label="How Many Slots" type="number" value={count} onChange={set_count} error={errors.count} min={1} max={200} />
     </Modal>
@@ -106,7 +108,7 @@ function SlotStatusForm({ slot, on_close, on_saved }: { slot: SlotRecord; on_clo
     submit(() => api_data(`/parking/slots/${slot.id}/status`, { method: "PATCH", body: { status: to_block ? "inaccessible" : "available", reason } }), "Slot Updated");
   };
   return (
-    <Modal open title={`Slot ${slot.code}`} onClose={on_close} footer={<><Button onClick={on_close} grow>Cancel</Button><Button variant="primary" loading={busy} onClick={save} grow>{to_block ? "Mark Not Accessible" : "Mark Available"}</Button></>}>
+    <Modal open title={`Slot ${slot.code}`} onClose={on_close} footer={<><Button onClick={on_close}>Cancel</Button><Button variant="primary" loading={busy} onClick={save}>{to_block ? <ResponsiveLabel long="Mark Not Accessible" short="Block" /> : <ResponsiveLabel long="Mark Available" short="Release" />}</Button></>}>
       {slot.status === "occupied" ? (
         <p>Occupied by {slot.plate_number} since {format_datetime(slot.entry_at)}. It frees after payment.</p>
       ) : to_block ? (
@@ -159,18 +161,18 @@ function ParkingManager() {
         {overview.data?.levels.map((level) => (
           <section key={level.id} className="card" aria-label={level.name}>
             <SectionHead title={level.name} note={<>{format_number(level.available)} Free Of {format_number(level.total)} {level.is_active ? "" : "(Closed)"}</>} />
-            <div className="form_actions">
+            <Row justify="between">
               <Button icon="plus" onClick={() => set_dialog({ kind: "area", level })}>Add Area</Button>
               <Button onClick={() => toggle_level(level)}>{level.is_active ? "Close Level" : "Open Level"}</Button>
-            </div>
+            </Row>
             <ul className="plain_list">
               {level.areas.map((area) => (
                 <li key={area.id} className="area_row">
                   <span title={`${area.name} (${area.vehicle_type_name})`}>{area.name}</span>
-                  <span className="form_actions" style={{ flexWrap: "nowrap" }}>
+                  <Row justify="between">
                     <Button onClick={() => set_dialog({ kind: "view", area, level })}>Slots</Button>
                     <Button icon="plus" onClick={() => set_dialog({ kind: "slots", area })}>Add</Button>
-                  </span>
+                  </Row>
                 </li>
               ))}
             </ul>

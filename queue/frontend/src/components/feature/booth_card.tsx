@@ -1,12 +1,14 @@
 import { Button } from "@/components/common/button";
+import { Row } from "@/components/common/row";
 import { StatusTag } from "@/components/common/status_tag";
 import { format_text } from "@/shared/utils/format_text";
-import { full_name } from "@/shared/utils/formatters";
+import { format_queue_number, full_name } from "@/shared/utils/formatters";
 import type { Booth, QueueRow } from "@/types/models";
 
 interface BoothCardProps {
   booth: Booth;
   serving: QueueRow | undefined;
+  next_up: QueueRow[];
   allowed: boolean;
   busy: boolean;
   on_call: () => void;
@@ -15,7 +17,7 @@ interface BoothCardProps {
   on_toggle: () => void;
 }
 
-export function BoothCard({ booth, serving, allowed, busy, on_call, on_claim, on_skip, on_toggle }: BoothCardProps) {
+export function BoothCard({ booth, serving, next_up, allowed, busy, on_call, on_claim, on_skip, on_toggle }: BoothCardProps) {
   const staff = booth.staff_user_id ? full_name(booth.staff_first_name, booth.staff_last_name) : "No Staff Assigned";
   const reason = allowed ? undefined : "This booth is not assigned to you.";
   return (
@@ -25,9 +27,11 @@ export function BoothCard({ booth, serving, allowed, busy, on_call, on_claim, on
         <StatusTag value={booth.status} />
       </div>
       <p className="muted">{format_text(staff)} · {booth.waiting_count} {format_text("Waiting")}</p>
-      <div className="booth_serving" aria-live="polite">{serving ? serving.ticket_number : "None"}</div>
-      {serving ? <p className="muted">{full_name(serving.first_name, serving.last_name)}</p> : null}
-      <div className="button_row">
+      <span className="muted">{format_text("Now Serving")}</span>
+      <div className="booth_serving" aria-live="polite">{serving ? format_queue_number(serving.queue_number) : "None"}</div>
+      {serving ? <p className="muted">{full_name(serving.first_name, serving.last_name)} · {serving.ticket_number}</p> : null}
+      <div className="board_next" aria-label="Next In Line">{next_up.length === 0 ? <span className="muted">{format_text("No One Waiting")}</span> : next_up.map((row) => <span key={row.id}>{format_queue_number(row.queue_number)}</span>)}</div>
+      <Row>
         {serving ? (
           <>
             <Button variant="primary" icon="check" disabled={!allowed || busy} title={reason} onClick={() => on_claim(serving.id)}>Claimed</Button>
@@ -37,7 +41,7 @@ export function BoothCard({ booth, serving, allowed, busy, on_call, on_claim, on
           <Button variant="primary" icon="megaphone" disabled={!allowed || busy || booth.status !== "open" || booth.waiting_count === 0} title={reason ?? (booth.status !== "open" ? "Open the booth first." : booth.waiting_count === 0 ? "No tickets are waiting." : undefined)} onClick={on_call}>Call Next</Button>
         )}
         <Button disabled={!allowed || busy || Boolean(serving)} title={reason ?? (serving ? "Finish the current ticket first." : undefined)} onClick={on_toggle}>{booth.status === "open" ? "Close Booth" : "Open Booth"}</Button>
-      </div>
+      </Row>
     </div>
   );
 }
