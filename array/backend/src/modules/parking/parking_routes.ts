@@ -6,7 +6,7 @@ import { require_auth } from "../../core/middleware/authentication_middleware";
 import { require_role } from "../../core/middleware/authorization_middleware";
 import { client_ip, parse_id } from "../../shared/utils/route_utils";
 import { write_audit } from "../audit/audit_service";
-import { parking_overview } from "./parking_service";
+import { parking_board, parking_overview } from "./parking_service";
 
 const level_schema = z.object({
   level_number: z.number({ message: "Enter The Level Number" }).int().min(-5, "Use A Level Between -5 And 100").max(100, "Use A Level Between -5 And 100"),
@@ -33,6 +33,10 @@ const manage = require_role("admin", "manager");
 
 parking_router.get("/overview", (_req, res) => {
   res.json({ data: parking_overview() });
+});
+
+parking_router.get("/board", (_req, res) => {
+  res.json({ data: parking_board() });
 });
 
 parking_router.get("/levels", (_req, res) => {

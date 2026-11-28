@@ -8,9 +8,10 @@ interface TextFieldProps extends Omit<InputHTMLAttributes<HTMLInputElement>, "on
   value: string;
   onChange: (value: string) => void;
   error?: string;
+  compact?: boolean;
 }
 
-export function TextField({ label, value, onChange, error, type = "text", className, ...rest }: TextFieldProps) {
+export function TextField({ label, value, onChange, error, compact = false, type = "text", className, ...rest }: TextFieldProps) {
   const id = useId();
   const [revealed, set_revealed] = useState(false);
   const is_password = type === "password";
@@ -36,7 +37,7 @@ export function TextField({ label, value, onChange, error, type = "text", classN
           </button>
         )}
       </div>
-      <p className="field_error" id={error_id} role={error ? "alert" : undefined}>{error ?? ""}</p>
+      {!compact && <p className="field_error" id={error_id} role={error ? "alert" : undefined}>{error ?? ""}</p>}
     </div>
   );
 }

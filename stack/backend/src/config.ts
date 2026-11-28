@@ -12,13 +12,14 @@ if (session_secret.length < 32) throw new Error('SESSION_SECRET must be at least
 if (required_env('ADMIN_PASSWORD').length < 8) throw new Error('ADMIN_PASSWORD must be at least 8 characters');
 
 export const config = {
-  port: Number(process.env.PORT ?? 4001),
+  port: Number(process.env.PORT ?? 4006),
   host: (process.env.HOST ?? '0.0.0.0').trim(),
   cors_origins: (process.env.CORS_ORIGINS ?? '')
     .split(',')
     .map((value) => value.trim().replace(/\/+$/, ''))
     .filter(Boolean),
   cors_allow_lan: (process.env.CORS_ALLOW_LAN ?? 'true').toLowerCase() !== 'false',
+  seed_sample_data: (process.env.SEED_SAMPLE_DATA ?? 'true').toLowerCase() !== 'false',
   is_production: process.env.NODE_ENV === 'production',
   admin_name: (process.env.ADMIN_NAME ?? '').trim() || 'Admin',
   admin_email: required_env('ADMIN_EMAIL').trim().toLowerCase(),
