@@ -25,7 +25,7 @@
                 <ui-field asp-for="Input.Color" label="Color" items="Model.ColorOptions" />
             </div>
             <ui-field asp-for="Input.Description" label="Description" type="textarea" rows="3" max-length="500" />
-            <ui-row justify="between">
+            <ui-row justify="evenly">
                 <ui-button href="/subjects" variant="secondary" icon="x">Cancel</ui-button>
                 <ui-button type="submit" variant="primary" icon="check">Save Subject</ui-button>
             </ui-row>
@@ -63,7 +63,7 @@
                     <ui-time-field asp-for="Meeting.EndTime" label="End" default-time="09:00" />
                     <ui-field asp-for="Meeting.Room" label="Room" max-length="40" />
                 </div>
-                <ui-row justify="between">
+                <ui-row justify="evenly">
                     <ui-button type="submit" variant="primary" icon="plus">Add Meeting</ui-button>
                 </ui-row>
             </form>

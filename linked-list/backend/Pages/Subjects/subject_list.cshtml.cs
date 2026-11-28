@@ -15,8 +15,11 @@ public class SubjectListModel(AppDbContext db, ActivityLogger logger) : PageMode
 
     public class SubjectFilter
     {
+        public string? Q { get; set; }
         public int? TermId { get; set; }
     }
+
+    public bool HasFilters { get; private set; }
 
     public record SubjectRow(Subject Subject, int StudentCount, bool IsEnrolled);
 
@@ -27,6 +30,7 @@ public class SubjectListModel(AppDbContext db, ActivityLogger logger) : PageMode
     public async Task OnGetAsync()
     {
         TermOptions = await SelectOptions.TermsAsync(db);
+        HasFilters = !string.IsNullOrWhiteSpace(Filter.Q) || Filter.TermId is not null;
         if (Filter.TermId is null)
         {
             var current = await db.Terms.AsNoTracking().Where(t => t.IsCurrent).Select(t => (int?)t.Id).FirstOrDefaultAsync();
@@ -34,10 +38,13 @@ public class SubjectListModel(AppDbContext db, ActivityLogger logger) : PageMode
         }
 
         var userId = User.Id();
-        var subjects = await db.Subjects.AsNoTracking()
+        var query = db.Subjects.AsNoTracking()
             .Include(s => s.Teacher).Include(s => s.Meetings)
-            .Where(s => s.TermId == Filter.TermId)
-            .OrderBy(s => s.Code).ToListAsync();
+            .Where(s => s.TermId == Filter.TermId);
+        var q = Filter.Q?.Trim();
+        if (!string.IsNullOrEmpty(q))
+            query = query.Where(s => EF.Functions.Like(s.Code, $"%{q}%") || EF.Functions.Like(s.Name, $"%{q}%"));
+        var subjects = await query.OrderBy(s => s.Code).ToListAsync();
 
         var ids = subjects.Select(s => s.Id).ToList();
         var counts = await db.Enrollments.AsNoTracking().Where(e => ids.Contains(e.SubjectId))
