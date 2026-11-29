@@ -12,6 +12,9 @@ public static class UserClaims
     public static UserRole Role(this ClaimsPrincipal user) =>
         Enum.TryParse<UserRole>(user.FindFirstValue(ClaimTypes.Role), out var role) ? role : UserRole.Student;
 
+    public static string? Avatar(this ClaimsPrincipal user) =>
+        user.FindFirstValue("avatar") is { Length: > 0 } name ? name : null;
+
     public static bool IsAdmin(this ClaimsPrincipal user) => user.IsInRole(nameof(UserRole.Admin));
 
     public static bool IsStaff(this ClaimsPrincipal user) =>
@@ -36,6 +39,7 @@ public static class UserClaims
             new(ClaimTypes.Email, user.Email),
             new(ClaimTypes.Role, user.Role.ToString())
         };
+        if (!string.IsNullOrEmpty(user.Profile?.AvatarFileName)) claims.Add(new Claim("avatar", user.Profile.AvatarFileName));
         return new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme));
     }
 }

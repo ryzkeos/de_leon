@@ -16,6 +16,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseSqlite($"Data 
 builder.Services.AddSingleton<PasswordService>();
 builder.Services.AddSingleton<AppClock>();
 builder.Services.AddSingleton<LoginThrottle>();
+builder.Services.AddSingleton<AvatarService>();
 builder.Services.AddScoped<ActivityLogger>();
 builder.Services.AddScoped<TaskService>();
 
@@ -98,6 +99,7 @@ using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
     db.Database.EnsureCreated();
+    SchemaUpgrade.Run(db);
     var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger("Seed");
     SeedData.Run(db, scope.ServiceProvider.GetRequiredService<PasswordService>(), app.Configuration, logger);
 }
@@ -115,5 +117,6 @@ app.UseAuthorization();
 
 app.MapRazorPages();
 app.MapApiEndpoints();
+app.MapMediaEndpoints();
 
 app.Run();

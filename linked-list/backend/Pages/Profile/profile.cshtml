@@ -10,6 +10,16 @@
     </ui-page-head>
 
     <ui-row justify="evenly" wrap="true" class="card_row">
+        <section class="card" aria-label="Profile photo">
+            <ui-section-head title="Photo"><span>PNG, JPG or WebP, 2 MB max</span></ui-section-head>
+            <form method="post" asp-page-handler="Avatar" enctype="multipart/form-data">
+                <ui-image-field name="avatar" src="@Model.AvatarUrl" file-name="@Model.AvatarName" size-text="@Model.AvatarSizeText" path-text="@Model.AvatarPath" accept="@AvatarService.Accept" max-bytes="@AvatarService.MaxBytes" alt="@($"Profile photo of {User.DisplayName()}")">
+                    <ui-button type="submit" variant="danger" icon="trash" form="avatar_remove_form" data-confirm="Remove your profile photo?" data-confirm-action="Remove Photo">Remove</ui-button>
+                </ui-image-field>
+            </form>
+            <form id="avatar_remove_form" method="post" asp-page-handler="RemoveAvatar"></form>
+        </section>
+
         <section class="card" aria-label="Personal details">
             <ui-section-head title="Details"></ui-section-head>
             <form method="post" asp-page-handler="Save">

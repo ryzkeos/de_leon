@@ -153,6 +153,68 @@
     }
   });
 
+  document.addEventListener("click", function (event) {
+    var trigger = event.target.closest("[data-file-trigger]");
+    if (!trigger) return;
+    var input = document.getElementById(trigger.getAttribute("data-file-trigger"));
+    if (input) input.click();
+  });
+
+  document.addEventListener("change", function (event) {
+    var input = event.target;
+    if (!(input instanceof HTMLInputElement) || input.type !== "file" || !input.hasAttribute("data-auto-submit")) return;
+    var file = input.files && input.files[0];
+    if (!file) return;
+    var max = Number(input.getAttribute("data-max-bytes")) || 0;
+    var types = (input.getAttribute("accept") || "").split(",");
+    if (max && file.size > max) {
+      showToast("Choose an image of " + Math.round(max / 1048576) + " MB or less.", "error");
+      input.value = "";
+      return;
+    }
+    if (types.length && types.indexOf(file.type) === -1) {
+      showToast("Choose a PNG, JPG or WebP image.", "error");
+      input.value = "";
+      return;
+    }
+    if (input.form) input.form.requestSubmit();
+  });
+
+  (function sidebar() {
+    var root = document.getElementById("app_root");
+    var toggle = document.getElementById("side_toggle");
+    var nav = document.getElementById("side_nav");
+    var scrim = document.getElementById("side_scrim");
+    if (!root || !toggle || !nav || !scrim) return;
+    var wide = window.matchMedia("(min-width: 48rem)");
+
+    function setOpen(open) {
+      root.setAttribute("data-sidebar-open", open ? "true" : "false");
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      toggle.setAttribute("aria-label", open ? "Close Menu" : "Open Menu");
+      scrim.hidden = !open;
+      if (open) {
+        var first = nav.querySelector("a");
+        if (first) first.focus();
+      }
+    }
+
+    toggle.addEventListener("click", function () {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+    scrim.addEventListener("click", function () { setOpen(false); });
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) setOpen(false);
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      if (toggle.getAttribute("aria-expanded") !== "true") return;
+      setOpen(false);
+      toggle.focus();
+    });
+    wide.addEventListener("change", function () { if (wide.matches) setOpen(false); });
+  })();
+
   function applyTheme(theme) {
     root.dataset.theme = theme;
     try { localStorage.setItem("stt_theme", theme); } catch (error) { }

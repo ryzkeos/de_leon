@@ -38,6 +38,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.SchoolNumber).HasMaxLength(30);
             e.Property(x => x.Phone).HasMaxLength(30);
             e.Property(x => x.Department).HasMaxLength(80);
+            e.Property(x => x.AvatarFileName).HasMaxLength(64);
+            e.Property(x => x.AvatarOriginalName).HasMaxLength(120);
             e.HasOne(x => x.Program).WithMany().HasForeignKey(x => x.ProgramId).OnDelete(DeleteBehavior.SetNull);
             e.HasOne(x => x.Section).WithMany().HasForeignKey(x => x.SectionId).OnDelete(DeleteBehavior.SetNull);
         });
