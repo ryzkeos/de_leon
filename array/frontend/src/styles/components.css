@@ -213,10 +213,11 @@
 
 .avatar_xl { width: var(--avatar_xl); height: var(--avatar_xl); font-size: var(--font_size_title); box-shadow: 0 0 0 var(--space_1) var(--surface), 0 0 0 calc(var(--space_1) + var(--border_width)) var(--accent); }
 .photo_uploader { display: grid; gap: var(--space_3); justify-items: center; grid-template-columns: minmax(0, 1fr); width: 100%; }
-.photo_drop { display: flex; align-items: flex-end; justify-content: center; gap: var(--space_3); max-width: 100%; }
+.photo_drop { display: grid; justify-items: center; max-width: 100%; }
+.photo_frame { position: relative; display: grid; }
 .photo_drop .avatar_xl { transition: box-shadow 0.15s ease; }
 .photo_drop_active .avatar_xl { box-shadow: 0 0 0 var(--space_1) var(--info_bg), 0 0 0 calc(var(--space_1) + var(--border_width)) var(--accent); }
-.photo_actions { display: grid; gap: var(--space_2); }
+.photo_edit { position: absolute; right: 0; bottom: 0; border-radius: 50%; border: var(--space_1) solid var(--surface); }
 .photo_hint { text-align: center; font-size: var(--font_size_caption); }
 .photo_hint_active { font-weight: 700; color: var(--accent); }
 

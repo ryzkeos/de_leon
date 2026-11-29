@@ -6,9 +6,9 @@ import { IconButton } from "@/components/common/icon_button";
 const ACCEPTED_TYPES = ["image/png", "image/jpeg", "image/webp"];
 const MAX_SOURCE_BYTES = 5 * 1024 * 1024;
 
-interface PhotoUploaderProps { name: string; version: string | null; onFile: (file: File) => void; onRemove: () => void; onError: (message: string) => void }
+interface PhotoUploaderProps { name: string; version: string | null; onFile: (file: File) => void; onError: (message: string) => void }
 
-export function PhotoUploader({ name, version, onFile, onRemove, onError }: PhotoUploaderProps) {
+export function PhotoUploader({ name, version, onFile, onError }: PhotoUploaderProps) {
   const input = useRef<HTMLInputElement>(null);
   const [dragging, set_dragging] = useState(false);
 
@@ -34,11 +34,10 @@ export function PhotoUploader({ name, version, onFile, onRemove, onError }: Phot
         onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) set_dragging(false); }}
         onDrop={on_drop}
       >
-        <Avatar name={name} version={version} size="xl" />
-        <div className="photo_actions">
-          <IconButton icon="upload" label="Upload Photo" className="icon_button_primary" onClick={() => input.current?.click()} />
-          <IconButton icon="trash" label="Remove Photo" danger disabled={!version} onClick={onRemove} />
-        </div>
+        <span className="photo_frame">
+          <Avatar name={name} version={version} size="xl" />
+          <IconButton icon="edit" label="Change Photo" className="icon_button_primary photo_edit" onClick={() => input.current?.click()} />
+        </span>
       </div>
       <p className={`muted photo_hint ${dragging ? "photo_hint_active" : ""}`}>{dragging ? "Drop To Upload" : "PNG, JPEG or WebP, up to 5 MB."}</p>
       <input ref={input} type="file" accept={ACCEPTED_TYPES.join(",")} tabIndex={-1} aria-hidden="true" onChange={(event) => { accept(event.target.files?.[0]); event.target.value = ""; }} />

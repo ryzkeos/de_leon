@@ -2,7 +2,6 @@
 import { useState } from "react";
 import { RoleGuard } from "@/components/auth/role_guard";
 import { Button } from "@/components/common/button";
-import { ConfirmDialog } from "@/components/common/confirm_dialog";
 import { DetailList } from "@/components/common/detail_list";
 import { PageHead } from "@/components/common/page_head";
 import { Row } from "@/components/common/row";
@@ -27,8 +26,6 @@ function Profile() {
   const [saving_info, set_saving_info] = useState(false);
   const [picked, set_picked] = useState<File | null>(null);
   const [saving_photo, set_saving_photo] = useState(false);
-  const [confirm_remove, set_confirm_remove] = useState(false);
-  const [removing, set_removing] = useState(false);
   const [current, set_current] = useState("");
   const [next_password, set_next_password] = useState("");
   const [password_errors, set_password_errors] = useState<Record<string, string>>({});
@@ -72,20 +69,6 @@ function Profile() {
     }
   };
 
-  const remove_photo = async () => {
-    set_removing(true);
-    try {
-      await api_data("/profile/avatar", { method: "DELETE" });
-      await refresh();
-      set_confirm_remove(false);
-      toast.show("success", "Photo Removed");
-    } catch (error) {
-      apply_api_error(error, () => undefined, (message) => toast.show("error", message));
-    } finally {
-      set_removing(false);
-    }
-  };
-
   const save_password = async (event: React.FormEvent) => {
     event.preventDefault();
     if (saving_password) return;
@@ -111,7 +94,7 @@ function Profile() {
     <>
       <PageHead title="Profile" subtitle="Your details, photo and password." />
       <section className="card profile_hero" aria-label="Profile Summary">
-        <PhotoUploader name={user.full_name} version={user.avatar_version} onFile={set_picked} onRemove={() => set_confirm_remove(true)} onError={(message) => toast.show("error", message)} />
+        <PhotoUploader name={user.full_name} version={user.avatar_version} onFile={set_picked} onError={(message) => toast.show("error", message)} />
         <div className="profile_identity">
           <div>
             <h2 className="profile_title" title={user.full_name}>{user.full_name}</h2>
@@ -150,7 +133,6 @@ function Profile() {
         </form>
       </Row>
       {picked && <AvatarCropper file={picked} saving={saving_photo} onCancel={() => set_picked(null)} onSave={save_photo} />}
-      <ConfirmDialog open={confirm_remove} title="Remove Photo" message="Your photo will be removed and your initials will show instead." confirm_label="Remove" danger loading={removing} onConfirm={remove_photo} onClose={() => set_confirm_remove(false)} />
     </>
   );
 }
