@@ -131,9 +131,9 @@ npm install
 npm run dev
 ```
 
-- Backend: http://localhost:3001
-- Frontend: http://localhost:5173
-- The backend reads an optional `.env` in `graph/backend`. Without one it uses port 3001, the database `backend/data/court_finder.sqlite` and the uploads in `backend/uploads`.
+- Backend: http://localhost:4023
+- Frontend: http://localhost:6023
+- The backend reads an optional `.env` in `graph/backend`. Without one it uses port 4023, the database `backend/data/court_finder.sqlite` and the uploads in `backend/uploads`.
 - `npm run seed` loads the sports catalog, the three accounts and the mock courts, bookings, reviews and favorites. The accounts are `admin@courtfinder.com`, `owner@courtfinder.com` and `user@courtfinder.com`, all with the password `password123`.
 - The seed runs in parts as well: `npm run seed:system` for the sports, `npm run seed:admin` for the accounts, `npm run seed:mock` for the sample courts and `npm run seed:mock:clear` to remove them.
 - The root of the system folder starts both servers together with `npm run dev`, after the backend and the frontend are installed.

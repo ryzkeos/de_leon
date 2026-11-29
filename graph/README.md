@@ -80,8 +80,8 @@ cd backend && npm install
 npm run dev
 
 # Or run separately:
-npm run dev:frontend    # Frontend on http://localhost:5173
-npm run dev:backend     # Backend on http://localhost:3001
+npm run dev:frontend    # Frontend on http://localhost:6023
+npm run dev:backend     # Backend on http://localhost:4023
 ```
 
 ### Database Setup
@@ -176,12 +176,12 @@ npm run start
 
 ### Backend (.env)
 ```env
-PORT=3001
+PORT=4023
 NODE_ENV=development
 DB_PATH=./data/court_finder.sqlite
 JWT_SECRET=your-super-secret-jwt-key-change-in-production
 JWT_EXPIRES_IN=7d
-CORS_ORIGIN=http://localhost:5173
+CORS_ORIGIN=http://localhost:6023
 UPLOAD_DIR=./uploads
 MAX_FILE_SIZE=10485760
 ```
