@@ -13,6 +13,7 @@ export const env = {
   database_path: process.env.DATABASE_PATH ?? "data/queue.sqlite",
   session_days: read_int("SESSION_DAYS", 7),
   cookie_name: "queue_session",
-  seed_admin_email: process.env.SEED_ADMIN_EMAIL ?? "",
-  seed_admin_password: process.env.SEED_ADMIN_PASSWORD ?? "",
+  seed_admin_name: process.env.SEED_ADMIN_NAME || "John Ruenz",
+  seed_admin_email: process.env.SEED_ADMIN_EMAIL || "admin@local.com",
+  seed_admin_password: process.env.SEED_ADMIN_PASSWORD || "admin777",
 };
