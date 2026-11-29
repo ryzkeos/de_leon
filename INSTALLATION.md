@@ -18,7 +18,7 @@ npm install
 cp .env.example .env
 ```
 
-Set `JWT_SECRET` to a random string of at least 32 characters and `SEED_ADMIN_PASSWORD` in `array/backend/.env`, then:
+Set `JWT_SECRET` to a random string of at least 32 characters in `array/backend/.env`, then:
 
 ```bash
 npm run seed
@@ -37,8 +37,9 @@ npm run dev
 - Backend: http://localhost:4022
 - Frontend: http://localhost:6022
 - Ports can be changed with `PORT` in each `.env` file.
-- The admin account is created by the seed from the values in `.env`.
-- `npm run seed` loads the sample levels, areas, slots, rates and accounts.
+- `npm run seed` creates the admin account. The defaults are John Ruenz, admin@local.com and admin777, and they can be changed with `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `.env`.
+- `npm run seed:info` loads the mock information: the rates, the levels, the areas, the slots, a manager account, an attendant account and sample tickets and payments.
+- `npm run seed:reset` wipes the whole database. Run `npm run seed` after it to create the admin again.
 - The database is `backend/data/parking.db`.
 
 ## Event Queue (queue)

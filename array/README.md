@@ -12,7 +12,9 @@ A ticket is issued from the entrance dialog with the plate, the driver, the cont
 
 The frontend runs on port 6022 and the backend on 4022 by default, both can be changed in the `.env` files, and both listen on all interfaces. The frontend proxies the api to the backend, so browsers on other devices need port 3000 only. The session cookie is HttpOnly and SameSite Lax, and it gets the Secure flag over HTTPS. The backend is Node and Express with TypeScript over SQLite through the built in node:sqlite module, and the frontend is Next.js with React and TypeScript.
 
-Every user has a profile page where the name, the email and the phone can be edited, the password can be changed, and a photo can be uploaded and adjusted with a crop dialog. The login accepts the username or the email.
+The database starts empty. The seed scripts create the admin account, and load or wipe the mock information, so the app can be tried with data or started clean. The login page shows the parking lot on the left and the login form on the right.
+
+Every user has a profile page where the name, the email and the phone can be edited, the password can be changed, and a photo can be dropped or chosen, then adjusted with a crop dialog. The login accepts the username or the email.
 
 The shared components include the `Row` layout, the `Popover`, the custom `DateField`, `TimeField` and `DateTimeField`, the `CheckboxField` and the `FilterSelect`. Native browser controls for dates, selects, number, search, password and file inputs are hidden and replaced by the shared fields.
 
@@ -55,3 +57,10 @@ The shared components include the `Row` layout, the `Popover`, the custom `DateF
 
 - Changed the default ports to 6022 for the frontend and 4022 for the backend.
 - Made both servers read their `.env` file, so the ports and the other settings can be changed there.
+
+### v0.5 (2026-11-29)
+
+- Renamed the site to ParkWise.
+- Redesigned the photo upload on the profile page with a drop area.
+- Rebuilt the login page with a parking lot illustration and a login card.
+- The database starts empty. Added `npm run seed`, `npm run seed:info` and `npm run seed:reset`.
