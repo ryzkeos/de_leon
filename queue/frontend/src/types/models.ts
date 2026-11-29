@@ -63,6 +63,7 @@ export interface QueueInfo {
   called_at: string | null;
   expires_at: string;
   ahead: number;
+  wait_minutes: number | null;
 }
 
 export interface Ticket {
@@ -93,7 +94,7 @@ export interface Booth {
   staff_user_id: number | null;
   staff_first_name: string | null;
   staff_last_name: string | null;
-  waiting_count: number;
+  served_count: number;
   serving_queue_number: number | null;
 }
 
@@ -140,8 +141,7 @@ export interface BoardBooth {
   name: string;
   status: "open" | "closed";
   now_serving: number | null;
-  waiting_count: number;
-  next_up: number[];
+  served_count: number;
 }
 
 export interface CountRow {

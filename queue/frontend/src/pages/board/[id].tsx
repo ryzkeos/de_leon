@@ -15,7 +15,8 @@ import type { BoardBooth } from "@/types/models";
 interface BoardData {
   event: { id: number; code: string; title: string; status: string } | null;
   booths: BoardBooth[];
-  unassigned_count: number;
+  next_up: number[];
+  waiting_total: number;
   served_count: number;
 }
 
@@ -30,15 +31,11 @@ function BoardRow({ booth }: { booth: BoardBooth }) {
         <StatusTag value={booth.status} />
       </div>
       <div className="board_cell board_cell_now" role="cell" aria-live="polite">
-        {serving ? <span className="board_number">{format_queue_number(booth.now_serving)}</span> : <span className="board_idle">{format_text(booth.status === "closed" ? "Booth Closed" : "No Call Yet")}</span>}
-      </div>
-      <div className="board_cell board_cell_next" role="cell">
-        <span className="board_cell_label">{format_text("Next")}</span>
-        {booth.next_up.length === 0 ? <span className="board_idle">{format_text("No One Waiting")}</span> : booth.next_up.map((number) => <span key={number} className="board_chip">{format_queue_number(number)}</span>)}
+        {serving ? <span className="board_number">{format_queue_number(booth.now_serving)}</span> : <span className="board_idle">{format_text(booth.status === "closed" ? "Booth Closed" : "Ready For The Next Number")}</span>}
       </div>
       <div className="board_cell board_cell_waiting" role="cell">
-        <span className="board_waiting_count">{format_number(booth.waiting_count)}</span>
-        <span className="board_cell_label">{format_text("Waiting")}</span>
+        <span className="board_waiting_count">{format_number(booth.served_count)}</span>
+        <span className="board_cell_label">{format_text("Served")}</span>
       </div>
     </div>
   );
@@ -56,7 +53,7 @@ export default function BoardPage() {
   }, [data]);
 
   const serving_count = data?.booths.filter((booth) => booth.now_serving !== null).length ?? 0;
-  const waiting_total = (data?.booths.reduce((sum, booth) => sum + booth.waiting_count, 0) ?? 0) + (data?.unassigned_count ?? 0);
+  const hidden_waiting = data ? Math.max(data.waiting_total - data.next_up.length, 0) : 0;
 
   return (
     <main id="main" className="board_frame">
@@ -68,7 +65,7 @@ export default function BoardPage() {
           <header className="board_head">
             <div className="board_title">
               <h1>{format_text(data.event.title)}</h1>
-              <p className="muted">{format_text("Live queue board")}</p>
+              <p className="muted">{format_text("One line, any free booth")}</p>
             </div>
             <div className="board_meta">
               <StatusTag value={data.event.status} />
@@ -79,22 +76,28 @@ export default function BoardPage() {
 
           <div className="board_summary" aria-label="Summary">
             <span><strong>{serving_count}</strong> {format_text("Now Serving")}</span>
-            <span><strong>{format_number(waiting_total)}</strong> {format_text("Waiting")}</span>
+            <span><strong>{format_number(data.waiting_total)}</strong> {format_text("Waiting")}</span>
             <span><strong>{format_number(data.served_count)}</strong> {format_text("Claimed")}</span>
           </div>
 
+          <section className="board_line" aria-label="Next in line">
+            <span className="board_line_label">{format_text("Next In Line")}</span>
+            <div className="board_line_chips">
+              {data.next_up.length === 0 ? <span className="board_idle">{format_text("Nobody Is Waiting")}</span> : data.next_up.map((number) => <span key={number} className="board_chip">{format_queue_number(number)}</span>)}
+              {hidden_waiting > 0 ? <span className="board_idle">+{format_number(hidden_waiting)} {format_text("More")}</span> : null}
+            </div>
+          </section>
+
           {data.booths.length === 0 ? <EmptyState icon="booth" title="No Booths" /> : (
-            <div className="board_panel" role="table" aria-label="Booth queue">
+            <div className="board_panel" role="table" aria-label="Booths">
               <div className="board_columns" role="row">
                 <span role="columnheader">{format_text("Booth")}</span>
                 <span role="columnheader">{format_text("Now Serving")}</span>
-                <span role="columnheader">{format_text("Next In Line")}</span>
-                <span role="columnheader">{format_text("Waiting")}</span>
+                <span role="columnheader">{format_text("Served")}</span>
               </div>
               {data.booths.map((booth) => <BoardRow key={booth.id} booth={booth} />)}
             </div>
           )}
-          {data.unassigned_count > 0 ? <p className="muted board_note">{format_number(data.unassigned_count)} {format_text("Numbers Wait For An Open Booth")}</p> : null}
         </>
       ) : null}
     </main>
