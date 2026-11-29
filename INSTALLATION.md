@@ -5,6 +5,7 @@ How to set up and run each system in this repository.
 ## Prerequisites
 
 - Node.js 22 or newer and npm for ParkWise, Event Queue, the Sports Information System and Court Finder.
+- Node.js 22.5 or newer for Sports Delegation, which needs no npm install.
 - .NET 10 SDK for the Student Task Tracker.
 - No database server is needed. Every system uses a local SQLite file that is created on the first start.
 
@@ -150,6 +151,21 @@ npm run dev
 - `npm run seed` loads the sports catalog, the three accounts and the mock courts, bookings, reviews and favorites. The accounts are `admin@courtfinder.com`, `owner@courtfinder.com` and `user@courtfinder.com`, all with the password `password123`.
 - The seed runs in parts as well: `npm run seed:system` for the sports, `npm run seed:admin` for the accounts, `npm run seed:mock` for the sample courts and `npm run seed:mock:clear` to remove them.
 - The root of the system folder starts both servers together with `npm run dev`, after the backend and the frontend are installed.
+
+## Sports Delegation (tree)
+
+```bash
+cd tree
+npm run seed
+npm start
+```
+
+- App: http://localhost:4024
+- The first admin is `admin@local.com` with the password `admin777`. Set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` to change them.
+- `npm run seed` creates the admin (John Ruenz) and loads the IT Olympics tree. It is safe to run again.
+- `npm run seed:reset` deletes the database and the uploaded avatars. Stop the app first.
+- Data lives in `backend/data`. Copy `.env.example` to `.env` to change the port or the paths.
+- Other devices on the network open `http://<computer-ip>:4024`.
 
 ## Checks
 
