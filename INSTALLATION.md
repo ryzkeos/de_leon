@@ -83,9 +83,11 @@ npm install
 cp .env.example .env
 ```
 
-Set `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD` and `SESSION_SECRET` in `stack/backend/.env`, then:
+Set `SESSION_SECRET` in `stack/backend/.env` (the admin name, email and password are optional), then:
 
 ```bash
+npm run seed
+npm run seed:info
 npm run dev
 ```
 
@@ -99,8 +101,9 @@ npm run dev
 
 - Backend: http://localhost:4006
 - Frontend: http://localhost:6006
-- The first admin is created on the first start from the values in `.env`.
-- Sample data: four sports, seventeen teams, the players and the round robin matches. Set `SEED_SAMPLE_DATA=false` to start empty.
+- The database starts empty. `npm run seed` creates the admin account (default admin@local.com, admin777, John Ruenz).
+- `npm run seed:info` loads the sample data: four sports, seventeen teams, 119 players and 28 matches. It refuses to run if sports already exist.
+- `npm run seed:reset` deletes everything, including the users and the uploads. Run `npm run seed` again afterwards.
 - The database and the uploads are in `backend/data`.
 
 ## Student Task Tracker (linked-list)
