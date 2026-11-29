@@ -64,3 +64,7 @@ The shared components include the `Row` layout, the `Popover`, the custom `DateF
 - Redesigned the photo upload on the profile page with a drop area.
 - Rebuilt the login page with a parking lot illustration and a login card.
 - The database starts empty. Added `npm run seed`, `npm run seed:info` and `npm run seed:reset`.
+
+### v0.5.1 (2026-11-29)
+
+- Simplified the profile photo upload. The avatar is the drop area, one upload icon sits to its right, and a trash icon below it removes the photo.
