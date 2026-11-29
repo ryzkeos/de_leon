@@ -68,3 +68,7 @@ The shared components include the `Row` layout, the `Popover`, the custom `DateF
 ### v0.5.1 (2026-11-29)
 
 - Simplified the profile photo upload. The avatar is the drop area, one upload icon sits to its right, and a trash icon below it removes the photo.
+
+### v0.5.2 (2026-11-29)
+
+- Moved the profile photo edit icon to the lower right of the avatar and removed the trash icon.
