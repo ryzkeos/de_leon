@@ -34,8 +34,9 @@ cp .env.example .env
 npm run dev
 ```
 
-- Backend: http://localhost:4000
-- Frontend: http://localhost:3000
+- Backend: http://localhost:4022
+- Frontend: http://localhost:6022
+- Ports can be changed with `PORT` in each `.env` file.
 - The admin account is created by the seed from the values in `.env`.
 - `npm run seed` loads the sample levels, areas, slots, rates and accounts.
 - The database is `backend/data/parking.db`.
