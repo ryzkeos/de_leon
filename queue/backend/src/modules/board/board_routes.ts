@@ -18,32 +18,27 @@ export async function board_routes(app: FastifyInstance): Promise<void> {
   app.get("/api/board/:id", async (request) => {
     const { id } = parse_input(params_schema, request.params);
     const event = get_event(id);
-    if (event.status === "draft") return { event: null, booths: [] };
+    if (event.status === "draft") return { event: null, booths: [], next_up: [], waiting_total: 0, served_count: 0 };
     sweep_expired();
     const booths = db
       .prepare(
         `SELECT b.id, b.number, b.name, b.status,
                 (SELECT q.queue_number FROM queue_entries q WHERE q.booth_id = b.id AND q.status = 'serving') AS now_serving,
-                (SELECT COUNT(*) FROM queue_entries q WHERE q.booth_id = b.id AND q.status = 'waiting') AS waiting_count
+                (SELECT COUNT(*) FROM queue_entries q WHERE q.booth_id = b.id AND q.status = 'claimed') AS served_count
          FROM booths b WHERE b.event_id = ? ORDER BY b.number`,
       )
-      .all(id) as { id: number; [key: string]: unknown }[];
-    const next_stmt = db.prepare(
-      `SELECT q.queue_number AS number FROM queue_entries q
-       WHERE q.booth_id = ? AND q.status = 'waiting' ORDER BY q.queue_number LIMIT 5`,
-    );
-    const unassigned = (db
-      .prepare("SELECT COUNT(*) AS c FROM queue_entries WHERE event_id = ? AND booth_id IS NULL AND status = 'waiting'")
-      .get(id) as { c: number }).c;
+      .all(id);
+    const next_up = (db
+      .prepare("SELECT queue_number FROM queue_entries WHERE event_id = ? AND status = 'waiting' ORDER BY queue_number LIMIT 8")
+      .all(id) as { queue_number: number }[]).map((row) => row.queue_number);
+    const waiting_total = (db.prepare("SELECT COUNT(*) AS c FROM queue_entries WHERE event_id = ? AND status = 'waiting'").get(id) as { c: number }).c;
     const served = (db.prepare("SELECT COUNT(*) AS c FROM queue_entries WHERE event_id = ? AND status = 'claimed'").get(id) as { c: number }).c;
     return {
       event: { id: event.id, code: event.code, title: event.title, status: event.status },
       served_count: served,
-      booths: booths.map((booth) => ({
-        ...booth,
-        next_up: (next_stmt.all(booth.id) as { number: number }[]).map((row) => row.number),
-      })),
-      unassigned_count: unassigned,
+      waiting_total,
+      next_up,
+      booths,
     };
   });
 }

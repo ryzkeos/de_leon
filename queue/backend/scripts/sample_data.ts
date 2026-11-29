@@ -131,7 +131,7 @@ export function load_samples(admin_id: number | null): { staff: string[]; partic
 
     const add_tickets = (event: ReturnType<typeof create_event>, first_participant: number, plan: TicketState[]) => {
       const open_booths = event.booth_ids.filter((_, index) => !event.spec.closed_booths.includes(index + 1));
-      const load = new Map<number, number>(open_booths.map((id) => [id, 0]));
+      let booth_slot = 0;
       const queue_order: TicketState[] = ["claimed", "expired", "skipped", "serving", "waiting"];
       const finishing = plan.filter((state) => queue_order.includes(state));
       const finish_minutes = new Map<TicketState, number>([["claimed", -180], ["expired", -230], ["skipped", -60], ["serving", -12], ["waiting", -9]]);
@@ -183,11 +183,10 @@ export function load_samples(admin_id: number | null): { staff: string[]; partic
           if (entry_state === "serving") {
             booth_id = open_booths[serving_slot % open_booths.length] ?? null;
             serving_slot += 1;
-          } else if (open_booths.length > 0) {
-            booth_id = [...load.entries()].sort((a, b) => a[1] - b[1])[0]?.[0] ?? null;
+          } else if (entry_state === "claimed" || entry_state === "skipped") {
+            booth_id = open_booths[booth_slot % open_booths.length] ?? null;
+            booth_slot += 1;
           }
-          if (booth_id !== null && (entry_state === "waiting" || entry_state === "serving")) load.set(booth_id, (load.get(booth_id) ?? 0) + 1);
-          if (booth_id !== null && entry_state !== "waiting" && entry_state !== "serving") load.set(booth_id, load.get(booth_id) ?? 0);
           const expires = iso(base + event.spec.claim_window);
           const called = entry_state === "waiting" ? null : entry_state === "serving" ? iso(-2) : iso(base + 15);
           const completed = entry_state === "claimed" ? iso(base + 25) : entry_state === "expired" ? expires : entry_state === "skipped" ? iso(base + 20) : null;
