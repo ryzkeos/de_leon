@@ -1,4 +1,4 @@
-import type { PaginatedResponse, Court, User } from '../types';
+import type { PaginatedResponse, Court, User, TravelMode, RoadRoute, NearbyCourtsResponse, OsmStatus, OsmSnapResponse, OsmCandidate } from '../types';
 
 const API_BASE = '/api';
 
@@ -304,6 +304,27 @@ export const api = {
       request<void>(`/favorites/${courtId}`, { method: 'DELETE' }),
     check: (courtId: string) =>
       request<{ isFavorite: boolean }>(`/favorites/${courtId}/check`),
+  },
+  // Map data and routing (OpenStreetMap)
+  osm: {
+    status: () => request<OsmStatus>('/osm/status'),
+    snap: (lat: number, lng: number, mode: TravelMode = 'walk') =>
+      request<OsmSnapResponse>(`/osm/snap?lat=${lat}&lng=${lng}&mode=${mode}`),
+    route: (params: { fromLat: number; fromLng: number; courtId?: string; toLat?: number; toLng?: number; mode: TravelMode }) => {
+      const query = new URLSearchParams();
+      Object.entries(params).forEach(([key, value]) => {
+        if (value !== undefined) query.set(key, String(value));
+      });
+      return request<RoadRoute>(`/osm/route?${query.toString()}`);
+    },
+    nearbyCourts: (params: { lat: number; lng: number; mode: TravelMode; sportType?: string; limit?: number }) => {
+      const query = new URLSearchParams();
+      Object.entries(params).forEach(([key, value]) => {
+        if (value !== undefined && value !== '') query.set(key, String(value));
+      });
+      return request<NearbyCourtsResponse>(`/osm/nearby-courts?${query.toString()}`);
+    },
+    candidates: () => request<{ data: OsmCandidate[] }>('/osm/candidates'),
   },
 };
 

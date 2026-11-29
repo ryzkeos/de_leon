@@ -5,6 +5,7 @@ import App from './App';
 import './styles/global.css';
 import './styles/layout.css';
 import './styles/ui.css';
+import './styles/map.css';
 
 createRoot(document.getElementById('root')!).render(
   <React.StrictMode>

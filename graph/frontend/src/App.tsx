@@ -1,3 +1,4 @@
+import { lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth } from './state/auth';
 import { ToastProvider } from './state/toast';
@@ -12,12 +13,15 @@ import { RegisterPage } from './pages/RegisterPage';
 import { ProfilePage } from './pages/ProfilePage';
 import { MyBookingsPage } from './pages/MyBookingsPage';
 import { MyCourtsPage } from './pages/MyCourtsPage';
-import { CreateCourtPage } from './pages/CreateCourtPage';
-import { EditCourtPage } from './pages/EditCourtPage';
 import { FavoritesPage } from './pages/FavoritesPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 
 import type { UserRole } from './types';
+
+// The map library is large, so only the pages that show a map load it.
+const FinderPage = lazy(() => import('./pages/FinderPage').then(m => ({ default: m.FinderPage })));
+const CreateCourtPage = lazy(() => import('./pages/CreateCourtPage').then(m => ({ default: m.CreateCourtPage })));
+const EditCourtPage = lazy(() => import('./pages/EditCourtPage').then(m => ({ default: m.EditCourtPage })));
 
 function RouteFallback() {
   return (
@@ -66,11 +70,13 @@ function PublicOnlyRoute({ children }: { children: React.ReactNode }) {
 
 function AppRoutes() {
   return (
+    <Suspense fallback={<RouteFallback />}>
     <Routes>
       {/* Every route renders inside the application shell. */}
       <Route path="/" element={<Layout />}>
         <Route index element={<HomePage />} />
         <Route path="explore" element={<ExplorePage />} />
+        <Route path="finder" element={<FinderPage />} />
         <Route path="sport/:sportType" element={<SportInfoPage />} />
         <Route path="court/:id" element={<CourtDetailPage />} />
         <Route path="login" element={<PublicOnlyRoute><LoginPage /></PublicOnlyRoute>} />
@@ -130,6 +136,7 @@ function AppRoutes() {
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
+    </Suspense>
   );
 }
 

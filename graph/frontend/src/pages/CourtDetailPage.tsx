@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
-import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
+import { Link, useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../lib/api';
 import type { Court, TimeSlot } from '../types';
 import { CourtGallery } from '../components/court/CourtGallery';
@@ -139,6 +139,11 @@ export function CourtDetailPage() {
               {court.address?.postalCode}
             </span>
           </p>
+          {(court.coordinates?.lat || court.coordinates?.lng) ? (
+            <Link to={`/finder?court=${court.id}`} className="btn btn-outline btn-sm court-detail-directions">
+              Get Directions
+            </Link>
+          ) : null}
           <div className="court-detail-rating">
             {court.averageRating ? (
               <>
