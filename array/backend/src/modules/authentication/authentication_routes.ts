@@ -13,7 +13,7 @@ const LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const attempts = new Map<string, { count: number; reset_at: number }>();
 
 const login_schema = z.object({
-  username: z.string().trim().min(1, "Enter Your Username"),
+  username: z.string().trim().min(1, "Enter Your Username Or Email"),
   password: z.string().min(1, "Enter Your Password"),
 });
 
@@ -39,7 +39,8 @@ authentication_router.post("/login", (req, res) => {
   const key = `${client_ip(req)}:${username.toLowerCase()}`;
   check_limit(key);
   const user = query_one<{ id: number; password_hash: string; is_active: number }>(
-    "SELECT id, password_hash, is_active FROM users WHERE username = ?",
+    "SELECT id, password_hash, is_active FROM users WHERE username = ? OR email = ?",
+    username,
     username,
   );
   const valid = user ? bcrypt.compareSync(password, user.password_hash) : false;
@@ -89,7 +90,7 @@ authentication_router.post("/change_password", require_auth, (req, res) => {
 
 function load_profile(user_id: number) {
   return query_one(
-    "SELECT id, employee_no, full_name, username, email, phone, role, last_login_at, created_at FROM users WHERE id = ?",
+    "SELECT id, employee_no, full_name, username, email, phone, role, last_login_at, created_at, avatar_updated_at AS avatar_version FROM users WHERE id = ?",
     user_id,
   );
 }

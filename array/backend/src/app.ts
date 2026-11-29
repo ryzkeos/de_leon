@@ -9,22 +9,25 @@ import { parking_router } from "./modules/parking/parking_routes";
 import { tickets_router } from "./modules/tickets/tickets_routes";
 import { payments_router } from "./modules/payments/payments_routes";
 import { reports_router } from "./modules/reports/reports_routes";
+import { profile_router } from "./modules/profile/profile_routes";
 import { audit_router } from "./modules/audit/audit_routes";
 
 export const app = express();
 app.set("trust proxy", true);
 app.disable("x-powered-by");
 app.use(cors({ origin: true, credentials: true }));
+app.use("/api/profile/avatar", express.json({ limit: "600kb" }));
 app.use(express.json({ limit: "100kb" }));
 app.use(cookie_parser());
 app.use((_req, res, next) => {
   res.setHeader("X-Content-Type-Options", "nosniff");
-  res.setHeader("Cache-Control", "no-store");
+  if (!res.getHeader("Cache-Control")) res.setHeader("Cache-Control", "no-store");
   next();
 });
 
 app.get("/api/health", (_req, res) => res.json({ data: { status: "ok" } }));
 app.use("/api/auth", authentication_router);
+app.use("/api/profile", profile_router);
 app.use("/api/users", users_router);
 app.use("/api/vehicle_types", vehicle_types_router);
 app.use("/api/parking", parking_router);

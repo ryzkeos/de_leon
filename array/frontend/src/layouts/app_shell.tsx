@@ -26,7 +26,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             <div className="header_right"><ThemeToggle /><ProfileMenu /></div>
           </div>
           <nav className="main_nav" aria-label="Main">
-            <Row justify="around">
+            <Row justify="around" fill>
             {items.map((item) => (
               <Link key={item.href} href={item.href} aria-current={is_current(item.href) ? "page" : undefined}>
                 <Icon name={item.icon} size={18} />{format_text(item.label)}

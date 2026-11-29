@@ -16,7 +16,7 @@ import type { IncomeReport, IncomeRow } from "@/types/api";
 
 function BreakdownTable({ label, name_header, rows }: { label: string; name_header: string; rows: (IncomeRow & { name: string })[] }) {
   return (
-    <section className="card">
+    <section className="card card_fill">
       <SectionHead title={label} />
       <TableWrapper label={label}>
         <table className="data_table" style={{ minWidth: "24rem" }}>
@@ -54,12 +54,12 @@ function Reports() {
       <DataBoundary status={report.status} error={report.error} onRetry={report.reload} is_empty={!data} empty_title="Pick A Valid Date Range">
         {data && (
           <>
-            <Row justify="around" wrap className="stat_grid">
+            <Row justify="around" wrap fill className="stat_grid">
               <StatCard label="Total Income" value={format_money(data.total_cents)} tone="success" />
               <StatCard label="Payments" value={format_number(data.payments)} />
               <StatCard label="Lost Ticket Fees" value={format_money(data.lost_fees_cents)} tone="warning" />
             </Row>
-            <Row justify="center" wrap className="card_grid">
+            <Row justify="center" wrap fill className="card_grid">
               <BreakdownTable label="Income Per Floor" name_header="Floor" rows={data.by_level.map((r) => ({ ...r, name: r.level_name }))} />
               <BreakdownTable label="Income Per Vehicle Type" name_header="Vehicle Type" rows={data.by_vehicle_type.map((r) => ({ ...r, name: r.vehicle_type_name }))} />
               <BreakdownTable label="Income Per Method" name_header="Method" rows={data.by_method.map((r) => ({ ...r, name: format_text(r.method) }))} />

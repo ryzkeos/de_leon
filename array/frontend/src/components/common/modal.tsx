@@ -62,7 +62,7 @@ export function Modal({ open, title, onClose, children, footer }: ModalProps) {
           <IconButton icon="close" label="Close" onClick={onClose} />
         </div>
         <div className="modal_body">{children}</div>
-        {footer && <div className="modal_footer"><Row justify="between">{footer}</Row></div>}
+        {footer && <div className="modal_footer"><Row justify="between" fill>{footer}</Row></div>}
       </div>
     </div>,
     document.body,

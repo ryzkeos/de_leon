@@ -4,7 +4,7 @@ export type PaymentMethod = "cash" | "card" | "ewallet";
 
 export interface Profile {
   id: number; employee_no: string; full_name: string; username: string; email: string | null;
-  phone: string | null; role: UserRole; last_login_at: string | null; created_at: string;
+  phone: string | null; role: UserRole; last_login_at: string | null; created_at: string; avatar_version: string | null;
 }
 export interface UserRecord extends Profile { is_active: number }
 export interface VehicleType {

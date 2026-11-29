@@ -54,10 +54,10 @@ export default function LoginPage() {
         </div>
         {message && <Banner kind="error">{message}</Banner>}
         <div>
-          <TextField label="Username" value={username} onChange={set_username} error={errors.username} autoComplete="username" autoCapitalize="none" />
+          <TextField label="Username Or Email" value={username} onChange={set_username} error={errors.username} autoComplete="username" autoCapitalize="none" />
           <TextField label="Password" type="password" value={password} onChange={set_password} error={errors.password} autoComplete="current-password" />
         </div>
-        <Row justify="between"><Button type="submit" variant="primary" loading={busy}>Log In</Button></Row>
+        <Row justify="between" fill><Button type="submit" variant="primary" loading={busy}>Log In</Button></Row>
       </form>
     </div>
   );

@@ -49,7 +49,7 @@ export function TimeField({ label, value, onChange, error, clearable = true }: T
               {[false, true].map((pm) => <Option key={String(pm)} selected={filled && parts.pm === pm} onClick={() => update({ pm })}>{pm ? "PM" : "AM"}</Option>)}
             </div>
           </Row>
-          <Row justify="between">
+          <Row justify="between" fill>
             {clearable && <Button variant="text" onClick={() => { onChange(""); close(); }}>Clear</Button>}
             <Button variant="primary" onClick={() => { if (!filled) update({}); close(); }}>Done</Button>
           </Row>
