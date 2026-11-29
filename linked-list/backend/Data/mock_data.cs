@@ -165,6 +165,7 @@ public static class MockData
         db.SaveChanges();
 
         var taskCount = 0;
+        var created = new List<TaskItem>();
         for (var s = 0; s < students.Count; s++)
         {
             for (var t = 0; t < Tasks.Length; t++)
@@ -198,13 +199,20 @@ public static class MockData
                     task.Subtasks.Add(new SubtaskItem
                     {
                         Title = seed.Steps[i],
-                        SortOrder = i,
                         IsDone = done || (seed.Status == WorkStatus.InProgress && i == 0)
                     });
                 }
                 db.Tasks.Add(task);
+                created.Add(task);
                 taskCount++;
             }
+        }
+        db.SaveChanges();
+
+        foreach (var task in created.Where(t => t.Subtasks.Count > 0))
+        {
+            var chain = new SubtaskChain(task);
+            foreach (var node in task.Subtasks.OrderBy(n => n.Id)) chain.Append(node);
         }
         db.SaveChanges();
 

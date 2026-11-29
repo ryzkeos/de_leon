@@ -6,13 +6,15 @@ Keep every school task in one place.
 
 Student Task Tracker replaces scattered notes with one system. Students list their tasks, break them into subtasks, set due dates and reminders, link each task to a subject, and see what is late, due today or done. Teachers send one task to every student in a subject. Admins manage users, programs, sections, terms, subjects and read the activity log.
 
+This is the Linked List project, and the linked list is the core of how subtasks work. The subtasks of a task are a singly linked list. The task stores a `HeadSubtaskId`, each subtask stores a `NextId`, and the last one points to nothing, which is Null. The `SubtaskChain` service in `backend/Services/subtask_chain.cs` is the list itself. It walks from the head, appends at the tail, removes a node by relinking the node before it, and moves a node earlier or later by swapping pointers. The task page draws the list as Head, Node 1, Node 2 and Null with the shared `ui-chain` component.
+
 The roles are student, teacher and admin, and the backend enforces every permission through the page folder policies, the authorize attributes on the page models and a check of the account on every request. The student owns the tasks and the subtasks, enrolls in subjects, and sees the schedule and the events. The teacher sees everything a student sees, assigns tasks to a subject's students and manages the events. The admin also manages the users, the roles, the programs, the sections, the terms, the subjects and the activity log.
 
 The school data is stored in a SQLite file at `backend/data/student_task_tracker.db`, created on the first run. The tables cover the users, the profiles, the programs, the sections, the terms, the subjects, the weekly meetings, the enrollments, the tasks, the subtasks, the events and the activity logs. Dates are stored in UTC and shown in the time zone set by `App:TimeZoneId`.
 
 The app is C# on .NET Razor Pages over SQLite through Entity Framework Core. The backend folder holds the web app, the database and the JSON API. The frontend folder is a Razor class library with the shared tag helpers, the icons, the design tokens, the styles and the scripts. The app listens on `http://0.0.0.0:5080`, and a JSON API sits under `/api` behind the session cookie.
 
-The shared pieces other systems can reuse are the tag helpers (`ui-button`, `ui-field`, `ui-icon`, `ui-page-head`, `ui-section-head`, `ui-table-wrapper`, `ui-empty-state`, `ui-chip`, `ui-modal`, `ui-image-field`), the `ui-row` Row for same-type children (`justify` defaults to evenly, children expand to fill the parent, a lone child spans the full width, and `wrap` is off by default), the `ui-date-field`, `ui-time-field` and `ui-date-time-field` pickers with their shared popover in `pickers.js` (stored values stay `YYYY-MM-DD`, `HH:mm` and `YYYY-MM-DDTHH:mm`), the `TextFormat.Format` title case rules, the one icon set, the token based styles, the `app.js` behaviors and the backend services.
+The shared pieces other systems can reuse are the tag helpers (`ui-button`, `ui-field`, `ui-icon`, `ui-page-head`, `ui-section-head`, `ui-table-wrapper`, `ui-empty-state`, `ui-chip`, `ui-modal`, `ui-image-field`, `ui-chain`), the `ui-row` Row for same-type children (`justify` defaults to evenly, children expand to fill the parent, a lone child spans the full width, and `wrap` is off by default), the `ui-date-field`, `ui-time-field` and `ui-date-time-field` pickers with their shared popover in `pickers.js` (stored values stay `YYYY-MM-DD`, `HH:mm` and `YYYY-MM-DDTHH:mm`), the `TextFormat.Format` title case rules, the one icon set, the token based styles, the `app.js` behaviors and the backend services.
 
 ## Credits
 
@@ -46,4 +48,5 @@ The shared pieces other systems can reuse are the tag helpers (`ui-button`, `ui-
 - Set the default admin to admin@local.com with admin777.
 - Added profile photo upload with the new ui-image-field component.
 - Moved the navigation to a side bar that becomes a drawer on small screens.
+- Made the subtasks of a task a singly linked list with a head, next pointers and a Null end, and drew it with the new ui-chain component.
 - Added the npm scripts seed, seed:reset and seed:info for the admin, a full wipe and the demo data.

@@ -118,6 +118,7 @@ public class TaskItem
     public DateTime CreatedAtUtc { get; set; }
     public DateTime UpdatedAtUtc { get; set; }
     public DateTime? CompletedAtUtc { get; set; }
+    public int? HeadSubtaskId { get; set; }
     public List<SubtaskItem> Subtasks { get; set; } = new();
 }
 
@@ -128,7 +129,7 @@ public class SubtaskItem
     public TaskItem? Task { get; set; }
     public string Title { get; set; } = "";
     public bool IsDone { get; set; }
-    public int SortOrder { get; set; }
+    public int? NextId { get; set; }
 }
 
 public class SchoolEvent

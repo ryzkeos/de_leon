@@ -12,6 +12,7 @@ public class UiButtonTagHelper : TagHelper
     public string? Href { get; set; }
     public string? ShortLabel { get; set; }
     public bool IconOnly { get; set; }
+    public bool Disabled { get; set; }
     public string Type { get; set; } = "button";
 
     public override async Task ProcessAsync(TagHelperContext context, TagHelperOutput output)
@@ -25,6 +26,12 @@ public class UiButtonTagHelper : TagHelper
         output.TagMode = TagMode.StartTagAndEndTag;
         if (isLink) output.Attributes.SetAttribute("href", Href);
         else output.Attributes.SetAttribute("type", Type);
+
+        if (Disabled)
+        {
+            if (isLink) output.Attributes.SetAttribute("aria-disabled", "true");
+            else output.Attributes.SetAttribute("disabled", "disabled");
+        }
 
         output.AddClass(IconOnly ? $"btn btn_{Variant} btn_icon" : $"btn btn_{Variant}");
 

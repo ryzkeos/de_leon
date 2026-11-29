@@ -52,18 +52,29 @@
         <section class="card" aria-label="Subtasks">
             <ui-section-head title="Subtasks"><span>@Model.Subtasks.Count(s => s.IsDone) of @Model.Subtasks.Count done</span></ui-section-head>
 
+            <p class="section_note">Subtasks form a singly linked list. Head points to the first step, each step points to the next one, and Null marks the end.</p>
+
             @if (Model.Subtasks.Count == 0)
             {
-                <ui-empty-state icon="tasks" title="No Subtasks" body="Break this task into small steps."></ui-empty-state>
+                <ui-empty-state icon="tasks" title="No Subtasks" body="Add a step to create the head of the list."></ui-empty-state>
             }
             else
             {
+                <ui-chain caption="Subtasks as a linked list" nodes="@Model.Subtasks.Select(s => new ChainNode(s.Title, s.IsDone)).ToList()"></ui-chain>
+
                 <div class="line_list">
                     @foreach (var sub in Model.Subtasks)
                     {
+                        var position = Model.Subtasks.IndexOf(sub);
                         <div class="line_item">
                             <span class="line_item_text" title="@sub.Title">@(sub.IsDone ? "Done: " : "")@sub.Title</span>
                             <ui-row justify="evenly">
+                                <form method="post" asp-page-handler="MoveSubtask" asp-route-id="@Model.TaskId" asp-route-subtaskId="@sub.Id" asp-route-direction="earlier" class="inline_form">
+                                    <ui-button type="submit" variant="ghost" icon="back" icon-only="true" disabled="@(position == 0)">Move Subtask Earlier</ui-button>
+                                </form>
+                                <form method="post" asp-page-handler="MoveSubtask" asp-route-id="@Model.TaskId" asp-route-subtaskId="@sub.Id" asp-route-direction="later" class="inline_form">
+                                    <ui-button type="submit" variant="ghost" icon="next" icon-only="true" disabled="@(position == Model.Subtasks.Count - 1)">Move Subtask Later</ui-button>
+                                </form>
                                 <form method="post" asp-page-handler="ToggleSubtask" asp-route-id="@Model.TaskId" asp-route-subtaskId="@sub.Id" class="inline_form">
                                     <ui-button type="submit" variant="ghost" icon="@(sub.IsDone ? "check_circle" : "circle")" icon-only="true">@(sub.IsDone ? "Mark Subtask Open" : "Mark Subtask Done")</ui-button>
                                 </form>

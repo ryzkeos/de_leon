@@ -60,4 +60,4 @@ The Court Finder project is a court discovery and booking app. Visitors browse t
 
 ### v0.7 (2026-11-29)
 
-- Added profile photos, a side navigation and the seed scripts to the Student Task Tracker.
+- Added profile photos, a side navigation, the seed scripts and linked list subtasks to the Student Task Tracker.

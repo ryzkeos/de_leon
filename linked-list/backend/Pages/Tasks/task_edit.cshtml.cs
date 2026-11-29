@@ -70,7 +70,7 @@ public class TaskEditModel(AppDbContext db, TaskService tasks, AppClock clock, A
 
         TaskId = task.Id;
         AssignedByName = task.AssignedBy?.FullName;
-        Subtasks = task.Subtasks.OrderBy(s => s.SortOrder).ThenBy(s => s.Id).ToList();
+        Subtasks = new SubtaskChain(task).Walk().ToList();
         Input = new TaskInput
         {
             Title = task.Title,
@@ -98,7 +98,7 @@ public class TaskEditModel(AppDbContext db, TaskService tasks, AppClock clock, A
             if (task is null) return NotFound();
             TaskId = task.Id;
             AssignedByName = task.AssignedBy?.FullName;
-            Subtasks = task.Subtasks.OrderBy(s => s.SortOrder).ThenBy(s => s.Id).ToList();
+            Subtasks = new SubtaskChain(task).Walk().ToList();
         }
         await LoadOptionsAsync(task?.SubjectId);
 
@@ -168,8 +168,10 @@ public class TaskEditModel(AppDbContext db, TaskService tasks, AppClock clock, A
         }
         else
         {
-            var order = task.Subtasks.Count == 0 ? 0 : task.Subtasks.Max(s => s.SortOrder) + 1;
-            task.Subtasks.Add(new SubtaskItem { Title = title, SortOrder = order });
+            var node = new SubtaskItem { Title = title };
+            task.Subtasks.Add(node);
+            await db.SaveChangesAsync();
+            new SubtaskChain(task).Append(node);
             task.UpdatedAtUtc = clock.NowUtc;
             await db.SaveChangesAsync();
         }
@@ -192,9 +194,24 @@ public class TaskEditModel(AppDbContext db, TaskService tasks, AppClock clock, A
         var task = await FindAsync(id);
         var sub = task?.Subtasks.FirstOrDefault(s => s.Id == subtaskId);
         if (task is null || sub is null) return NotFound();
+        new SubtaskChain(task).Remove(sub.Id);
         db.Subtasks.Remove(sub);
         task.UpdatedAtUtc = clock.NowUtc;
         await db.SaveChangesAsync();
+        return LocalRedirect($"/tasks/edit/{id}");
+    }
+
+    public async Task<IActionResult> OnPostMoveSubtaskAsync(int id, int subtaskId, string direction)
+    {
+        var task = await FindAsync(id);
+        if (task is null) return NotFound();
+        var chain = new SubtaskChain(task);
+        var moved = direction == "earlier" ? chain.MoveEarlier(subtaskId) : chain.MoveLater(subtaskId);
+        if (moved)
+        {
+            task.UpdatedAtUtc = clock.NowUtc;
+            await db.SaveChangesAsync();
+        }
         return LocalRedirect($"/tasks/edit/{id}");
     }
 

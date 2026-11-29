@@ -1148,3 +1148,95 @@ textarea.ui_field_input:not(:placeholder-shown) ~ .ui_field_label,
   height: 100%;
   object-fit: cover;
 }
+
+.chain_wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+  padding: var(--space_2);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_medium);
+}
+
+.chain {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space_6);
+  width: max-content;
+  min-width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chain > li {
+  position: relative;
+  flex: 1 1 auto;
+}
+
+.chain > li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 100%;
+  width: var(--space_6);
+  height: 2px;
+  background: var(--border_strong);
+  transform: translateY(-50%);
+}
+
+.chain > li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: calc(100% + var(--space_6) - 0.5rem);
+  z-index: 1;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-top: 2px solid var(--border_strong);
+  border-right: 2px solid var(--border_strong);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.chain_end,
+.chain_node {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space_1);
+  min-width: 6rem;
+  padding: var(--space_3);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_medium);
+  background: var(--surface);
+}
+
+.chain_end {
+  align-items: center;
+  border-style: dashed;
+  color: var(--text_muted);
+  font-weight: 700;
+}
+
+.chain_node {
+  max-width: 14rem;
+}
+
+.chain_node_done {
+  border-color: var(--accent);
+}
+
+.chain_index,
+.chain_state {
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+}
+
+.chain_label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.section_note {
+  color: var(--text_muted);
+}
