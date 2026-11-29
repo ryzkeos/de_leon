@@ -40,12 +40,15 @@ court-finder/
 │   │   └── styles/           # Global styles (tokens, layout, UI)
 │   └── public/               # Static assets
 │
+├── osm/                       # Your OSM JSON files go here (see osm/README.md)
+│
 ├── backend/                   # Express + TypeScript
 │   ├── src/
 │   │   ├── routes/            # API route handlers
 │   │   ├── middleware/        # Express middleware
 │   │   ├── db/                # Database connection & migrations
 │   │   ├── utils/             # Utilities (JWT, password, etc.)
+│   │   ├── osm/               # OSM import, road graph, shortest path, directions
 │   │   ├── seed/              # Database seeding
 │   │   ├── types/             # Shared TypeScript types
 │   │   └── config.ts          # Configuration
@@ -95,6 +98,9 @@ npm run seed
 
 # Reset and re-seed
 npm run seed:reset
+
+# Import map data from the osm folder (see "Map and Directions")
+npm run seed:osm
 ```
 
 ### Building for Production
@@ -103,6 +109,42 @@ npm run seed:reset
 npm run build
 npm run start
 ```
+
+## Map and Directions
+
+The Map Finder (`/finder`) shows courts on a real OpenStreetMap map, ranks them by the **shortest route over real roads**, and gives turn by turn directions for walking or driving.
+
+### How it works
+
+1. **Data.** You put OpenStreetMap JSON files in `osm/` and run `npm run seed:osm`. The script reads every `.json` file there, turns roads and paths into a graph (intersections are nodes, road pieces are edges with a length, name, speed and one-way rules) and stores it in SQLite. Pitches and sports centres in the data are saved as suggestions for admins.
+2. **Routing.** The backend loads the graph into memory (typed arrays, one graph for walking and one for driving). Start and destination are snapped to the nearest road point, then A* with a straight-line heuristic finds the shortest path. The nearest-courts list runs one Dijkstra search from the user and settles every court in a single pass. Turn directions come from the change of bearing between road names.
+3. **Map.** The frontend uses Leaflet with OpenStreetMap tiles. Set `VITE_TILE_URL` in `frontend/.env` to use another tile server.
+
+The graph reloads by itself after you run `npm run seed:osm` again, no restart needed. If a file in `osm/` is new or changed, the backend prints a reminder when it starts.
+
+### Admins and court owners: setting a court location
+
+Open **Add Court** or **Edit Court**. The location section has a map:
+
+- Click the map or drag the red pin to place the court.
+- Click a diamond to use a pitch or sports centre from the map data. It fills in the location, and the name and sport if they are empty. Green diamonds already have a court.
+- **Use My Location** moves the pin to where you are.
+- A note under the map tells you the nearest mapped road and warns when the spot has no road within 1 km, since directions would not work there.
+
+### Players: finding and reaching a court
+
+1. Open **Map Finder** (or **Get Directions** on a court page).
+2. Tap **Use My Location**, or click the map to set a start point.
+3. Pick **Walk** or **Drive** and an optional sport. Courts appear ranked by route distance with travel time.
+4. Pick a court to draw the route and read the directions.
+
+### Map API
+
+- `GET /api/osm/status` - Import state, counts, imported and pending files
+- `GET /api/osm/snap?lat=&lng=&mode=` - Nearest mapped road to a point
+- `GET /api/osm/route?fromLat=&fromLng=&courtId=|toLat=&toLng=&mode=walk|drive&optimize=distance|time` - Shortest route with geometry and steps
+- `GET /api/osm/nearby-courts?lat=&lng=&mode=&sportType=&limit=&maxKm=` - Courts ranked by route distance
+- `GET /api/osm/candidates` - Sports places from the map data (court owner or admin)
 
 ## Features
 
@@ -171,6 +213,7 @@ npm run start
 ### Search
 - `GET /api/search/courts?q=...` - Search courts
 - `GET /api/search/nearby?lat=...&lng=...` - Nearby courts
+- Map and routing endpoints are listed under Map and Directions
 
 ## Environment Variables
 
@@ -186,6 +229,7 @@ cp frontend/.env.example frontend/.env
 PORT=4023
 NODE_ENV=development
 DB_PATH=./data/court_finder.sqlite
+OSM_DIR=../osm
 JWT_SECRET=change_me_to_a_random_string_of_at_least_32_chars
 JWT_EXPIRES_IN=7d
 CORS_ORIGIN=http://localhost:6023
