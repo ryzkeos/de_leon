@@ -34,3 +34,7 @@ The backend listens on 0.0.0.0:4006 and the frontend on 0.0.0.0:6006, and the fr
 - Added the stadium night look with the pitch lines, the lime accent, the condensed display type, the scoreboard scores and the jersey numbers.
 - Added the sample database with the four sports, the seventeen teams, the players and the round robin matches.
 - Moved the backend to port 4006 and the frontend to 6006.
+
+### v0.3 (2026-11-29)
+
+- The stack trail is now a real push and pop stack. Opening a page pushes it, Back pops it and Forward brings it back.
