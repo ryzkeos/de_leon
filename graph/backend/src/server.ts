@@ -13,6 +13,8 @@ import reviewsRoutes from './routes/reviews.js';
 import favoritesRoutes from './routes/favorites.js';
 import sportsRoutes from './routes/sports.js';
 import searchRoutes from './routes/search.js';
+import osmRoutes from './routes/osm.js';
+import { pendingOsmFiles } from './osm/importer.js';
 
 const app = express();
 
@@ -67,6 +69,7 @@ app.use('/api/reviews', reviewsRoutes);
 app.use('/api/favorites', favoritesRoutes);
 app.use('/api/sports', sportsRoutes);
 app.use('/api/search', searchRoutes);
+app.use('/api/osm', osmRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
@@ -74,6 +77,8 @@ app.use(errorHandler);
 app.listen(config.port, () => {
   console.log(`🏟️ Court Finder API running on http://localhost:${config.port}`);
   console.log(`Environment: ${config.nodeEnv}`);
+  const pending = pendingOsmFiles();
+  if (pending.length > 0) console.log(`New or changed map files in ${config.osmDir}: ${pending.join(', ')}. Run npm run seed:osm to import them.`);
 });
 
 export default app;
