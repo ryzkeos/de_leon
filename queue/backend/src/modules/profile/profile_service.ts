@@ -54,6 +54,7 @@ export function load_profile(user_id: number) {
     email: user.email,
     role: user.role,
     avatar_version: user.avatar_version,
+    created_at: user.created_at,
     first_name: user.first_name,
     last_name: user.last_name,
     phone: user.phone,

@@ -18,7 +18,7 @@ npm install
 cp .env.example .env
 ```
 
-Set `JWT_SECRET` to a random string of at least 32 characters and `SEED_ADMIN_PASSWORD` in `array/backend/.env`, then:
+Set `JWT_SECRET` to a random string of at least 32 characters in `array/backend/.env`, then:
 
 ```bash
 npm run seed
@@ -37,8 +37,9 @@ npm run dev
 - Backend: http://localhost:4022
 - Frontend: http://localhost:6022
 - Ports can be changed with `PORT` in each `.env` file.
-- The admin account is created by the seed from the values in `.env`.
-- `npm run seed` loads the sample levels, areas, slots, rates and accounts.
+- `npm run seed` creates the admin account. The defaults are John Ruenz, admin@local.com and admin777, and they can be changed with `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `.env`.
+- `npm run seed:info` loads the mock information: the rates, the levels, the areas, the slots, a manager account, an attendant account and sample tickets and payments.
+- `npm run seed:reset` wipes the whole database. Run `npm run seed` after it to create the admin again.
 - The database is `backend/data/parking.db`.
 
 ## Event Queue (queue)
@@ -49,12 +50,16 @@ npm install
 cp .env.example .env
 ```
 
-Set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `queue/backend/.env`, then:
+Create the admin account, then start the backend:
 
 ```bash
 npm run seed
 npm run dev
 ```
+
+The seed creates the admin John Ruenz with the email `admin@local.com` and the password `admin777`. Change them with `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `queue/backend/.env`.
+
+To present the system with mockup data, run `npm run seed:info`. It adds four events, three staff accounts, forty participants, tickets and a live queue. The staff account is `staff1@sample.local` and the participant account is `p01@sample.local`, both with the password `Sample1234`. Run `npm run seed:reset` to wipe the whole database, then `npm run seed` to create the admin again.
 
 In a second terminal:
 
@@ -67,7 +72,7 @@ npm run dev
 
 - Backend: http://localhost:4010
 - Frontend: http://localhost:6010
-- The admin is created by the seed from the values in `.env`.
+- The admin is created by `npm run seed`.
 - The database is `backend/data/queue.sqlite`.
 
 ## Sports Information System (stack)

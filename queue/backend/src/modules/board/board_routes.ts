@@ -35,8 +35,10 @@ export async function board_routes(app: FastifyInstance): Promise<void> {
     const unassigned = (db
       .prepare("SELECT COUNT(*) AS c FROM queue_entries WHERE event_id = ? AND booth_id IS NULL AND status = 'waiting'")
       .get(id) as { c: number }).c;
+    const served = (db.prepare("SELECT COUNT(*) AS c FROM queue_entries WHERE event_id = ? AND status = 'claimed'").get(id) as { c: number }).c;
     return {
       event: { id: event.id, code: event.code, title: event.title, status: event.status },
+      served_count: served,
       booths: booths.map((booth) => ({
         ...booth,
         next_up: (next_stmt.all(booth.id) as { number: number }[]).map((row) => row.number),

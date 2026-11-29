@@ -1,6 +1,6 @@
 import type { UserRole } from "@/types/api";
 
-export const APP_NAME = "Parkwise";
+export const APP_NAME = "ParkWise";
 
 export interface NavItem { href: string; label: string; icon: string; roles: UserRole[] }
 

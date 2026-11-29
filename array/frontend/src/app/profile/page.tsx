@@ -1,30 +1,25 @@
 "use client";
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { RoleGuard } from "@/components/auth/role_guard";
-import { Avatar } from "@/components/common/avatar";
 import { Button } from "@/components/common/button";
 import { ConfirmDialog } from "@/components/common/confirm_dialog";
 import { DetailList } from "@/components/common/detail_list";
 import { PageHead } from "@/components/common/page_head";
-import { ResponsiveLabel } from "@/components/common/responsive_label";
 import { Row } from "@/components/common/row";
 import { SectionHead } from "@/components/common/section_head";
 import { TextField } from "@/components/common/text_field";
 import { use_toast } from "@/components/common/toast";
 import { AvatarCropper } from "@/components/profile/avatar_cropper";
+import { PhotoUploader } from "@/components/profile/photo_uploader";
 import { api_data } from "@/services/api_service";
 import { apply_api_error } from "@/shared/utils/error_utils";
 import { format_text } from "@/shared/utils/format_text";
 import { format_datetime } from "@/shared/utils/formatters";
 import { use_auth } from "@/state/auth_context";
 
-const ACCEPTED_TYPES = ["image/png", "image/jpeg", "image/webp"];
-const MAX_SOURCE_BYTES = 5 * 1024 * 1024;
-
 function Profile() {
   const { user, refresh } = use_auth();
   const toast = use_toast();
-  const file_input = useRef<HTMLInputElement>(null);
   const [full_name, set_full_name] = useState(user?.full_name ?? "");
   const [email, set_email] = useState(user?.email ?? "");
   const [phone, set_phone] = useState(user?.phone ?? "");
@@ -62,15 +57,6 @@ function Profile() {
   };
 
   const reset_info = () => { set_full_name(user.full_name); set_email(user.email ?? ""); set_phone(user.phone ?? ""); set_info_errors({}); };
-
-  const choose_file = (event: React.ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0];
-    event.target.value = "";
-    if (!file) return;
-    if (!ACCEPTED_TYPES.includes(file.type)) { toast.show("error", "Use A PNG, JPEG Or WebP Image"); return; }
-    if (file.size > MAX_SOURCE_BYTES) { toast.show("error", "Use An Image Under 5 MB"); return; }
-    set_picked(file);
-  };
 
   const save_photo = async (image: string) => {
     set_saving_photo(true);
@@ -125,7 +111,7 @@ function Profile() {
     <>
       <PageHead title="Profile" subtitle="Your details, photo and password." />
       <section className="card profile_hero" aria-label="Profile Summary">
-        <Avatar name={user.full_name} version={user.avatar_version} size="lg" />
+        <PhotoUploader name={user.full_name} version={user.avatar_version} onFile={set_picked} onRemove={() => set_confirm_remove(true)} onError={(message) => toast.show("error", message)} />
         <div className="profile_identity">
           <div>
             <h2 className="profile_title" title={user.full_name}>{user.full_name}</h2>
@@ -135,11 +121,6 @@ function Profile() {
             <span className="status_tag status_tag_info">{format_text(user.role)}</span>
           </Row>
           <DetailList items={[["Employee No", user.employee_no], ["Last Login", format_datetime(user.last_login_at)], ["Member Since", format_datetime(user.created_at)]]} />
-          <Row justify="between" fill>
-            <Button icon="upload" variant="primary" onClick={() => file_input.current?.click()}><ResponsiveLabel long="Upload Photo" short="Upload" /></Button>
-            <Button icon="trash" disabled={!user.avatar_version} onClick={() => set_confirm_remove(true)}><ResponsiveLabel long="Remove Photo" short="Remove" /></Button>
-          </Row>
-          <input ref={file_input} type="file" accept={ACCEPTED_TYPES.join(",")} onChange={choose_file} tabIndex={-1} aria-hidden="true" />
         </div>
       </section>
       <Row justify="center" wrap fill className="card_grid">
