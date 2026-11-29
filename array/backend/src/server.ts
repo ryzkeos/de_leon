@@ -1,11 +1,11 @@
 import { ENV } from "./config/environment";
-import { seed_database } from "./infrastructure/database/seed";
+import { create_schema } from "./infrastructure/database/schema";
+import { query_one } from "./infrastructure/database/database_connection";
 import { app } from "./app";
 
-const seeded = seed_database();
-if (seeded.admin_password) {
-  console.log(`first admin created. username: admin  password: ${seeded.admin_password}`);
-  console.log("change this password after the first login.");
+create_schema();
+if (!query_one("SELECT id FROM users LIMIT 1")) {
+  console.log("the database has no accounts yet. run npm run seed to create the admin account.");
 }
 
 app.listen(ENV.port, ENV.host, () => {

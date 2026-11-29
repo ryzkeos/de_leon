@@ -138,9 +138,6 @@
 @media (max-width: 40rem) { .main_nav a { padding: 0 var(--space_3); } }
 .app_main { width: 100%; margin: 0 auto; padding: var(--space_4); display: grid; gap: var(--space_6); align-content: start; }
 @media (min-width: 64rem) { .app_main { width: 80%; padding: var(--space_6) 0; } }
-.auth_page { min-height: 100dvh; display: grid; place-items: center; padding: var(--space_4); }
-.auth_card { width: min(100%, 26rem); text-align: center; --field_label_bg: var(--surface); }
-.auth_card .text_field { text-align: left; }
 .receipt { display: grid; gap: var(--space_3); }
 .receipt_row { display: flex; justify-content: space-between; gap: var(--space_3); }
 @media print { .app_header, .modal_head, .modal_footer, .toast_stack { display: none !important; } }
@@ -202,7 +199,8 @@
 .avatar { overflow: hidden; width: var(--avatar_sm); height: var(--avatar_sm); flex: none; }
 .avatar_img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .avatar_lg { width: var(--avatar_lg); height: var(--avatar_lg); font-size: var(--font_size_title); box-shadow: 0 0 0 var(--space_1) var(--surface), 0 0 0 calc(var(--space_1) + var(--border_width)) var(--accent); }
-.profile_hero { grid-template-columns: auto minmax(0, 1fr); gap: var(--space_6); align-items: center; padding: var(--space_6); }
+.profile_hero { grid-template-columns: minmax(0, var(--avatar_xl)) minmax(0, 1fr); gap: var(--space_8); align-items: center; padding: var(--space_6); }
+@media (min-width: 40rem) { .profile_hero { grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr); } }
 .profile_identity { display: grid; gap: var(--space_4); grid-template-columns: minmax(0, 1fr); min-width: 0; }
 .profile_title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 40rem) { .profile_hero { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: var(--space_4); } .profile_identity { width: 100%; } .profile_tags { justify-content: center; } }
@@ -212,3 +210,52 @@
 .cropper_zoom { width: 100%; align-items: center; }
 .cropper_zoom input[type="range"] { flex: 1 1 auto; min-width: 0; }
 .card_form { grid-template-rows: auto minmax(0, 1fr) auto; }
+
+.avatar_xl { width: var(--avatar_xl); height: var(--avatar_xl); font-size: var(--font_size_title); box-shadow: 0 0 0 var(--space_1) var(--surface), 0 0 0 calc(var(--space_1) + var(--border_width)) var(--accent); }
+.photo_uploader { display: grid; gap: var(--space_4); justify-items: stretch; grid-template-columns: minmax(0, 1fr); width: 100%; }
+.photo_drop { justify-self: stretch; position: relative; display: grid; place-items: center; padding: var(--space_4); border: var(--border_width) dashed var(--border); border-radius: var(--radius_lg); background: var(--surface_alt); }
+.photo_drop_active { border-color: var(--accent); background: var(--info_bg); }
+.photo_frame { position: relative; display: grid; }
+.photo_badge { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: var(--touch_target); height: var(--touch_target); aspect-ratio: 1 / 1; border-radius: 50%; border: var(--space_1) solid var(--surface_alt); background: var(--accent); color: var(--accent_text); padding: 0; }
+.photo_badge:hover { filter: brightness(1.08); }
+.photo_drop_hint { position: absolute; inset: auto var(--space_2) var(--space_2); text-align: center; font-weight: 700; color: var(--accent); }
+.photo_hint { text-align: center; font-size: var(--font_size_caption); }
+
+.login_layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: 100dvh; background: var(--bg); }
+.login_visual { position: sticky; top: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--space_6); padding: var(--space_8); background: linear-gradient(160deg, var(--info_bg), var(--surface_alt)); border-right: var(--border_width) solid var(--border); align-content: space-between; overflow: hidden; }
+.login_brand { display: flex; align-items: center; gap: var(--space_3); }
+.login_brand_mark, .login_mobile_mark { display: grid; place-items: center; width: 3rem; height: 3rem; aspect-ratio: 1 / 1; border-radius: var(--radius_md); background: var(--accent); color: var(--accent_text); }
+.login_brand_name { font-size: var(--font_size_title); font-weight: 800; }
+.lot_art { width: 100%; height: 100%; min-height: 0; max-height: 32rem; justify-self: center; align-self: center; }
+.lot_ground { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
+.lot_lane { fill: var(--surface_alt); }
+.lot_dash { stroke: var(--text_muted); stroke-width: 3; stroke-dasharray: 14 12; opacity: 0.6; }
+.lot_slot { fill: none; stroke: var(--border); stroke-width: 3; }
+.lot_slot_free { fill: var(--success_bg); stroke: var(--success); }
+.lot_free_mark { fill: var(--success); font-size: 44px; font-weight: 800; font-family: var(--font_body); }
+.lot_label { fill: var(--text_muted); font-size: 12px; font-family: var(--font_body); }
+.lot_car_info { fill: var(--info); } .lot_car_success { fill: var(--success); }
+.lot_car_warning { fill: var(--warning); } .lot_car_accent { fill: var(--accent); }
+.lot_glass { fill: var(--surface); opacity: 0.8; }
+.lot_gate_post { fill: var(--text_muted); }
+.lot_gate_arm { fill: var(--warning); transform-box: fill-box; transform-origin: left center; animation: gate_lift 6s ease-in-out infinite; }
+.lot_drive { animation: drive_by 12s linear infinite; }
+@keyframes drive_by { from { transform: translateX(-130px); } to { transform: translateX(580px); } }
+@keyframes gate_lift { 0%, 40%, 100% { transform: rotate(0deg); } 55%, 85% { transform: rotate(-60deg); } }
+.login_pitch { display: grid; gap: var(--space_4); }
+.login_pitch h2 { font-size: var(--font_size_title); line-height: 1.25; max-width: 28rem; }
+.login_features { display: grid; gap: var(--space_3); }
+.login_features li { display: flex; align-items: center; gap: var(--space_3); }
+.login_feature_icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; aspect-ratio: 1 / 1; border-radius: 50%; background: var(--surface); color: var(--accent); border: var(--border_width) solid var(--border); flex: none; }
+.login_panel { position: relative; display: grid; place-items: center; padding: var(--space_6) var(--space_4); }
+.login_card { --field_label_bg: var(--surface); width: min(100%, var(--login_card)); display: grid; gap: var(--space_6); grid-template-columns: minmax(0, 1fr); padding: var(--space_8); background: var(--surface); border: var(--border_width) solid var(--border); border-radius: var(--radius_lg); box-shadow: var(--shadow); }
+.login_card_head { display: grid; gap: var(--space_2); }
+.login_mobile_mark { display: none; margin-bottom: var(--space_2); }
+.login_help { text-align: center; font-size: var(--font_size_caption); }
+@media (max-width: 56rem) {
+  .login_layout { grid-template-columns: minmax(0, 1fr); }
+  .login_visual { display: none; }
+  .login_mobile_mark { display: grid; }
+  .login_card { padding: var(--space_6) var(--space_4); box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) { .lot_drive, .lot_gate_arm { animation: none; } }
