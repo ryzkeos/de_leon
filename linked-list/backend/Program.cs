@@ -95,6 +95,8 @@ builder.Services.AddRazorPages(options =>
 
 var app = builder.Build();
 
+if (SeedCommands.TryRun(app, args)) return;
+
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();

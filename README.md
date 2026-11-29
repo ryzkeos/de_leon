@@ -57,3 +57,7 @@ The Court Finder project is a court discovery and booking app. Visitors browse t
 ### v0.6 (2026-11-29)
 
 - Added the Court Finder app with the courts, the sports, the filters, the availability, the bookings, the reviews, the favorites, the owner tools and the light and dark themes. It lives in the graph folder.
+
+### v0.7 (2026-11-29)
+
+- Added profile photos, a side navigation and the seed scripts to the Student Task Tracker.

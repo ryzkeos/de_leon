@@ -52,6 +52,14 @@ public partial class AvatarService
         return (null, name);
     }
 
+    public void Clear()
+    {
+        foreach (var file in Directory.EnumerateFiles(root))
+        {
+            try { File.Delete(file); } catch (IOException) { }
+        }
+    }
+
     public void Delete(string? name)
     {
         var path = PathFor(name);

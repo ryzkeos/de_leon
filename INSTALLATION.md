@@ -103,15 +103,16 @@ npm run dev
 Requires the .NET 10 SDK.
 
 ```bash
-cd linked-list/backend
-cp .env.example .env
-dotnet run
+cd linked-list
+dotnet run --project backend
 ```
 
 - App: http://localhost:5080
 - The first admin is `admin@local.com` with the password `admin777`. Change them with `Seed__AdminEmail` and `Seed__AdminPassword` before the first start. With an empty password a random one is printed once in the console.
 - Profile photos are saved under `backend/data/uploads/avatars`.
-- Set `Seed__SampleData=true` to load the sample programs, the term and the subjects.
+- `npm run seed` creates the admin (John Ruenz) if none exists.
+- `npm run seed:info` also loads the mock data for a demo: programs, sections, a term, six subjects with meetings, three teachers, eight students, their tasks with subtasks, and school events. Teachers are `teacher1@local.com` to `teacher3@local.com` with `Teacher123`. Students are `student1@local.com` to `student8@local.com` with `Student123`.
+- `npm run seed:reset` wipes everything, the database and the uploaded photos. Stop the app first.
 - The database is `backend/data/student_task_tracker.db`, created on the first run.
 - Other devices on the network open `http://<computer-ip>:5080`.
 
