@@ -11,7 +11,7 @@ using StudentTaskTracker.Services;
 
 namespace StudentTaskTracker.Pages;
 
-public class ProfileModel(AppDbContext db, PasswordService passwords, ActivityLogger logger) : PageModel
+public class ProfileModel(AppDbContext db, PasswordService passwords, ActivityLogger logger, AvatarService avatars) : PageModel
 {
     [BindProperty]
     public ProfileInput Input { get; set; } = new();
@@ -25,6 +25,10 @@ public class ProfileModel(AppDbContext db, PasswordService passwords, ActivityLo
     public List<SelectListItem> Sections { get; private set; } = new();
     public List<SelectListItem> Years { get; private set; } = new();
     public bool IsStudent => User.Role() == UserRole.Student;
+    public string? AvatarUrl { get; private set; }
+    public string? AvatarName { get; private set; }
+    public string AvatarSizeText { get; private set; } = "";
+    public string? AvatarPath { get; private set; }
 
     public class ProfileInput
     {
@@ -160,12 +164,75 @@ public class ProfileModel(AppDbContext db, PasswordService passwords, ActivityLo
         return LocalRedirect("/profile");
     }
 
+    [RequestSizeLimit(3 * 1024 * 1024)]
+    public async Task<IActionResult> OnPostAvatarAsync(IFormFile? avatar)
+    {
+        var user = await LoadUserAsync();
+        if (user is null) return NotFound();
+
+        var (error, fileName) = await avatars.SaveAsync(avatar);
+        if (error is not null)
+        {
+            TempData["toast_kind"] = "error";
+            TempData["toast"] = error;
+            return LocalRedirect("/profile");
+        }
+
+        var previous = user.Profile?.AvatarFileName;
+        user.Profile ??= new UserProfile { UserId = user.Id };
+        user.Profile.AvatarFileName = fileName;
+        user.Profile.AvatarOriginalName = AvatarService.SafeOriginalName(avatar!.FileName);
+        user.Profile.AvatarSize = avatar.Length;
+
+        try
+        {
+            await db.SaveChangesAsync();
+        }
+        catch (DbUpdateException)
+        {
+            avatars.Delete(fileName);
+            TempData["toast_kind"] = "error";
+            TempData["toast"] = "The photo could not be saved. Try again.";
+            return LocalRedirect("/profile");
+        }
+
+        avatars.Delete(previous);
+        await logger.LogAsync(user.Id, "Update", "Photo", user.Id);
+        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, UserClaims.Build(user));
+        TempData["toast"] = "Photo saved.";
+        return LocalRedirect("/profile");
+    }
+
+    public async Task<IActionResult> OnPostRemoveAvatarAsync()
+    {
+        var user = await LoadUserAsync();
+        if (user?.Profile is null) return LocalRedirect("/profile");
+
+        var previous = user.Profile.AvatarFileName;
+        user.Profile.AvatarFileName = null;
+        user.Profile.AvatarOriginalName = null;
+        user.Profile.AvatarSize = null;
+        await db.SaveChangesAsync();
+        avatars.Delete(previous);
+        await logger.LogAsync(user.Id, "Remove", "Photo", user.Id);
+        await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, UserClaims.Build(user));
+        TempData["toast"] = "Photo removed.";
+        return LocalRedirect("/profile");
+    }
+
     private Task<AppUser?> LoadUserAsync() =>
         db.Users.Include(u => u.Profile).FirstOrDefaultAsync(u => u.Id == User.Id());
 
     private async Task LoadOptionsAsync(AppUser user)
     {
         Email = user.Email;
+        if (!string.IsNullOrEmpty(user.Profile?.AvatarFileName))
+        {
+            AvatarPath = $"/media/avatars/{user.Profile.AvatarFileName}";
+            AvatarUrl = AvatarPath;
+            AvatarName = user.Profile.AvatarOriginalName ?? "photo";
+            AvatarSizeText = AvatarService.FormatSize(user.Profile.AvatarSize);
+        }
         RoleName = user.Role.ToString();
         Programs = await SelectOptions.ProgramsAsync(db);
         Sections = await SelectOptions.SectionsAsync(db);

@@ -13,6 +13,10 @@
   --border_width: 1px;
   --control_height: 3rem;
   --touch_target: 2.75rem;
+  --header_height: 3.75rem;
+  --sidebar_width: 15rem;
+  --info_row_height: 2.5rem;
+  --image_size: calc(var(--info_row_height) * 3 + var(--space_2) * 2);
 
   --font_body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --text_caption: 0.8125rem;

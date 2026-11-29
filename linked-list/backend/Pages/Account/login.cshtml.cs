@@ -41,7 +41,7 @@ public class LoginModel(AppDbContext db, PasswordService passwords, ActivityLogg
             return Page();
         }
 
-        var user = await db.Users.FirstOrDefaultAsync(u => u.Email == email);
+        var user = await db.Users.Include(u => u.Profile).FirstOrDefaultAsync(u => u.Email == email);
         if (user is null || !passwords.Verify(Input.Password, user.PasswordHash))
         {
             throttle.Fail(email);

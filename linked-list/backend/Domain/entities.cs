@@ -29,6 +29,9 @@ public class UserProfile
     public int? SectionId { get; set; }
     public Section? Section { get; set; }
     public string? Department { get; set; }
+    public string? AvatarFileName { get; set; }
+    public string? AvatarOriginalName { get; set; }
+    public long? AvatarSize { get; set; }
 }
 
 public class AcademicProgram
