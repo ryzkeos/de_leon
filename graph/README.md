@@ -174,16 +174,29 @@ npm run start
 
 ## Environment Variables
 
-### Backend (.env)
+Both servers run on their defaults without an `.env`. To change a value, copy the example first:
+
+```bash
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env
+```
+
+### Backend (backend/.env)
 ```env
 PORT=4023
 NODE_ENV=development
 DB_PATH=./data/court_finder.sqlite
-JWT_SECRET=your-super-secret-jwt-key-change-in-production
+JWT_SECRET=change_me_to_a_random_string_of_at_least_32_chars
 JWT_EXPIRES_IN=7d
 CORS_ORIGIN=http://localhost:6023
 UPLOAD_DIR=./uploads
 MAX_FILE_SIZE=10485760
+```
+
+### Frontend (frontend/.env)
+```env
+PORT=6023
+API_TARGET=http://127.0.0.1:4023
 ```
 
 ## Development Guidelines
