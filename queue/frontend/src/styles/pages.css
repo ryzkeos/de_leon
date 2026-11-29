@@ -29,8 +29,8 @@
 
 .station_grid { display: grid; gap: var(--space_4); }
 @media (min-width: 64rem) { .station_grid { grid-template-columns: 1fr 1fr; align-items: stretch; } }
-.booth_card { display: grid; gap: var(--space_3); padding: var(--space_4); border: var(--border_width) solid var(--border); border-radius: var(--radius_md); background: var(--surface); }
-.booth_serving { font-family: var(--font_mono); font-size: 1.5rem; font-weight: 700; text-align: center; padding: var(--space_3); border: var(--border_width) dashed var(--border); border-radius: var(--radius_md); }
+.booth_card { height: 100%; align-content: start; display: grid; gap: var(--space_3); padding: var(--space_4); border: var(--border_width) solid var(--border); border-radius: var(--radius_md); background: var(--surface); }
+.booth_serving { display: grid; place-items: center; min-height: 4.5rem; font-family: var(--font_mono); font-size: 1.5rem; font-weight: 700; text-align: center; padding: var(--space_3); border: var(--border_width) dashed var(--border); border-radius: var(--radius_md); }
 
 .board_frame { width: min(100% - 2rem, 90rem); margin: 0 auto; padding: var(--space_5) 0 var(--space_6); display: grid; gap: var(--space_4); align-content: start; }
 .board_head { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space_4); flex-wrap: wrap; }
@@ -74,7 +74,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .board_dot { animation: none; } }
 .booth_serving_empty { font-family: var(--font_body); font-size: var(--text_body); font-weight: 400; color: var(--text_muted); }
-.grid_cell { flex: 1 1 22rem; min-width: 0; }
+.grid_cell { flex: 1 1 22rem; min-width: 0; display: grid; }
 
 .slip_number { display: grid; gap: var(--space_1); min-width: 0; }
 .ticket_card { border-left: 4px solid var(--accent); }
@@ -131,3 +131,44 @@
 .board_line { display: flex; align-items: center; gap: var(--space_4); flex-wrap: wrap; padding: var(--space_4) var(--space_5); border: var(--border_width) solid var(--border); border-radius: var(--radius_md); background: var(--surface); }
 .board_line_label { font-weight: 600; flex: none; }
 .board_line_chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space_2); min-width: 0; }
+
+.brand { display: inline-flex; align-items: center; gap: var(--space_3); min-width: 0; }
+.brand_name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.logo_mark { flex: none; border-radius: 22%; }
+@media (max-width: 22rem) { .brand_name { display: none; } }
+
+.auth_shell { min-height: 100dvh; display: grid; grid-template-columns: 1fr; }
+.auth_showcase { position: relative; overflow: hidden; display: grid; gap: var(--space_5); align-content: start; padding: var(--space_5) var(--space_5) var(--space_4); background: radial-gradient(60rem 30rem at 0% 0%, color-mix(in srgb, var(--accent) 28%, var(--bg)), transparent 70%), var(--surface); border-bottom: var(--border_width) solid var(--border); }
+.auth_showcase::after { content: ""; position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 3rem 3rem; opacity: 0.25; mask-image: linear-gradient(to bottom, #000, transparent 85%); }
+.auth_showcase > * { position: relative; z-index: 1; }
+.auth_brand { display: inline-flex; align-items: center; gap: var(--space_3); font-size: var(--text_section); font-weight: 700; color: var(--text); }
+.auth_brand:hover { text-decoration: none; }
+.auth_copy { display: grid; gap: var(--space_2); max-width: 32rem; }
+.auth_copy h2 { font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem); line-height: 1.15; }
+.auth_points, .auth_preview { display: none; }
+.auth_panel { position: relative; display: grid; place-items: center; padding: var(--space_5) var(--space_4) var(--space_6); }
+.auth_tools { position: absolute; top: var(--space_3); right: var(--space_3); }
+.auth_form_wrap { width: min(100%, 26rem); }
+.auth_card_plain { background: transparent; border: 0; padding: 0; gap: var(--space_5); text-align: left; }
+.auth_card_plain h1 { font-size: 2rem; }
+@media (min-width: 64rem) {
+  .auth_shell { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .auth_showcase { align-content: center; gap: var(--space_6); padding: var(--space_6) clamp(2rem, 6vw, 6rem); border-bottom: 0; border-right: var(--border_width) solid var(--border); }
+  .auth_points { display: grid; gap: var(--space_3); }
+  .auth_points li { display: flex; align-items: center; gap: var(--space_3); }
+  .auth_point_icon { display: grid; place-items: center; width: 2.25rem; aspect-ratio: 1 / 1; border-radius: var(--radius_md); background: color-mix(in srgb, var(--accent) 18%, var(--surface)); color: var(--accent); flex: none; }
+  .auth_preview { display: grid; gap: 0; width: min(100%, 24rem); border: var(--border_width) solid var(--border); border-radius: var(--radius_lg); background: var(--surface); overflow: hidden; box-shadow: var(--shadow_menu); }
+  .auth_preview_head { display: flex; align-items: center; gap: var(--space_2); padding: var(--space_3) var(--space_4); background: var(--surface_raised); color: var(--text_muted); font-size: var(--text_caption); }
+  .auth_preview_row { display: flex; align-items: center; justify-content: space-between; gap: var(--space_3); padding: var(--space_3) var(--space_4); border-top: var(--border_width) solid var(--border); border-left: 3px solid transparent; }
+  .auth_preview_row strong { font-family: var(--font_mono); }
+  .auth_preview_row_live { border-left-color: var(--accent); }
+  .auth_preview_row_live strong { color: var(--accent); }
+  .auth_panel { padding: var(--space_6) var(--space_5); }
+}
+.booth_person { min-height: 1.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: center; }
+.booth_card .board_next { flex-wrap: nowrap; overflow: hidden; min-height: 2rem; }
+.booth_card h3, .booth_card > p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board_back { display: flex; }
+.back_link { flex: 0 0 auto; width: auto; }
+.board_row { min-height: 5rem; }
+.booth_cell { flex: 1 1 17rem; min-width: 0; display: grid; }

@@ -104,7 +104,7 @@ export default function StationPage() {
             {booths.status === "success" && booth_list.length === 0 ? <EmptyState icon="booth" title="No Booths" body="Ask an admin to give this event booths." /> : null}
             <div className="event_grid">
               {booth_list.map((booth) => (
-                <div key={booth.id} className="grid_cell">
+                <div key={booth.id} className="booth_cell">
                   <BoothCard
                     booth={booth}
                     serving={serving_by_booth.get(booth.id)}
@@ -155,7 +155,7 @@ export default function StationPage() {
                           <td>{ticket.number}</td>
                           <td title={name}>{name}</td>
                           <td data-align="center"><StatusTag value={ticket.status} /></td>
-                          <td data-align="center">{in_queue && ticket.queue ? `${format_queue_number(ticket.queue.queue_number)}${ticket.queue.booth_number ? `, Booth ${ticket.queue.booth_number}` : ", In Line"}` : "None"}</td>
+                          <td data-align="center">{in_queue && ticket.queue ? `${format_queue_number(ticket.queue.queue_number)}${ticket.queue.booth_name ? `, ${ticket.queue.booth_name}` : ", In Line"}` : "None"}</td>
                           <td data-align="center">
                             <span className="table_actions">
                               {ticket.status === "registered" ? <IconButton icon="check" label="Check In" disabled={!running || busy} reason="The event is not running" onClick={() => void run(() => api_post(`/tickets/${ticket.id}/check_in`), "Ticket joined.")} /> : null}
