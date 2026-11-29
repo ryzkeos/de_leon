@@ -8,7 +8,7 @@ function read_secret(): string {
 }
 
 export const ENV = {
-  port: Number(process.env.PORT ?? 4000),
+  port: Number(process.env.PORT ?? 4022),
   host: process.env.HOST ?? "0.0.0.0",
   database_path: process.env.DATABASE_PATH ?? "./data/parking.db",
   jwt_secret: read_secret(),
