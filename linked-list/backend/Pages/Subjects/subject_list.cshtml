@@ -13,19 +13,30 @@
         }
     </ui-page-head>
 
-    <form method="get" class="filter_bar">
-        <div class="field_row">
-            <ui-field asp-for="Filter.TermId" label="Term" items="Model.TermOptions" />
+    <form method="get" class="filter_bar" role="search">
+        <div class="filter_top">
+            <div class="filter_search">
+                <ui-field asp-for="Filter.Q" label="Search Subjects" type="search" />
+            </div>
+            <button type="button" class="btn btn_secondary btn_icon" data-toggle-panel="filter_panel" aria-expanded="@(Model.HasFilters ? "true" : "false")" aria-controls="filter_panel" aria-label="Filters" title="Filters">
+                <ui-icon name="filter"></ui-icon>
+            </button>
         </div>
-        <ui-row justify="between">
-            <ui-button type="submit" variant="primary" icon="filter">Show Term</ui-button>
-        </ui-row>
+        <div class="filter_panel" id="filter_panel" hidden="@(!Model.HasFilters)">
+            <div class="field_row">
+                <ui-field asp-for="Filter.TermId" label="Term" items="Model.TermOptions" />
+            </div>
+            <ui-row justify="evenly">
+                <ui-button href="/subjects" variant="secondary" icon="x">Clear</ui-button>
+                <ui-button type="submit" variant="primary" icon="check">Apply</ui-button>
+            </ui-row>
+        </div>
     </form>
 
     @if (Model.Rows.Count == 0)
     {
         <section class="card">
-            <ui-empty-state icon="book" title="No Subjects Found" body="No subjects are set up for this term yet.">
+            <ui-empty-state icon="@(Model.HasFilters ? "search" : "book")" title="No Subjects Found" body="@(Model.HasFilters ? "Change or clear the filters to see more subjects." : "No subjects are set up for this term yet.")">
                 @if (admin)
                 {
                     <ui-button href="/subjects/edit" variant="primary" icon="plus">Add Subject</ui-button>
@@ -59,7 +70,7 @@
                             <td class="cell_truncate">@Model.MeetingSummary(row.Subject)</td>
                             <td data-align="center">@row.StudentCount</td>
                             <td data-align="center">
-                                <ui-row justify="center">
+                                <ui-row justify="evenly">
                                     @if (Model.CanEnroll)
                                     {
                                         <form method="post" asp-page-handler="@(row.IsEnrolled ? "Drop" : "Enroll")" asp-route-id="@row.Subject.Id" class="inline_form">

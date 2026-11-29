@@ -228,7 +228,7 @@
         "</div>" +
         '<div class="picker_weekdays" aria-hidden="true"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>' +
         '<div class="picker_days" role="group" aria-label="' + MONTHS[view.m - 1] + " " + view.y + '">' + days + "</div>" +
-        '<div class="row row_between">' +
+        '<div class="row row_evenly">' +
         '<button type="button" class="btn btn_secondary" data-today>Today</button>' +
         '<button type="button" class="btn btn_secondary" data-clear>Clear</button>' +
         "</div>";
@@ -333,7 +333,7 @@
       column("min", "Minute", minutes, pad) +
       column("ap", "AM or PM", ["AM", "PM"], String) +
       "</div>" +
-      '<div class="row row_between">' +
+      '<div class="row row_evenly">' +
       '<button type="button" class="btn btn_secondary" data-clear>Clear</button>' +
       '<button type="button" class="btn btn_primary" data-done>Done</button>' +
       "</div>";

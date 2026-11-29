@@ -7,13 +7,13 @@
 <div class="page_stack">
     <ui-page-head title="Programs" subtitle="Degree programs students belong to."></ui-page-head>
 
-    <ui-row justify="center" wrap="true" class="card_row">
+    <ui-row justify="evenly" wrap="true" class="card_row">
         <section class="card" aria-label="Add program">
             <ui-section-head title="Add Program"></ui-section-head>
             <form method="post">
                 <ui-field asp-for="Input.Code" label="Code" required="true" max-length="20" />
                 <ui-field asp-for="Input.Name" label="Name" required="true" max-length="120" />
-                <ui-row justify="between">
+                <ui-row justify="evenly">
                     <ui-button type="submit" variant="primary" icon="plus">Add Program</ui-button>
                 </ui-row>
             </form>

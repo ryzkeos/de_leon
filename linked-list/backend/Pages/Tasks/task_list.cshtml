@@ -26,7 +26,7 @@
                 <ui-field asp-for="Filter.Type" label="Type" items="Model.TypeOptions" />
                 <ui-field asp-for="Filter.Sort" label="Sort By" items="Model.SortOptions" />
             </div>
-            <ui-row justify="between">
+            <ui-row justify="evenly">
                 <ui-button href="/tasks" variant="secondary" icon="x">Clear</ui-button>
                 <ui-button type="submit" variant="primary" icon="check">Apply</ui-button>
             </ui-row>
@@ -100,7 +100,7 @@
                                 }
                             </td>
                             <td data-align="center">
-                                <ui-row justify="center">
+                                <ui-row justify="evenly">
                                     <ui-button href="/tasks/edit/@task.Id" variant="ghost" icon="edit" icon-only="true">Edit Task</ui-button>
                                     <form method="post" asp-page-handler="Delete" asp-route-id="@task.Id" class="inline_form">
                                         <ui-button type="submit" variant="ghost" icon="trash" icon-only="true" data-confirm="Delete this task and its subtasks?" data-confirm-action="Delete Task">Delete Task</ui-button>
@@ -116,7 +116,7 @@
         @if (Model.TotalPages > 1)
         {
             <nav class="pager" aria-label="Pages">
-            <ui-row justify="between">
+            <ui-row justify="evenly">
                 <ui-button href="@(Model.Filter.PageNumber > 1 ? TaskListModel.PagerQuery(Model.Filter, Model.Filter.PageNumber - 1) : null)" variant="secondary" icon="back" aria-disabled="@(Model.Filter.PageNumber <= 1 ? "true" : null)">Previous</ui-button>
                 <span class="pager_info">Page @Model.Filter.PageNumber of @Model.TotalPages</span>
                 <ui-button href="@(Model.Filter.PageNumber < Model.TotalPages ? TaskListModel.PagerQuery(Model.Filter, Model.Filter.PageNumber + 1) : null)" variant="secondary" aria-disabled="@(Model.Filter.PageNumber >= Model.TotalPages ? "true" : null)">Next</ui-button>

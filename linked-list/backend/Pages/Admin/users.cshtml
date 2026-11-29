@@ -24,7 +24,7 @@
             <div class="field_row">
                 <ui-field asp-for="Filter.Role" label="Role" items="Model.RoleOptions" />
             </div>
-            <ui-row justify="between">
+            <ui-row justify="evenly">
                 <ui-button href="/admin/users" variant="secondary" icon="x">Clear</ui-button>
                 <ui-button type="submit" variant="primary" icon="check">Apply</ui-button>
             </ui-row>
@@ -73,7 +73,7 @@
                             <td data-align="center"><ui-chip kind="@(user.IsActive ? "success" : "error")" icon="@(user.IsActive ? "check" : "x")">@(user.IsActive ? "Active" : "Off")</ui-chip></td>
                             <td data-align="center">@Clock.DateTimeText(user.LastLoginAtUtc)</td>
                             <td data-align="center">
-                                <ui-row justify="center">
+                                <ui-row justify="evenly">
                                     <form method="post" asp-page-handler="Active" asp-route-id="@user.Id" class="inline_form">
                                         <input type="hidden" name="active" value="@(user.IsActive ? "false" : "true")" />
                                         <ui-button type="submit" variant="ghost" icon="@(user.IsActive ? "eye_off" : "eye")" icon-only="true" data-confirm="@(user.IsActive ? "Turn off this account?" : "Turn on this account?")" data-confirm-action="@(user.IsActive ? "Turn Off" : "Turn On")">@(user.IsActive ? "Turn Off Account" : "Turn On Account")</ui-button>
@@ -95,7 +95,7 @@
         @if (Model.TotalPages > 1)
         {
             <nav class="pager" aria-label="Pages">
-            <ui-row justify="between">
+            <ui-row justify="evenly">
                 <ui-button href="@(Model.Filter.PageNumber > 1 ? UsersModel.PagerQuery(Model.Filter, Model.Filter.PageNumber - 1) : null)" variant="secondary" icon="back" aria-disabled="@(Model.Filter.PageNumber <= 1 ? "true" : null)">Previous</ui-button>
                 <span class="pager_info">Page @Model.Filter.PageNumber of @Model.TotalPages</span>
                 <ui-button href="@(Model.Filter.PageNumber < Model.TotalPages ? UsersModel.PagerQuery(Model.Filter, Model.Filter.PageNumber + 1) : null)" variant="secondary" aria-disabled="@(Model.Filter.PageNumber >= Model.TotalPages ? "true" : null)">Next</ui-button>

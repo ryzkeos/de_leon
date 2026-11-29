@@ -77,7 +77,7 @@
                     </div>
                 </div>
             </header>
-            <nav class="main_nav row row_around" aria-label="Main">
+            <nav class="main_nav row row_evenly" aria-label="Main">
                 @foreach (var item in nav)
                 {
                     <a class="nav_link" href="@item.Href" aria-current="@(Active(item.Href) ? "page" : null)">
@@ -95,7 +95,7 @@
     <div id="modal_root">
         <ui-modal id="confirm_dialog" title="Please Confirm">
             <p id="confirm_message"></p>
-            <ui-row justify="between">
+            <ui-row justify="evenly">
                 <ui-button variant="secondary" data-close-modal="true">Cancel</ui-button>
                 <ui-button variant="danger" id="confirm_accept">Confirm</ui-button>
             </ui-row>
@@ -107,7 +107,7 @@
                 <li>Add a lowercase letter.</li>
                 <li>Add a number.</li>
             </ul>
-            <ui-row justify="between">
+            <ui-row justify="evenly">
                 <ui-button variant="primary" data-close-modal="true">Got It</ui-button>
             </ui-row>
         </ui-modal>

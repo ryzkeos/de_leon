@@ -113,7 +113,12 @@
 
 .inline_form {
   display: inline-flex;
+  justify-content: center;
   margin: 0;
+}
+
+.inline_form > .btn:not(.btn_icon) {
+  flex: 1 1 auto;
 }
 
 .ui_field {
@@ -332,7 +337,6 @@ textarea.ui_field_input:not(:placeholder-shown) ~ .ui_field_label,
 .stat_card {
   --label_bg: var(--surface_raised);
   flex: 1 1 9rem;
-  max-width: 14rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -551,6 +555,7 @@ textarea.ui_field_input:not(:placeholder-shown) ~ .ui_field_label,
 }
 
 .pager_info {
+  text-align: center;
   color: var(--text_muted);
   font-size: var(--text_caption);
 }
@@ -812,7 +817,7 @@ textarea.ui_field_input:not(:placeholder-shown) ~ .ui_field_label,
 }
 
 .row > * {
-  flex: 0 1 auto;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
@@ -824,27 +829,20 @@ textarea.ui_field_input:not(:placeholder-shown) ~ .ui_field_label,
 .row_around { justify-content: space-around; }
 .row_evenly { justify-content: space-evenly; }
 
-.row_between > :only-child {
-  margin-inline: auto;
-}
-
 .card_row {
   align-items: stretch;
 }
 
 .card_row > .card {
   flex: 1 1 22rem;
-  max-width: 36rem;
 }
 
 .card_row_small > .card {
   flex: 1 1 14rem;
-  max-width: 22rem;
 }
 
 .stat_row > .stat_card {
   flex: 1 1 9rem;
-  max-width: 14rem;
 }
 
 .ui_field_group {

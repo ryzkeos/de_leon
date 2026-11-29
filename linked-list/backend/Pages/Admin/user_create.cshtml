@@ -23,7 +23,7 @@
                 <ui-field asp-for="Input.Role" label="Role" items="Model.RoleOptions" />
                 <ui-field asp-for="Input.Password" label="Password" type="password" autocomplete="new-password" password-help="true" required="true" />
             </div>
-            <ui-row justify="between">
+            <ui-row justify="evenly">
                 <ui-button href="/admin/users" variant="secondary" icon="x">Cancel</ui-button>
                 <ui-button type="submit" variant="primary" icon="check">Create User</ui-button>
             </ui-row>
