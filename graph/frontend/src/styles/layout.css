@@ -1,0 +1,16 @@
+/* ==========================================================================
+   Court Finder — Layout Utilities
+   Component and page layouts live in ui.css. This file only holds the
+   reusable container and flow utilities.
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--space-4);
+}
+
+@media (max-width: 640px) {
+  .container { padding-inline: var(--space-3); }
+}

@@ -1,10 +1,10 @@
 # De Leon
 
-Four Data Structures and Algorithms projects: the Array parking system, the Stack sports information system, the Queue event system and the Linked List student task tracker.
+Five systems: the Array parking system, the Stack sports information system, the Queue event system, the Linked List student task tracker and the Court Finder court booking app.
 
 ## About
 
-This repository holds four projects for the De Leon section.
+This repository holds five systems for the De Leon section.
 
 The Array project is ParkWise, a slot based parking management app for a multi level parking facility. The dashboard shows every slot, a free slot opens the entrance dialog to issue a ticket, and an occupied slot opens the exit dialog to take payment and release the slot. The vehicle type comes from the area of the slot, the payment supports cash, card and e-wallet, and the income reports cover each floor, vehicle type, payment method and attendant. Managers set up the levels, the areas, the slots and the rates, while admins manage the staff accounts. The custom date, time and select pickers and the shared Row layout are used across the pages. It lives in the array folder.
 
@@ -16,12 +16,14 @@ The Linked List project is the Student Task Tracker. Students keep their school 
 
 The Array, Stack and Queue projects use the same shape. The backend is Node and Express with TypeScript over a local SQLite file, the frontend is React, TypeScript and Vite, and the roles are enforced by the backend only. The frontend proxies the api and the uploads to the backend, so another device on the same network needs one address only, and private network origins are allowed by default.
 
+The Court Finder project is a court discovery and booking app. Visitors browse the courts by sport, court type, surface, price and rating, open a court for the gallery, the amenities, the opening hours, the reviews and the live availability, and book a slot. Court owners keep the photos, the amenities and the opening hours, and read the bookings. Users keep the favorites, the bookings and the profile. The frontend is React, TypeScript and Vite, the backend is Node and Express with TypeScript over a local SQLite file, and the interface carries a light and a dark theme. It lives in the graph folder.
+
 ## Credits
 
 - Author: ryzkeos
 - Published: November 28, 2026
 - Part of the Arkeos ecosystem
-- Built with: React, TypeScript, Vite, Node.js, Express, SQLite, Next.js, Zod, C#, .NET Razor Pages, Entity Framework Core
+- Built with: React, TypeScript, Vite, Node.js, Express, SQLite, Next.js, Zod, C#, .NET Razor Pages, Entity Framework Core, Leaflet, Better-SQLite3, Multer, JWT
 
 ## Version history
 
@@ -51,3 +53,7 @@ The Array, Stack and Queue projects use the same shape. The backend is Node and 
 ### v0.5 (2026-11-29)
 
 - Made the rows of the Student Task Tracker fill their parent width and added search to its subjects page.
+
+### v0.6 (2026-11-29)
+
+- Added the Court Finder app with the courts, the sports, the filters, the availability, the bookings, the reviews, the favorites, the owner tools and the light and dark themes. It lives in the graph folder.
