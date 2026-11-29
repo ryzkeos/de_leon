@@ -9,7 +9,8 @@ import {
   create_user,
   destroy_session,
   find_user_by_email,
-  public_user
+  public_user,
+  user_for_token
 } from '../services/user_service.js';
 import { clear_failures, is_blocked, record_failure } from '../services/login_throttle.js';
 import { config } from '../config.js';
@@ -70,6 +71,7 @@ route('POST', '/api/auth/logout', ({ req, res }) => {
   send_json(res, 200, { ok: true }, { 'set-cookie': cookie_header(req, SESSION_COOKIE, '', 0) });
 }, { auth: false });
 
-route('GET', '/api/auth/me', ({ res, user }) => {
+route('GET', '/api/auth/me', ({ req, res }) => {
+  const user = user_for_token(parse_cookies(req.headers.cookie)[SESSION_COOKIE]);
   send_json(res, 200, { user: public_user(user) });
-});
+}, { auth: false });
