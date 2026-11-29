@@ -8,7 +8,7 @@ Event Queue runs the line for events such as marathons. Admins create events, se
 
 The roles are admin, staff and participant, and they are enforced by the backend. The admin owns the events, the booths and the users. The staff check in, finish and call the tickets at their booth. The participant registers and tracks a ticket.
 
-A ticket moves through issued, registered, joined, finished and claimed, and it can also end as expired or cancelled. Each event has its own booths with no shared limit, and a finished participant goes to the open booth with the fewest people waiting. When a booth closes, its waiting numbers move to the other open booths. The profile page lets every user edit their details and email and upload a photo. The photo is cropped to a square in the browser, stored in the database, and shown in the header and on the profile. Participants see a completion meter for the details they need before they can register.
+A ticket moves through issued, registered, joined, finished and claimed, and it can also end as expired or cancelled. Each event has its own booths with no shared limit, and each event has one shared line. A finished participant takes the next queue number, and any open booth that is free calls the lowest waiting number, so no booth sits idle while another has a backlog. Closing a booth changes nothing for the people in line. The queue shows an estimated wait that comes from the average time the booths took to serve the last claimed numbers, and a ticket that staff skip or remove keeps its original place when it is put back. The profile page lets every user edit their details and email and upload a photo. The photo is cropped to a square in the browser, stored in the database, and shown in the header and on the profile. Participants see a completion meter for the details they need before they can register.
 
 Rows of buttons, navigation items and cards span the full width of their parent, and tables placed side by side keep the same height. The public board is a live list with one row per booth that shows the number being served and the next numbers in line. It polls the queue, so a screen in the venue stays current without a refresh.
 
@@ -48,3 +48,10 @@ The shared resources follow the same split as the other systems: the backend kee
 - Added `npm run seed` for the admin, `npm run seed:info` for mockup data and `npm run seed:reset` to wipe the database.
 - Redesigned the profile page with a photo banner and editable cards for each group of details.
 - Redesigned the live board as a row list with a summary line and a live clock.
+
+### v0.5 (2026-11-29)
+
+- Changed the queue to one shared line for each event, where any free booth calls the lowest waiting number.
+- Added the estimated wait and the people ahead on the participant ticket.
+- A ticket that staff put back in the queue keeps its original queue number.
+- Reworked the live board to show the next numbers in line and the number each booth is serving.
