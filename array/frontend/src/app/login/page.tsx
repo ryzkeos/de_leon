@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { LoginVisual } from "@/components/auth/login_visual";
 import { Banner } from "@/components/common/banner";
 import { Button } from "@/components/common/button";
-import { Icon } from "@/components/common/icon";
+import { Logo } from "@/components/common/logo";
 import { Row } from "@/components/common/row";
 import { TextField } from "@/components/common/text_field";
 import { ThemeToggle } from "@/components/navigation/theme_toggle";
@@ -51,7 +51,7 @@ export default function LoginPage() {
         <div className="auth_theme"><ThemeToggle /></div>
         <form className="login_card" onSubmit={submit} noValidate>
           <div className="login_card_head">
-            <span className="login_mobile_mark"><Icon name="car" size={28} /></span>
+            <Logo size={48} className="login_mobile_mark" />
             <h1>Welcome Back</h1>
             <p className="muted">Log in to {APP_NAME} to manage slots, tickets and payments.</p>
           </div>
