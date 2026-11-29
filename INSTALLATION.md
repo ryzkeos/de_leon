@@ -109,7 +109,8 @@ dotnet run
 ```
 
 - App: http://localhost:5080
-- Set `Seed__AdminEmail` and `Seed__AdminPassword` in `.env` before the first start. With an empty password a random one is printed once in the console.
+- The first admin is `admin@local.com` with the password `admin777`. Change them with `Seed__AdminEmail` and `Seed__AdminPassword` before the first start. With an empty password a random one is printed once in the console.
+- Profile photos are saved under `backend/data/uploads/avatars`.
 - Set `Seed__SampleData=true` to load the sample programs, the term and the subjects.
 - The database is `backend/data/student_task_tracker.db`, created on the first run.
 - Other devices on the network open `http://<computer-ip>:5080`.

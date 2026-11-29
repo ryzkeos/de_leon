@@ -16,7 +16,7 @@ public static class SeedData
     {
         if (db.Users.Any(u => u.Role == UserRole.Admin)) return;
 
-        var email = (config["Seed:AdminEmail"] ?? "admin@school.local").Trim().ToLowerInvariant();
+        var email = (config["Seed:AdminEmail"] ?? "admin@local.com").Trim().ToLowerInvariant();
         var password = config["Seed:AdminPassword"];
         var generated = string.IsNullOrWhiteSpace(password);
         if (generated) password = PasswordService.Generate();
