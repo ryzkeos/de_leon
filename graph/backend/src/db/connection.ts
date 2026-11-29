@@ -146,6 +146,42 @@ export function initializeDatabase() {
     )
   `);
 
+  // OpenStreetMap road network, filled by `npm run seed:osm`
+  db.exec(`
+    CREATE TABLE IF NOT EXISTS osm_nodes (
+      id INTEGER PRIMARY KEY,
+      lat REAL NOT NULL,
+      lng REAL NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS osm_segments (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      way_id INTEGER NOT NULL,
+      a INTEGER NOT NULL,
+      b INTEGER NOT NULL,
+      length_m REAL NOT NULL,
+      name TEXT,
+      highway TEXT NOT NULL,
+      speed_kmh REAL NOT NULL,
+      flags INTEGER NOT NULL
+    );
+    CREATE TABLE IF NOT EXISTS osm_places (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      osm_type TEXT NOT NULL,
+      osm_id INTEGER NOT NULL,
+      name TEXT,
+      sport TEXT,
+      lat REAL NOT NULL,
+      lng REAL NOT NULL,
+      UNIQUE (osm_type, osm_id)
+    );
+    CREATE TABLE IF NOT EXISTS osm_sources (
+      file TEXT PRIMARY KEY,
+      size INTEGER NOT NULL,
+      mtime_ms INTEGER NOT NULL,
+      imported_at TEXT NOT NULL
+    );
+  `);
+
   // Create indexes
   db.exec(`
     CREATE INDEX IF NOT EXISTS idx_courts_sport_type ON courts(sport_type);
