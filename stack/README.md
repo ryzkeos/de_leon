@@ -44,5 +44,6 @@ Author: ryzkeos. Published: 2026-11-27.
 
 ## Version history
 
+- v0.3: the stack trail is now a real push and pop stack. Back returns to the page you came from and Forward brings it back.
 - v0.2: stadium night look (pitch lines, lime accent, condensed display type, scoreboard scores, jersey numbers), sample database, ports 4006 and 6006.
 - v0.1: first release with sports, teams, players, matches, standings, search, accounts, profile photos and admin tools.
