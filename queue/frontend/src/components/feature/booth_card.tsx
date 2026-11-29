@@ -28,7 +28,7 @@ export function BoothCard({ booth, serving, next_up, allowed, busy, on_call, on_
       </div>
       <p className="muted">{format_text(staff)} · {booth.waiting_count} {format_text("Waiting")}</p>
       <span className="muted">{format_text("Now Serving")}</span>
-      <div className="booth_serving" aria-live="polite">{serving ? format_queue_number(serving.queue_number) : "None"}</div>
+      <div className={["booth_serving", serving ? "" : "booth_serving_empty"].join(" ")} aria-live="polite">{serving ? format_queue_number(serving.queue_number) : format_text("No Number Called")}</div>
       {serving ? <p className="muted">{full_name(serving.first_name, serving.last_name)} · {serving.ticket_number}</p> : null}
       <div className="board_next" aria-label="Next In Line">{next_up.length === 0 ? <span className="muted">{format_text("No One Waiting")}</span> : next_up.map((row) => <span key={row.id}>{format_queue_number(row.queue_number)}</span>)}</div>
       <Row>
