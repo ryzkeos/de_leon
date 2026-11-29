@@ -104,8 +104,15 @@ function make_random(seed: number) {
 
 const pad = (value: number) => String(value).padStart(2, '0');
 
-export function seed_sample_data(): boolean {
-  if (count_rows('sports') > 0) return false;
+export interface SeedSummary {
+  sports: number;
+  teams: number;
+  players: number;
+  matches: number;
+}
+
+export function seed_sample_data(): SeedSummary | null {
+  if (count_rows('sports') > 0) return null;
   const random = make_random(20261127);
   const between = (low: number, high: number) => low + Math.floor(random() * (high - low + 1));
   const pick = <T>(items: T[]): T => items[Math.floor(random() * items.length)]!;
@@ -185,5 +192,10 @@ export function seed_sample_data(): boolean {
       }
     }
   });
-  return true;
+  return {
+    sports: count_rows('sports'),
+    teams: count_rows('teams'),
+    players: count_rows('players'),
+    matches: count_rows('matches'),
+  };
 }
