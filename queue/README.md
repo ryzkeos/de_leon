@@ -10,7 +10,7 @@ The roles are admin, staff and participant, and they are enforced by the backend
 
 A ticket moves through issued, registered, joined, finished and claimed, and it can also end as expired or cancelled. Each event has its own booths with no shared limit, and a finished participant goes to the open booth with the fewest people waiting. When a booth closes, its waiting numbers move to the other open booths. The profile page lets every user edit their details and email and upload a photo. The photo is cropped to a square in the browser, stored in the database, and shown in the header and on the profile. Participants see a completion meter for the details they need before they can register.
 
-Rows of buttons, navigation items and cards span the full width of their parent, and tables placed side by side keep the same height. The public board polls the queue, so a screen in the venue stays current without a refresh.
+Rows of buttons, navigation items and cards span the full width of their parent, and tables placed side by side keep the same height. The public board is a live list with one row per booth that shows the number being served and the next numbers in line. It polls the queue, so a screen in the venue stays current without a refresh.
 
 The backend listens on port 4010 over a local SQLite file created on the first start, and the frontend listens on port 6010 and proxies the api to the backend. Both listen on all interfaces and the backend accepts any cors origin, so another device on the network opens the app at the computer address. The session cookies are HttpOnly and SameSite lax, and they get the Secure flag when the request is https. The seed script creates the admin from the seed admin email and a strong password.
 
@@ -42,3 +42,9 @@ The shared resources follow the same split as the other systems: the backend kee
 - Rows of buttons, navigation items and cards now span the width of their parent on every screen size.
 - Added the same height table rows, the table height limits and the page counter on the users table.
 - Redesigned the profile page with photo upload, editable email, a completion meter and a save bar.
+
+### v0.4 (2026-11-29)
+
+- Added `npm run seed` for the admin, `npm run seed:info` for mockup data and `npm run seed:reset` to wipe the database.
+- Redesigned the profile page with a photo banner and editable cards for each group of details.
+- Redesigned the live board as a row list with a summary line and a live clock.
