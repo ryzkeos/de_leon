@@ -29,6 +29,7 @@ interface EventSpec {
   waiver: boolean;
   closed_booths: number[];
   staffed_booths: number;
+  booth_names: string[];
 }
 
 const iso = (minutes_from_now: number) => new Date(Date.now() + minutes_from_now * 60_000).toISOString();
@@ -122,7 +123,7 @@ export function load_samples(admin_id: number | null): { staff: string[]; partic
         const staff = number <= spec.staffed_booths ? staff_ids[(number - 1) % staff_ids.length] ?? null : null;
         const booth = db
           .prepare("INSERT INTO booths (event_id, number, name, status, staff_user_id) VALUES (?, ?, ?, ?, ?)")
-          .run(event_id, number, `Booth ${number}`, closed ? "closed" : "open", staff);
+          .run(event_id, number, spec.booth_names[number - 1] ?? `Booth ${number}`, closed ? "closed" : "open", staff);
         booth_ids.push(Number(booth.lastInsertRowid));
       }
       log(event_id, null, admin_id, "event_created", spec.title, stamp);
@@ -210,6 +211,7 @@ export function load_samples(admin_id: number | null): { staff: string[]; partic
       code: "SMPMAR", title: "City Marathon 10K", category: "Marathon", description: "A 10 kilometer run through the city center with a finisher kit for everyone.",
       venue: "Riverside Park", day_offset: 0, start: "05:00", end: "12:00", max_tickets: 300, booth_count: 4, claim_window: 90,
       status: "running", waiver: true, closed_booths: [4], staffed_booths: 3,
+      booth_names: ["Medal Booth", "Photo Booth", "Finisher Kit Booth", "Refreshment Booth"],
     });
     add_tickets(marathon, 0, [
       ...repeat("claimed", 6), ...repeat("serving", 2), ...repeat("waiting", 8), ...repeat("expired", 2), ...repeat("skipped", 1),
@@ -220,6 +222,7 @@ export function load_samples(admin_id: number | null): { staff: string[]; partic
       code: "SMPRUN", title: "Night Fun Run", category: "Fun Run", description: "A relaxed 5 kilometer night run with glow gear at the finish.",
       venue: "Harbor Boulevard", day_offset: 7, start: "19:00", end: "22:00", max_tickets: 150, booth_count: 2, claim_window: 60,
       status: "open", waiver: false, closed_booths: [], staffed_booths: 1,
+      booth_names: ["Glow Gear Booth", "Photo Booth"],
     });
     add_tickets(night, 19, [...repeat("registered", 6), ...repeat("issued", 3), ...repeat("cancelled", 1)]);
 
@@ -227,13 +230,15 @@ export function load_samples(admin_id: number | null): { staff: string[]; partic
       code: "SMPWLK", title: "Charity Walk", category: "Walk", description: "A family walk that raises funds for the local library.",
       venue: "Town Plaza", day_offset: -1, start: "07:00", end: "11:00", max_tickets: 120, booth_count: 3, claim_window: 120,
       status: "finished", waiver: false, closed_booths: [], staffed_booths: 1,
+      booth_names: ["Certificate Booth", "Photo Booth", "Souvenir Booth"],
     });
-    add_tickets(walk, 4, [...repeat("claimed", 14), ...repeat("serving", 1), ...repeat("waiting", 3), ...repeat("expired", 1), ...repeat("cancelled", 2)]);
+    add_tickets(walk, 4, [...repeat("claimed", 17), ...repeat("expired", 1), ...repeat("cancelled", 2)]);
 
     create_event({
       code: "SMPTRL", title: "Trail Challenge", category: "Trail Run", description: "A hilly trail run planned for next month.",
       venue: "Pine Ridge", day_offset: 30, start: "06:00", end: "13:00", max_tickets: 80, booth_count: 2, claim_window: 60,
       status: "draft", waiver: true, closed_booths: [], staffed_booths: 0,
+      booth_names: ["Medal Booth", "Photo Booth"],
     });
   });
   run();
