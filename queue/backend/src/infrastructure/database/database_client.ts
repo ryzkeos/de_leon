@@ -17,3 +17,5 @@ if (!user_columns.includes("avatar_version")) {
   db.exec("ALTER TABLE users ADD COLUMN avatar_type TEXT");
   db.exec("ALTER TABLE users ADD COLUMN avatar_version INTEGER NOT NULL DEFAULT 0");
 }
+
+db.exec("UPDATE queue_entries SET booth_id = NULL WHERE status = 'waiting' AND booth_id IS NOT NULL");

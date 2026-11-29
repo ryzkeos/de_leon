@@ -19,7 +19,7 @@ const STEP_HELP: Record<string, string> = {
   issued: "Finish your registration to confirm this ticket.",
   registered: "You are registered. Check in at the event to join.",
   joined: "You have joined. Your number is queued after you finish.",
-  finished: "You finished. Wait for your turn at the booth.",
+  finished: "You finished. The next free booth will call your number.",
   claimed: "Claimed. Nothing else to do.",
   expired: "This ticket expired and left the queue.",
   cancelled: "This ticket was cancelled.",
@@ -106,8 +106,8 @@ export function TicketCard({ ticket, on_changed, show_event_link = true }: { tic
       <Banner kind={ticket.status === "expired" || ticket.status === "cancelled" ? "warning" : "info"}>{STEP_HELP[ticket.status] ?? ""}</Banner>
       {queue ? (
         <div className="queue_panel" aria-live="polite">
-          <div><span className="muted">{format_text("Booth")}</span><span className="queue_big">{queue.booth_number ?? "Pending"}</span></div>
-          <div><span className="muted">{format_text(queue.status === "serving" ? "Status" : "People Ahead")}</span><span className="queue_big">{queue.status === "serving" ? format_text("Your Turn") : queue.ahead}</span></div>
+          <div><span className="muted">{format_text(queue.status === "serving" ? "Go To" : "People Ahead")}</span><span className="queue_big">{queue.status === "serving" ? `Booth ${queue.booth_number ?? ""}` : queue.ahead}</span></div>
+          <div><span className="muted">{format_text(queue.status === "serving" ? "Status" : "Estimated Wait")}</span><span className="queue_big">{queue.status === "serving" ? format_text("Your Turn") : `${queue.wait_minutes ?? 1} min`}</span></div>
           <div><span className="muted">{format_text("Claim Before")}</span><span className="queue_big">{format_clock(queue.expires_at)}</span></div>
         </div>
       ) : null}

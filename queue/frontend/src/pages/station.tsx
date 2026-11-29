@@ -31,7 +31,7 @@ export default function StationPage() {
   const [search, set_search] = useState("");
   const [debounced, set_debounced] = useState("");
   const [status, set_status] = useState("");
-  const [queue_booth, set_queue_booth] = useState("");
+  const [queue_status, set_queue_status] = useState("");
   const [busy, set_busy] = useState(false);
   const [cancel_target, set_cancel_target] = useState<Ticket | null>(null);
   const [remove_target, set_remove_target] = useState<QueueRow | null>(null);
@@ -79,7 +79,8 @@ export default function StationPage() {
   const queue_rows = queue.data?.queue ?? [];
   const serving_by_booth = new Map(queue_rows.filter((row) => row.status === "serving" && row.booth_id).map((row) => [row.booth_id as number, row] as const));
   const booth_list = [...(booths.data?.booths ?? [])].sort((a, b) => Number(b.staff_user_id === user?.id) - Number(a.staff_user_id === user?.id) || a.number - b.number);
-  const visible_queue = queue_rows.filter((row) => !queue_booth || String(row.booth_id) === queue_booth);
+  const waiting_rows = queue_rows.filter((row) => row.status === "waiting");
+  const visible_queue = queue_rows.filter((row) => !queue_status || row.status === queue_status);
   const can_act = (booth: Booth) => user?.role === "admin" || booth.staff_user_id === user?.id;
   const booth_by_id = new Map(booth_list.map((booth) => [booth.id, booth] as const));
 
@@ -107,7 +108,8 @@ export default function StationPage() {
                   <BoothCard
                     booth={booth}
                     serving={serving_by_booth.get(booth.id)}
-                    next_up={queue_rows.filter((row) => row.booth_id === booth.id && row.status === "waiting").slice(0, 3)}
+                    next_up={waiting_rows.slice(0, 3)}
+                    waiting_count={waiting_rows.length}
                     allowed={can_act(booth)}
                     busy={busy}
                     on_call={() => void run(() => api_post(`/booths/${booth.id}/call_next`), "Ticket called.")}
@@ -153,7 +155,7 @@ export default function StationPage() {
                           <td>{ticket.number}</td>
                           <td title={name}>{name}</td>
                           <td data-align="center"><StatusTag value={ticket.status} /></td>
-                          <td data-align="center">{in_queue && ticket.queue ? `${format_queue_number(ticket.queue.queue_number)}, Booth ${ticket.queue.booth_number ?? "Pending"}` : "None"}</td>
+                          <td data-align="center">{in_queue && ticket.queue ? `${format_queue_number(ticket.queue.queue_number)}${ticket.queue.booth_number ? `, Booth ${ticket.queue.booth_number}` : ", In Line"}` : "None"}</td>
                           <td data-align="center">
                             <span className="table_actions">
                               {ticket.status === "registered" ? <IconButton icon="check" label="Check In" disabled={!running || busy} reason="The event is not running" onClick={() => void run(() => api_post(`/tickets/${ticket.id}/check_in`), "Ticket joined.")} /> : null}
@@ -174,7 +176,7 @@ export default function StationPage() {
           <div className="table_cell">
             <SectionHead title="Live Queue" note={queue_rows.length} />
             <div className="filter_row">
-              <SelectField label="Booth" value={queue_booth} onChange={set_queue_booth} options={booth_list.map((booth) => ({ value: String(booth.id), label: booth.name }))} placeholder="All Booths" />
+              <SelectField label="Status" value={queue_status} onChange={set_queue_status} options={[{ value: "waiting", label: "Waiting" }, { value: "serving", label: "Serving" }]} placeholder="All" />
             </div>
             {queue.status === "loading" ? <Skeleton rows={4} /> : null}
             {queue.status === "error" ? <ErrorState message={queue.error?.message ?? ""} onRetry={queue.reload} /> : null}
@@ -182,7 +184,7 @@ export default function StationPage() {
               <QueueTable
                 rows={visible_queue}
                 on_remove={set_remove_target}
-                can_remove={(row) => user?.role === "admin" || (row.booth_id !== null && booth_by_id.get(row.booth_id)?.staff_user_id === user?.id)}
+                can_remove={(row) => user?.role === "admin" || row.booth_id === null || booth_by_id.get(row.booth_id)?.staff_user_id === user?.id}
               />
             ) : null}
           </div>

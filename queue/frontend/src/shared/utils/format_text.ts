@@ -33,9 +33,15 @@ export function format_text(value: string | null | undefined): string {
   const text = String(value).trim();
   if (!text) return "";
   if (sentence_count(text) >= 3) return sentence_case(text);
+  let sentence_start = true;
   return text
     .split(/(\s+)/)
-    .map((part, index) => (/^\s+$/.test(part) ? part : title_word(part, Math.floor(index / 2))))
+    .map((part, index) => {
+      if (/^\s+$/.test(part)) return part;
+      const word = title_word(part, sentence_start ? 0 : Math.floor(index / 2) || 1);
+      sentence_start = /[.!?]$/.test(part);
+      return word;
+    })
     .join("");
 }
 

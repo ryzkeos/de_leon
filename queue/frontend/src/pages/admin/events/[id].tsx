@@ -198,7 +198,7 @@ export default function AdminEventPage() {
                       <th>Staff</th>
                       <th data-align="center">Status</th>
                       <th data-align="center">Now Serving</th>
-                      <th data-align="center">Waiting</th>
+                      <th data-align="center">Served</th>
                       <th data-align="center">Actions</th>
                     </tr>
                   </thead>
@@ -210,7 +210,7 @@ export default function AdminEventPage() {
                         <td>{booth.staff_user_id ? full_name(booth.staff_first_name, booth.staff_last_name) : "None"}</td>
                         <td data-align="center"><StatusTag value={booth.status} /></td>
                         <td data-align="center">{format_queue_number(booth.serving_queue_number)}</td>
-                        <td data-align="center" data-numeric>{booth.waiting_count}</td>
+                        <td data-align="center" data-numeric>{booth.served_count}</td>
                         <td data-align="center">
                           <span className="table_actions">
                             <IconButton icon="edit" label="Edit Booth" onClick={() => set_booth_edit(booth)} />
