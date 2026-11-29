@@ -212,14 +212,13 @@
 .card_form { grid-template-rows: auto minmax(0, 1fr) auto; }
 
 .avatar_xl { width: var(--avatar_xl); height: var(--avatar_xl); font-size: var(--font_size_title); box-shadow: 0 0 0 var(--space_1) var(--surface), 0 0 0 calc(var(--space_1) + var(--border_width)) var(--accent); }
-.photo_uploader { display: grid; gap: var(--space_4); justify-items: stretch; grid-template-columns: minmax(0, 1fr); width: 100%; }
-.photo_drop { justify-self: stretch; position: relative; display: grid; place-items: center; padding: var(--space_4); border: var(--border_width) dashed var(--border); border-radius: var(--radius_lg); background: var(--surface_alt); }
-.photo_drop_active { border-color: var(--accent); background: var(--info_bg); }
-.photo_frame { position: relative; display: grid; }
-.photo_badge { position: absolute; right: 0; bottom: 0; display: grid; place-items: center; width: var(--touch_target); height: var(--touch_target); aspect-ratio: 1 / 1; border-radius: 50%; border: var(--space_1) solid var(--surface_alt); background: var(--accent); color: var(--accent_text); padding: 0; }
-.photo_badge:hover { filter: brightness(1.08); }
-.photo_drop_hint { position: absolute; inset: auto var(--space_2) var(--space_2); text-align: center; font-weight: 700; color: var(--accent); }
+.photo_uploader { display: grid; gap: var(--space_3); justify-items: center; grid-template-columns: minmax(0, 1fr); width: 100%; }
+.photo_drop { display: flex; align-items: flex-end; justify-content: center; gap: var(--space_3); max-width: 100%; }
+.photo_drop .avatar_xl { transition: box-shadow 0.15s ease; }
+.photo_drop_active .avatar_xl { box-shadow: 0 0 0 var(--space_1) var(--info_bg), 0 0 0 calc(var(--space_1) + var(--border_width)) var(--accent); }
+.photo_actions { display: grid; gap: var(--space_2); }
 .photo_hint { text-align: center; font-size: var(--font_size_caption); }
+.photo_hint_active { font-weight: 700; color: var(--accent); }
 
 .login_layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: 100dvh; background: var(--bg); }
 .login_visual { position: sticky; top: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--space_6); padding: var(--space_8); background: linear-gradient(160deg, var(--info_bg), var(--surface_alt)); border-right: var(--border_width) solid var(--border); align-content: space-between; overflow: hidden; }

@@ -1,9 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { Avatar } from "@/components/common/avatar";
-import { Button } from "@/components/common/button";
-import { Icon } from "@/components/common/icon";
-import { Row } from "@/components/common/row";
+import { IconButton } from "@/components/common/icon_button";
 
 const ACCEPTED_TYPES = ["image/png", "image/jpeg", "image/webp"];
 const MAX_SOURCE_BYTES = 5 * 1024 * 1024;
@@ -36,19 +34,13 @@ export function PhotoUploader({ name, version, onFile, onRemove, onError }: Phot
         onDragLeave={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node)) set_dragging(false); }}
         onDrop={on_drop}
       >
-        <span className="photo_frame">
-          <Avatar name={name} version={version} size="xl" />
-          <button type="button" className="photo_badge" aria-label="Choose A New Photo" title="Choose A New Photo" onClick={() => input.current?.click()}>
-            <Icon name="upload" size={18} />
-          </button>
-        </span>
-        {dragging && <span className="photo_drop_hint">Drop To Upload</span>}
+        <Avatar name={name} version={version} size="xl" />
+        <div className="photo_actions">
+          <IconButton icon="upload" label="Upload Photo" className="icon_button_primary" onClick={() => input.current?.click()} />
+          <IconButton icon="trash" label="Remove Photo" danger disabled={!version} onClick={onRemove} />
+        </div>
       </div>
-      <p className="muted photo_hint">Drag a photo here or choose one. PNG, JPEG or WebP, up to 5 MB.</p>
-      <Row justify="between" fill>
-        <Button icon="upload" variant="primary" onClick={() => input.current?.click()}>Choose</Button>
-        <Button icon="trash" disabled={!version} onClick={onRemove}>Remove</Button>
-      </Row>
+      <p className={`muted photo_hint ${dragging ? "photo_hint_active" : ""}`}>{dragging ? "Drop To Upload" : "PNG, JPEG or WebP, up to 5 MB."}</p>
       <input ref={input} type="file" accept={ACCEPTED_TYPES.join(",")} tabIndex={-1} aria-hidden="true" onChange={(event) => { accept(event.target.files?.[0]); event.target.value = ""; }} />
     </div>
   );
