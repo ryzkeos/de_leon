@@ -99,9 +99,9 @@ export function DateField({ label, value, onChange, error, min_year, max_year, c
       <p id={error_id} className="field_error" role={error ? "alert" : undefined}>{error ? format_text(error) : ""}</p>
       <Popover open={open} anchor={trigger} label={label} onClose={() => set_open(false)}>
         <div className="calendar">
-          <Row justify="between">
+          <Row justify="between" fill={false}>
             <IconButton icon="arrow_left" label="Previous Month" onClick={() => set_focus(shift_months(focus, -1))} />
-            <Row justify="center">
+            <Row justify="center" fill={false}>
               <span className="mini_select">
                 <select aria-label="Month" value={focus.month} onChange={(event) => set_focus({ ...focus, month: Number(event.target.value), day: 1 })}>
                   {MONTH_NAMES.map((name, index) => <option key={name} value={index}>{name}</option>)}

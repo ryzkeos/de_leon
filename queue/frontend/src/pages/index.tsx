@@ -30,10 +30,10 @@ export default function LandingPage() {
       <section className="hero">
         <h1>{APP_NAME}</h1>
         <p className="muted">{format_text(APP_TAGLINE)}</p>
-        <Row>
+        <div className="hero_actions"><Row>
           <Link href="/login" className="button button_primary">{format_text("Log In")}</Link>
           <Link href="/signup" className="button">{format_text("Sign Up")}</Link>
-        </Row>
+        </Row></div>
       </section>
       <section className="page_block" aria-label="Open Events">
         <h2>{format_text("Open Events")}</h2>

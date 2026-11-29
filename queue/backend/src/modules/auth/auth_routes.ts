@@ -52,8 +52,8 @@ function record_failure(key: string): void {
   else entry.count += 1;
 }
 
-function public_user(row: Pick<UserRow, "id" | "first_name" | "last_name" | "email" | "role">) {
-  return { id: row.id, first_name: row.first_name, last_name: row.last_name, email: row.email, role: row.role };
+function public_user(row: Pick<UserRow, "id" | "first_name" | "last_name" | "email" | "role" | "avatar_version">) {
+  return { id: row.id, first_name: row.first_name, last_name: row.last_name, email: row.email, role: row.role, avatar_version: row.avatar_version };
 }
 
 export async function auth_routes(app: FastifyInstance): Promise<void> {
@@ -73,7 +73,7 @@ export async function auth_routes(app: FastifyInstance): Promise<void> {
     const session = create_session(user_id);
     set_session_cookie(request, reply, session.token, session.max_age_seconds);
     reply.code(201);
-    return { user: public_user({ id: user_id, role: "participant", ...input }) };
+    return { user: public_user({ id: user_id, role: "participant", avatar_version: 0, ...input }) };
   });
 
   app.post("/api/auth/login", async (request, reply) => {

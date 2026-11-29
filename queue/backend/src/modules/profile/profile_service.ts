@@ -1,9 +1,10 @@
 import { z } from "zod";
+import { invalid } from "../../core/errors/application_error.js";
 import { db } from "../../infrastructure/database/database_client.js";
 import { SEX_VALUES } from "../../shared/constants/domain.js";
 import type { UserRow } from "../../shared/types/rows.js";
 import { now_iso } from "../../shared/utils/time_utils.js";
-import { optional_text, parse_input, phone_field, text_field } from "../../shared/utils/validation.js";
+import { email_field, optional_text, parse_input, phone_field, text_field } from "../../shared/utils/validation.js";
 
 const birth_date_field = z
   .string({ error: "Birth date is required." })
@@ -16,6 +17,7 @@ const birth_date_field = z
   }, "Enter a valid birth date.");
 
 export const profile_schema = z.object({
+  email: email_field,
   first_name: text_field("First name", 1, 60),
   last_name: text_field("Last name", 1, 60),
   phone: phone_field,
@@ -51,6 +53,7 @@ export function load_profile(user_id: number) {
     id: user.id,
     email: user.email,
     role: user.role,
+    avatar_version: user.avatar_version,
     first_name: user.first_name,
     last_name: user.last_name,
     phone: user.phone,
@@ -65,10 +68,12 @@ export function load_profile(user_id: number) {
 
 export function save_profile(user_id: number, body: unknown) {
   const input = parse_input(profile_schema, body);
+  const taken = db.prepare("SELECT id FROM users WHERE email = ? AND id != ?").get(input.email, user_id);
+  if (taken) throw invalid("Some fields need attention.", { email: "This email is already registered." });
   const now = now_iso();
   db.transaction(() => {
-    db.prepare("UPDATE users SET first_name = ?, last_name = ?, phone = ?, updated_at = ? WHERE id = ?").run(
-      input.first_name, input.last_name, input.phone, now, user_id,
+    db.prepare("UPDATE users SET first_name = ?, last_name = ?, email = ?, phone = ?, updated_at = ? WHERE id = ?").run(
+      input.first_name, input.last_name, input.email, input.phone, now, user_id,
     );
     db.prepare(
       `INSERT INTO participant_profiles (user_id, birth_date, sex, address, emergency_contact_name, emergency_contact_phone, updated_at)

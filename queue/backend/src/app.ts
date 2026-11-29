@@ -5,6 +5,7 @@ import { ZodError } from "zod";
 import { AppError } from "./core/errors/application_error.js";
 import { load_user } from "./core/middleware/authentication.js";
 import { auth_routes } from "./modules/auth/auth_routes.js";
+import { avatar_routes } from "./modules/avatars/avatar_routes.js";
 import { board_routes } from "./modules/board/board_routes.js";
 import { booths_routes } from "./modules/booths/booths_routes.js";
 import { events_routes } from "./modules/events/events_routes.js";
@@ -54,6 +55,7 @@ export async function build_app() {
 
   await app.register(auth_routes);
   await app.register(profile_routes);
+  await app.register(avatar_routes);
   await app.register(users_routes);
   await app.register(events_routes);
   await app.register(booths_routes);

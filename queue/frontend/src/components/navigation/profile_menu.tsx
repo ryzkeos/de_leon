@@ -3,7 +3,8 @@ import { useRouter } from "next/router";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/common/icon";
 import { use_auth } from "@/state/auth_context";
-import { full_name, initials } from "@/shared/utils/formatters";
+import { Avatar } from "@/components/feature/avatar";
+import { full_name } from "@/shared/utils/formatters";
 import { format_text } from "@/shared/utils/format_text";
 
 export function ProfileMenu() {
@@ -67,7 +68,7 @@ export function ProfileMenu() {
         aria-label={name}
         onClick={() => set_open((current) => !current)}
       >
-        <span className="avatar" aria-hidden="true">{initials(user.first_name, user.last_name)}</span>
+        <Avatar user={user} />
         <span className="profile_name">{name}</span>
         <Icon name="chevron_down" size={16} />
       </button>

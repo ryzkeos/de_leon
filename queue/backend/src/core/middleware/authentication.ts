@@ -40,7 +40,7 @@ export function destroy_user_sessions(user_id: number): void {
 export function find_session_user(token: string): SessionUser | null {
   const row = db
     .prepare(
-      `SELECT u.id, u.first_name, u.last_name, u.email, u.role
+      `SELECT u.id, u.first_name, u.last_name, u.email, u.role, u.avatar_version
        FROM sessions s JOIN users u ON u.id = s.user_id
        WHERE s.token_hash = ? AND s.expires_at > ? AND u.active = 1`,
     )
