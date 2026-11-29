@@ -224,8 +224,6 @@
 .login_layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); min-height: 100dvh; background: var(--bg); }
 .login_visual { position: sticky; top: 0; height: 100dvh; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--space_6); padding: var(--space_8); background: linear-gradient(160deg, var(--info_bg), var(--surface_alt)); border-right: var(--border_width) solid var(--border); align-content: space-between; overflow: hidden; }
 .login_brand { display: flex; align-items: center; gap: var(--space_3); }
-.login_brand_mark, .login_mobile_mark { display: grid; place-items: center; width: 3rem; height: 3rem; aspect-ratio: 1 / 1; border-radius: var(--radius_md); background: var(--accent); color: var(--accent_text); }
-.login_brand_name { font-size: var(--font_size_title); font-weight: 800; }
 .lot_art { width: 100%; height: 100%; min-height: 0; max-height: 32rem; justify-self: center; align-self: center; }
 .lot_ground { fill: var(--surface); stroke: var(--border); stroke-width: 2; }
 .lot_lane { fill: var(--surface_alt); }
@@ -238,10 +236,10 @@
 .lot_car_warning { fill: var(--warning); } .lot_car_accent { fill: var(--accent); }
 .lot_glass { fill: var(--surface); opacity: 0.8; }
 .lot_gate_post { fill: var(--text_muted); }
-.lot_gate_arm { fill: var(--warning); transform-box: fill-box; transform-origin: left center; animation: gate_lift 6s ease-in-out infinite; }
+.lot_gate_arm { fill: var(--warning); transform-box: fill-box; transform-origin: center bottom; animation: gate_cycle 12s linear infinite; }
 .lot_drive { animation: drive_by 12s linear infinite; }
 @keyframes drive_by { from { transform: translateX(-130px); } to { transform: translateX(580px); } }
-@keyframes gate_lift { 0%, 40%, 100% { transform: rotate(0deg); } 55%, 85% { transform: rotate(-60deg); } }
+@keyframes gate_cycle { 0%, 14% { transform: rotate(0deg); } 20%, 62% { transform: rotate(90deg); } 68%, 100% { transform: rotate(0deg); } }
 .login_pitch { display: grid; gap: var(--space_4); }
 .login_pitch h2 { font-size: var(--font_size_title); line-height: 1.25; max-width: 28rem; }
 .login_features { display: grid; gap: var(--space_3); }
@@ -250,12 +248,22 @@
 .login_panel { position: relative; display: grid; place-items: center; padding: var(--space_6) var(--space_4); }
 .login_card { --field_label_bg: var(--surface); width: min(100%, var(--login_card)); display: grid; gap: var(--space_6); grid-template-columns: minmax(0, 1fr); padding: var(--space_8); background: var(--surface); border: var(--border_width) solid var(--border); border-radius: var(--radius_lg); box-shadow: var(--shadow); }
 .login_card_head { display: grid; gap: var(--space_2); }
-.login_mobile_mark { display: none; margin-bottom: var(--space_2); }
+.logo.login_mobile_mark { display: none; margin-bottom: var(--space_2); }
 .login_help { text-align: center; font-size: var(--font_size_caption); }
 @media (max-width: 56rem) {
   .login_layout { grid-template-columns: minmax(0, 1fr); }
   .login_visual { display: none; }
-  .login_mobile_mark { display: grid; }
+  .logo.login_mobile_mark { display: inline-flex; }
   .login_card { padding: var(--space_6) var(--space_4); box-shadow: none; }
 }
-@media (prefers-reduced-motion: reduce) { .lot_drive, .lot_gate_arm { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .lot_drive, .lot_gate_arm { animation: none; } .lot_gate_arm { transform: rotate(90deg); } }
+
+.logo { display: inline-flex; align-items: center; gap: var(--space_2); min-width: 0; }
+.logo_mark { flex: none; display: block; }
+.logo_bg { fill: var(--accent); }
+.logo_stroke { fill: none; stroke: var(--accent_text); stroke-width: 6.5; stroke-linecap: round; stroke-linejoin: round; }
+.logo_car { fill: var(--accent_text); }
+.logo_curb { fill: var(--accent_text); opacity: 0.55; }
+.logo_name { font-size: var(--font_size_section); font-weight: 800; letter-spacing: -0.01em; color: var(--text); white-space: nowrap; }
+.logo_accent { color: var(--accent); }
+.login_logo .logo_name { font-size: var(--font_size_title); }

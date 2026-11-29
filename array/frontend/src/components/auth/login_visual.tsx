@@ -1,5 +1,5 @@
-import { APP_NAME } from "@/config/app_config";
 import { Icon } from "@/components/common/icon";
+import { Logo } from "@/components/common/logo";
 
 const TOP_SLOTS = [
   { code: "C1-01", car: "info" },
@@ -45,8 +45,7 @@ export function LoginVisual() {
   return (
     <aside className="login_visual" aria-hidden="true">
       <div className="login_brand">
-        <span className="login_brand_mark"><Icon name="car" size={24} /></span>
-        <span className="login_brand_name">{APP_NAME}</span>
+        <Logo size={52} className="login_logo" />
       </div>
       <svg className="lot_art" viewBox="0 0 560 560" role="presentation" focusable="false">
         <rect className="lot_ground" x="8" y="8" width="544" height="544" rx="28" />
@@ -54,14 +53,16 @@ export function LoginVisual() {
         <rect className="lot_lane" x="8" y="208" width="544" height="144" />
         <line className="lot_dash" x1="24" y1="280" x2="536" y2="280" />
         <clipPath id="lot_lane_clip"><rect x="8" y="208" width="544" height="144" /></clipPath>
-        <g clipPath="url(#lot_lane_clip)"><g className="lot_drive">
-          <rect className="lot_car lot_car_accent" x="0" y="228" width="104" height="44" rx="14" />
-          <rect className="lot_glass" x="62" y="236" width="26" height="28" rx="6" />
-          <rect className="lot_glass" x="14" y="238" width="18" height="24" rx="5" />
-        </g></g>
-        <g className="lot_gate">
-          <rect className="lot_gate_post" x="30" y="296" width="12" height="44" rx="4" />
-          <rect className="lot_gate_arm" x="36" y="300" width="96" height="8" rx="4" />
+        <g clipPath="url(#lot_lane_clip)">
+          <g className="lot_drive">
+            <rect className="lot_car lot_car_accent" x="0" y="228" width="104" height="44" rx="14" />
+            <rect className="lot_glass" x="62" y="236" width="26" height="28" rx="6" />
+            <rect className="lot_glass" x="14" y="238" width="18" height="24" rx="5" />
+          </g>
+          <g className="lot_gate">
+            <rect className="lot_gate_post" x="162" y="334" width="16" height="16" rx="4" />
+            <rect className="lot_gate_arm" x="166" y="216" width="8" height="122" rx="4" />
+          </g>
         </g>
         {BOTTOM_SLOTS.map((slot, index) => <Slot key={slot.code} x={32 + index * 100} y={374} code={slot.code} car={slot.car} flip />)}
       </svg>

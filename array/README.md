@@ -72,3 +72,10 @@ The shared components include the `Row` layout, the `Popover`, the custom `DateF
 ### v0.5.2 (2026-11-29)
 
 - Moved the profile photo edit icon to the lower right of the avatar and removed the trash icon.
+
+### v0.6 (2026-11-30)
+
+- Redesigned the logo as a P with a parked car in the bowl, and used it in the header and on the login page.
+- Updated the browser tab icon to the logo on a blue background, with png versions for other devices.
+- Fixed the gate in the login animation. It now opens before the car arrives and closes only after the car has fully passed.
+
