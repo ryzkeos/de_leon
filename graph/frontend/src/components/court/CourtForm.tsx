@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
-import type { Amenity, CourtSurface, CourtType, SportType } from '../../types';
+import type { Amenity, CourtSurface, CourtType, OsmCandidate, SportType } from '../../types';
+import { LocationPicker } from '../map/LocationPicker';
 import { Section } from '../ui/Section';
 import {
   ALL_AMENITIES,
@@ -130,6 +131,13 @@ export function CourtForm({
 
   const setCoordinates = (key: keyof CourtFormValues['coordinates'], value: number) =>
     onChange({ ...values, coordinates: { ...values.coordinates, [key]: value } });
+
+  const selectLocation = (lat: number, lng: number, place?: OsmCandidate) => {
+    const next: CourtFormValues = { ...values, coordinates: { lat: Number(lat.toFixed(6)), lng: Number(lng.toFixed(6)) } };
+    if (place?.name && !values.name.trim()) next.name = place.name;
+    if (place?.sportType && (SPORT_TYPES as string[]).includes(place.sportType)) next.sportType = place.sportType as CourtFormValues['sportType'];
+    onChange(next);
+  };
 
   const setDay = (day: string, patch: Partial<DayHours>) =>
     onChange({
@@ -331,7 +339,8 @@ export function CourtForm({
         </div>
 
         <div className="form-field">
-          <span className="form-label">Coordinates (Optional)</span>
+          <span className="form-label">Location on the Map</span>
+          <LocationPicker value={values.coordinates} onSelect={selectLocation} disabled={saving} />
           <div className="form-grid">
             <div className="form-field">
               <label htmlFor="court-lat" className="form-label">Latitude</label>
@@ -358,7 +367,7 @@ export function CourtForm({
               />
             </div>
           </div>
-          <p className="form-hint">Leave as 0, 0 to Auto-Detect From the Address.</p>
+          <p className="form-hint">These fill in when you use the map. Leave as 0, 0 if you do not know the location yet.</p>
         </div>
       </Section>
 

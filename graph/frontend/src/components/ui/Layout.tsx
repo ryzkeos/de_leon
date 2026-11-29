@@ -64,6 +64,15 @@ export function Layout() {
                   Explore Courts
                 </Link>
               </li>
+              <li>
+                <Link
+                  to="/finder"
+                  className={`nav-link ${isActive('/finder') ? 'active' : ''}`}
+                  aria-current={isActive('/finder') ? 'page' : undefined}
+                >
+                  Map Finder
+                </Link>
+              </li>
               <li className="nav-dropdown">
                 <Disclosure
                   triggerClassName="nav-link dropdown-trigger"

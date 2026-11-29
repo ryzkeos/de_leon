@@ -1,6 +1,6 @@
 {
   "name": "court_finder_backend",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -13,6 +13,8 @@
     "seed:reset": "tsx src/seed/seed.ts --reset",
     "seed:system": "tsx src/seed/system.ts",
     "seed:admin": "tsx src/seed/admin.ts",
+    "seed:osm": "tsx src/seed/osm.ts",
+    "seed:osm:clear": "tsx src/seed/osm.ts --clear",
     "seed:mock": "tsx src/seed/mock.ts",
     "seed:mock:clear": "tsx src/seed/mock.ts --clear"
   },

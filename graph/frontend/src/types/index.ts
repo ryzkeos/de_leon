@@ -223,3 +223,88 @@ export interface ApiError {
   message: string;
   details?: Record<string, unknown>;
 }
+// Map and directions
+export type TravelMode = 'walk' | 'drive';
+
+export interface RouteStep {
+  instruction: string;
+  maneuver: string;
+  distanceM: number;
+  durationS: number;
+  name: string;
+  lat: number;
+  lng: number;
+}
+
+export interface RoutePoint {
+  lat: number;
+  lng: number;
+  snapLat: number;
+  snapLng: number;
+  offsetM: number;
+}
+
+export interface RoadRoute {
+  mode: TravelMode;
+  optimize: 'distance' | 'time';
+  distanceM: number;
+  durationS: number;
+  roadDistanceM: number;
+  straightM: number;
+  start: RoutePoint;
+  end: RoutePoint & { name: string };
+  geometry: [number, number][];
+  steps: RouteStep[];
+}
+
+export interface NearbyCourt {
+  id: string;
+  name: string;
+  sportType: SportType;
+  courtType: CourtType;
+  hourlyRate: number;
+  currency: string;
+  address: Address;
+  coordinates: Coordinates;
+  images: string[];
+  isVerified: boolean;
+  averageRating?: number;
+  reviewCount?: number;
+  distanceM: number;
+  durationS: number;
+  straightM: number;
+}
+
+export interface NearbyCourtsResponse {
+  mode: TravelMode;
+  origin: RoutePoint;
+  data: NearbyCourt[];
+  considered: number;
+  unreachable: number;
+}
+
+export interface OsmStatus {
+  ready: boolean;
+  nodes: number;
+  segments: number;
+  places: number;
+  bbox: { south: number; west: number; north: number; east: number } | null;
+  files: { file: string; importedAt: string }[];
+  pendingFiles: string[];
+  folderFiles: string[];
+}
+
+export interface OsmSnapResponse {
+  covered: boolean;
+  snap?: { lat: number; lng: number; distanceM: number; streetName: string };
+}
+
+export interface OsmCandidate {
+  osmType: string;
+  osmId: number;
+  name: string | null;
+  sportType: string | null;
+  lat: number;
+  lng: number;
+  listed: boolean;
+}
