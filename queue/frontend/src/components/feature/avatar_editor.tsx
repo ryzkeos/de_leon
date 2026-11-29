@@ -1,20 +1,20 @@
 import { useRef, useState } from "react";
 import { Button } from "@/components/common/button";
 import { ConfirmDialog } from "@/components/common/confirm_dialog";
+import { IconButton } from "@/components/common/icon_button";
 import { Modal } from "@/components/common/modal";
-import { Row } from "@/components/common/row";
 import { use_toast } from "@/components/common/toast";
 import { Avatar } from "@/components/feature/avatar";
-import { api_request, api_put } from "@/services/api_service";
+import { api_put, api_request } from "@/services/api_service";
 import { error_message } from "@/shared/utils/form_utils";
 import { AVATAR_MAX_FILE_BYTES, AVATAR_TYPES, square_resize } from "@/shared/utils/image_utils";
 
-interface AvatarUploaderProps {
+interface AvatarEditorProps {
   user: { id: number; first_name: string; last_name: string; avatar_version: number };
   on_changed: () => void;
 }
 
-export function AvatarUploader({ user, on_changed }: AvatarUploaderProps) {
+export function AvatarEditor({ user, on_changed }: AvatarEditorProps) {
   const toast = use_toast();
   const input = useRef<HTMLInputElement>(null);
   const [preview, set_preview] = useState<string | null>(null);
@@ -70,13 +70,15 @@ export function AvatarUploader({ user, on_changed }: AvatarUploaderProps) {
   }
 
   return (
-    <div className="avatar_block">
-      <Avatar user={user} size="8rem" />
+    <div className="avatar_editor">
+      <div className="avatar_frame">
+        <Avatar user={user} size="7rem" />
+        <span className="avatar_edit_button">
+          <IconButton icon="edit" label={user.avatar_version > 0 ? "Change Photo" : "Add Photo"} onClick={() => input.current?.click()} />
+        </span>
+      </div>
       <input ref={input} type="file" accept="image/jpeg,image/png,image/webp" onChange={(event) => void on_pick(event)} tabIndex={-1} aria-hidden="true" />
-      <Row justify="between">
-        <Button onClick={() => input.current?.click()}>{user.avatar_version > 0 ? "Change Photo" : "Add Photo"}</Button>
-        {user.avatar_version > 0 ? <Button variant="danger" onClick={() => set_remove_open(true)}>Remove</Button> : null}
-      </Row>
+      {user.avatar_version > 0 ? <Button variant="text" onClick={() => set_remove_open(true)}>Remove Photo</Button> : null}
       <Modal
         open={Boolean(preview)}
         title="Your New Photo"

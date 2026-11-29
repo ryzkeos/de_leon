@@ -25,6 +25,7 @@ export interface Profile {
   emergency_contact_name: string | null;
   emergency_contact_phone: string | null;
   avatar_version: number;
+  created_at: string;
   profile_complete: boolean;
 }
 

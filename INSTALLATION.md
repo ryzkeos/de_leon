@@ -50,12 +50,16 @@ npm install
 cp .env.example .env
 ```
 
-Set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `queue/backend/.env`, then:
+Create the admin account, then start the backend:
 
 ```bash
 npm run seed
 npm run dev
 ```
+
+The seed creates the admin John Ruenz with the email `admin@local.com` and the password `admin777`. Change them with `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `queue/backend/.env`.
+
+To present the system with mockup data, run `npm run seed:info`. It adds four events, three staff accounts, forty participants, tickets and a live queue. The staff account is `staff1@sample.local` and the participant account is `p01@sample.local`, both with the password `Sample1234`. Run `npm run seed:reset` to wipe the whole database, then `npm run seed` to create the admin again.
 
 In a second terminal:
 
@@ -68,7 +72,7 @@ npm run dev
 
 - Backend: http://localhost:4010
 - Frontend: http://localhost:6010
-- The admin is created by the seed from the values in `.env`.
+- The admin is created by `npm run seed`.
 - The database is `backend/data/queue.sqlite`.
 
 ## Sports Information System (stack)
