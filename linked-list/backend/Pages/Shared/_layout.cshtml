@@ -4,22 +4,22 @@
     var page_title = ViewData["Title"] as string ?? "Student Task Tracker";
     var path = Context.Request.Path.Value ?? "/";
 
-    var nav = new List<(string Href, string Label, string Icon)>
+    var nav = new List<(string Group, string Href, string Label, string Icon)>
     {
-        ("/", "Dashboard", "home"),
-        ("/tasks", "Tasks", "tasks"),
-        ("/subjects", "Subjects", "book"),
-        ("/schedule", "Schedule", "clock"),
-        ("/events", "Events", "calendar")
+        ("Main", "/", "Dashboard", "home"),
+        ("Main", "/tasks", "Tasks", "tasks"),
+        ("Main", "/subjects", "Subjects", "book"),
+        ("Main", "/schedule", "Schedule", "clock"),
+        ("Main", "/events", "Events", "calendar")
     };
-    if (User.IsStaff()) nav.Add(("/teacher/assign", "Assign", "send"));
+    if (User.IsStaff()) nav.Add(("Teaching", "/teacher/assign", "Assign Task", "send"));
     if (User.IsAdmin())
     {
-        nav.Add(("/admin/users", "Users", "users"));
-        nav.Add(("/admin/programs", "Programs", "layers"));
-        nav.Add(("/admin/sections", "Sections", "layers"));
-        nav.Add(("/admin/terms", "Terms", "calendar"));
-        nav.Add(("/admin/activity", "Activity", "activity"));
+        nav.Add(("Admin", "/admin/users", "Users", "users"));
+        nav.Add(("Admin", "/admin/programs", "Programs", "layers"));
+        nav.Add(("Admin", "/admin/sections", "Sections", "layers"));
+        nav.Add(("Admin", "/admin/terms", "Terms", "calendar"));
+        nav.Add(("Admin", "/admin/activity", "Activity", "activity"));
     }
 
     bool Active(string href) => href == "/" ? path == "/" : path.StartsWith(href, StringComparison.OrdinalIgnoreCase);
@@ -52,10 +52,15 @@
         @if (signed_in)
         {
             <header class="app_header">
-                <a class="brand" href="/" aria-label="Student Task Tracker home">
-                    <ui-icon name="layers"></ui-icon>
-                    <span class="brand_name">Student Task Tracker</span>
-                </a>
+                <div class="header_left">
+                    <button type="button" class="btn btn_ghost btn_icon side_toggle" id="side_toggle" aria-label="Open Menu" aria-expanded="false" aria-controls="side_nav">
+                        <ui-icon name="menu"></ui-icon>
+                    </button>
+                    <a class="brand" href="/" aria-label="Student Task Tracker home">
+                        <ui-icon name="layers"></ui-icon>
+                        <span class="brand_name">Student Task Tracker</span>
+                    </a>
+                </div>
                 <div class="header_tools">
                     <button type="button" class="btn btn_ghost btn_icon" data-theme-toggle aria-label="Switch Theme" title="Switch Theme">
                         <span class="theme_sun"><ui-icon name="sun"></ui-icon></span>
@@ -63,7 +68,16 @@
                     </button>
                     <div class="profile_menu">
                         <button type="button" class="profile_trigger" id="profile_trigger" aria-haspopup="menu" aria-expanded="false" aria-controls="profile_list" aria-label="@User.DisplayName() account menu">
-                            <span class="avatar">@User.Initials()</span>
+                            <span class="avatar">
+                                @if (!string.IsNullOrEmpty(User.Avatar()))
+                                {
+                                    <img src="/media/avatars/@User.Avatar()" alt="" />
+                                }
+                                else
+                                {
+                                    @User.Initials()
+                                }
+                            </span>
                             <span class="profile_name">@User.DisplayName()</span>
                             <ui-icon name="chevron_down"></ui-icon>
                         </button>
@@ -77,19 +91,40 @@
                     </div>
                 </div>
             </header>
-            <nav class="main_nav row row_evenly" aria-label="Main">
-                @foreach (var item in nav)
-                {
-                    <a class="nav_link" href="@item.Href" aria-current="@(Active(item.Href) ? "page" : null)">
-                        <ui-icon name="@item.Icon"></ui-icon>
-                        <span>@item.Label</span>
-                    </a>
-                }
-            </nav>
-        }
-        <main id="main" class="app_main@(signed_in ? "" : " app_main_auth")">
+            <div class="app_body">
+                <aside id="side_nav" class="side_nav">
+                    <nav aria-label="Main">
+                        @foreach (var group in nav.GroupBy(n => n.Group))
+                        {
+                            <div class="nav_group">
+                                <p class="nav_heading">@group.Key</p>
+                                <ul class="plain_list">
+                                    @foreach (var item in group)
+                                    {
+                                        <li>
+                                            <a class="nav_link" href="@item.Href" aria-current="@(Active(item.Href) ? "page" : null)">
+                                                <ui-icon name="@item.Icon"></ui-icon>
+                                                <span>@item.Label</span>
+                                            </a>
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+                    </nav>
+                </aside>
+                <div id="side_scrim" class="side_scrim" hidden></div>
+        <main id="main" class="app_main">
             @RenderBody()
         </main>
+            </div>
+        }
+        else
+        {
+        <main id="main" class="app_main app_main_auth">
+            @RenderBody()
+        </main>
+        }
     </div>
 
     <div id="modal_root">
