@@ -5,6 +5,10 @@ dist/
 .env.local
 *.tsbuildinfo
 queue/backend/data/
+graph/backend/data/
+graph/backend/uploads/
+graph/frontend/vite.config.js
+graph/frontend/vite.config.d.ts
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
