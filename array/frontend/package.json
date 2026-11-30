@@ -1,6 +1,6 @@
 {
   "name": "parking_system_frontend",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "scripts": {
     "dev": "node --env-file-if-exists=.env scripts/run_next.mjs dev",
