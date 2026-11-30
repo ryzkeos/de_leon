@@ -3,7 +3,7 @@ import { db } from "../../infrastructure/database/database_client.js";
 import type { BoothRow, SessionUser } from "../../shared/types/rows.js";
 import { log_activity } from "../../shared/utils/activity_log.js";
 import { get_booth } from "../../shared/utils/lookups.js";
-import { assert_booth_access, distribute_unassigned } from "../queue/queue_service.js";
+import { assert_booth_access } from "../queue/queue_service.js";
 
 export function sync_booths(event_id: number, count: number): void {
   const existing = db.prepare("SELECT * FROM booths WHERE event_id = ? ORDER BY number").all(event_id) as BoothRow[];
@@ -19,7 +19,6 @@ export function sync_booths(event_id: number, count: number): void {
     if (used) throw conflict(`Booth ${booth.number} has queue history. Close it instead of removing it.`);
     db.prepare("DELETE FROM booths WHERE id = ?").run(booth.id);
   }
-  distribute_unassigned(event_id);
 }
 
 export function list_booths(event_id: number) {
@@ -27,9 +26,8 @@ export function list_booths(event_id: number) {
     .prepare(
       `SELECT b.id, b.event_id, b.number, b.name, b.status, b.staff_user_id,
               u.first_name AS staff_first_name, u.last_name AS staff_last_name,
-              (SELECT COUNT(*) FROM queue_entries q WHERE q.booth_id = b.id AND q.status = 'waiting') AS waiting_count,
-              (SELECT t.number FROM queue_entries q JOIN tickets t ON t.id = q.ticket_id
-                 WHERE q.booth_id = b.id AND q.status = 'serving') AS serving_ticket_number
+              (SELECT COUNT(*) FROM queue_entries q WHERE q.booth_id = b.id AND q.status = 'claimed') AS served_count,
+              (SELECT q.queue_number FROM queue_entries q WHERE q.booth_id = b.id AND q.status = 'serving') AS serving_queue_number
        FROM booths b LEFT JOIN users u ON u.id = b.staff_user_id
        WHERE b.event_id = ? ORDER BY b.number`,
     )
@@ -64,12 +62,8 @@ export function set_booth_status(booth_id: number, status: "open" | "closed", us
     if (status === "closed") {
       const serving = db.prepare("SELECT id FROM queue_entries WHERE booth_id = ? AND status = 'serving'").get(booth_id);
       if (serving) throw conflict("Finish the current ticket before closing this booth.");
-      db.prepare("UPDATE booths SET status = 'closed' WHERE id = ?").run(booth_id);
-      db.prepare("UPDATE queue_entries SET booth_id = NULL WHERE booth_id = ? AND status = 'waiting'").run(booth_id);
-    } else {
-      db.prepare("UPDATE booths SET status = 'open' WHERE id = ?").run(booth_id);
     }
-    distribute_unassigned(booth.event_id);
+    db.prepare("UPDATE booths SET status = ? WHERE id = ?").run(status, booth_id);
     log_activity({
       event_id: booth.event_id,
       actor_user_id: user.id,

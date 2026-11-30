@@ -3,6 +3,7 @@ import { useMemo, useState } from "react";
 import { RoleGuard } from "@/components/auth/role_guard";
 import { Button } from "@/components/common/button";
 import { DataBoundary } from "@/components/common/data_boundary";
+import { Row } from "@/components/common/row";
 import { PageHead } from "@/components/common/page_head";
 import { StatCard } from "@/components/common/stat_card";
 import { StatusTag } from "@/components/common/status_tag";
@@ -41,18 +42,18 @@ function Dashboard() {
     <>
       <PageHead title="Dashboard" subtitle="Tap a free slot to issue a ticket. Tap an occupied slot to take payment." actions={<Button icon="refresh" onClick={refresh}>Refresh</Button>} />
       <DataBoundary status={board.status} error={board.error} onRetry={board.reload} is_empty={!board.data?.levels.length} empty_title="No Levels Yet" empty_body="Ask a manager to add levels, areas and slots." skeleton_lines={5}>
-        <div className="stat_grid">
+        <Row justify="around" wrap fill className="stat_grid">
           <StatCard label="Total Slots" value={format_number(totals.total)} />
           <StatCard label="Available" value={format_number(totals.available)} tone="success" />
           <StatCard label="Occupied" value={format_number(totals.occupied)} tone="info" />
           <StatCard label="Not Accessible" value={format_number(totals.inaccessible)} tone="warning" />
           {is_manager && <StatCard label="Income Today" value={format_money(income.data?.total_cents)} tone="success" />}
-        </div>
-        <div className="legend" aria-label="Slot Status Legend">
+        </Row>
+        <Row justify="center" wrap aria-label="Slot Status Legend">
           <StatusTag status="available" />
           <StatusTag status="occupied" />
           <StatusTag status="inaccessible" />
-        </div>
+        </Row>
         <SlotBoard levels={board.data?.levels ?? []} onPick={(slot, area, level) => set_pick({ slot, area, level })} />
       </DataBoundary>
       {pick?.slot.status === "available" && <SlotEntranceDialog {...pick} onClose={close} onChanged={refresh} />}

@@ -2,7 +2,10 @@ import { useState } from "react";
 import { Button } from "@/components/common/button";
 import { CheckboxField } from "@/components/common/checkbox_field";
 import { Modal } from "@/components/common/modal";
+import { DateField } from "@/components/common/date_field";
+import { DateTimeField } from "@/components/common/date_time_field";
 import { TextField } from "@/components/common/text_field";
+import { TimeField } from "@/components/common/time_field";
 import { use_toast } from "@/components/common/toast";
 import { api_patch, api_post } from "@/services/api_service";
 import { apply_api_error } from "@/shared/utils/form_utils";
@@ -86,11 +89,11 @@ export function EventForm({ open, initial, onClose, onSaved }: EventFormProps) {
         <TextField label="Category" value={values.category} onChange={set("category")} error={errors.category} />
         <TextField className="field_wide" label="Title" value={values.title} onChange={set("title")} error={errors.title} />
         <TextField className="field_wide" label="Venue" value={values.venue} onChange={set("venue")} error={errors.venue} />
-        <TextField label="Event Date" type="date" value={values.event_date} onChange={set("event_date")} error={errors.event_date} />
-        <TextField label="Start Time" type="time" value={values.start_time} onChange={set("start_time")} error={errors.start_time} />
-        <TextField label="End Time" type="time" value={values.end_time} onChange={set("end_time")} error={errors.end_time} />
-        <TextField label="Registration Opens" type="datetime-local" value={values.registration_opens_at} onChange={set("registration_opens_at")} error={errors.registration_opens_at} />
-        <TextField label="Registration Closes" type="datetime-local" value={values.registration_closes_at} onChange={set("registration_closes_at")} error={errors.registration_closes_at} />
+        <DateField label="Event Date" min_year={new Date().getFullYear() - 1} max_year={new Date().getFullYear() + 10} clearable={false} value={values.event_date} onChange={set("event_date")} error={errors.event_date} />
+        <TimeField label="Start Time" value={values.start_time} onChange={set("start_time")} error={errors.start_time} />
+        <TimeField label="End Time" value={values.end_time} onChange={set("end_time")} error={errors.end_time} />
+        <DateTimeField label="Registration Opens" value={values.registration_opens_at} onChange={set("registration_opens_at")} error={errors.registration_opens_at} />
+        <DateTimeField label="Registration Closes" value={values.registration_closes_at} onChange={set("registration_closes_at")} error={errors.registration_closes_at} />
         <TextField label="Max Tickets" type="number" inputMode="numeric" value={values.max_tickets} onChange={set("max_tickets")} error={errors.max_tickets} />
         <TextField label="Booths For This Event" type="number" inputMode="numeric" value={values.booth_count} onChange={set("booth_count")} error={errors.booth_count} />
         <TextField label="Claim Window (Minutes)" type="number" inputMode="numeric" value={values.claim_window_minutes} onChange={set("claim_window_minutes")} error={errors.claim_window_minutes} />

@@ -3,6 +3,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { format_text } from "@/shared/utils/format_text";
 import { IconButton } from "./icon_button";
+import { Row } from "./row";
 
 let open_dialogs = 0;
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -30,6 +31,7 @@ export function Modal({ open, title, onClose, children, footer }: ModalProps) {
     node?.querySelector<HTMLElement>("input, select, textarea")?.focus() ?? node?.querySelector<HTMLElement>(FOCUSABLE)?.focus();
     const on_key = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        if (event.defaultPrevented) return;
         event.stopPropagation();
         close_ref.current();
         return;
@@ -60,7 +62,7 @@ export function Modal({ open, title, onClose, children, footer }: ModalProps) {
           <IconButton icon="close" label="Close" onClick={onClose} />
         </div>
         <div className="modal_body">{children}</div>
-        {footer && <div className="modal_footer">{footer}</div>}
+        {footer && <div className="modal_footer"><Row justify="between" fill>{footer}</Row></div>}
       </div>
     </div>,
     document.body,

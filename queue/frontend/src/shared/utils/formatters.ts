@@ -64,3 +64,7 @@ export function full_name(first: string | null | undefined, last: string | null 
 export function initials(first: string | null | undefined, last: string | null | undefined): string {
   return `${(first ?? "").charAt(0)}${(last ?? "").charAt(0)}`.toUpperCase() || "?";
 }
+
+export function format_queue_number(value: number | null | undefined): string {
+  return typeof value === "number" ? `Q-${String(value).padStart(3, "0")}` : "None";
+}

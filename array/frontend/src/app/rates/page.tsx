@@ -6,6 +6,7 @@ import { CheckboxField } from "@/components/common/checkbox_field";
 import { DataBoundary } from "@/components/common/data_boundary";
 import { IconButton } from "@/components/common/icon_button";
 import { Modal } from "@/components/common/modal";
+import { ResponsiveLabel } from "@/components/common/responsive_label";
 import { PageHead } from "@/components/common/page_head";
 import { StatusTag } from "@/components/common/status_tag";
 import { TableWrapper } from "@/components/common/table_wrapper";
@@ -60,7 +61,7 @@ function RateForm({ editing, on_close, on_saved }: { editing: VehicleType | null
     }
   };
   return (
-    <Modal open title={editing ? `Edit ${editing.name}` : "Add Vehicle Type"} onClose={on_close} footer={<><Button onClick={on_close} grow>Cancel</Button><Button variant="primary" loading={busy} onClick={save} grow>Save Rate</Button></>}>
+    <Modal open title={editing ? `Edit ${editing.name}` : "Add Vehicle Type"} onClose={on_close} footer={<><Button onClick={on_close}>Cancel</Button><Button variant="primary" loading={busy} onClick={save}>Save Rate</Button></>}>
       <div className="form_row">
         {!editing && <TextField label="Code" value={draft.code} onChange={(v) => set("code")(v.toLowerCase())} error={errors.code} maxLength={20} />}
         <TextField label="Name" value={draft.name} onChange={set("name")} error={errors.name} maxLength={40} />
@@ -89,7 +90,7 @@ function Rates() {
   const [adding, set_adding] = useState(false);
   return (
     <>
-      <PageHead title="Rates" subtitle="Fees for each vehicle type." actions={<Button variant="primary" icon="plus" onClick={() => set_adding(true)}>Add Vehicle Type</Button>} />
+      <PageHead title="Rates" subtitle="Fees for each vehicle type." actions={<Button variant="primary" icon="plus" onClick={() => set_adding(true)}><ResponsiveLabel long="Add Vehicle Type" short="Add Type" /></Button>} />
       <DataBoundary status={types.status} error={types.error} onRetry={types.reload} is_empty={!types.data?.length} empty_title="No Vehicle Types" empty_body="Add a vehicle type to set its rates.">
         <TableWrapper label="Rates">
           <table className="data_table">

@@ -1,6 +1,6 @@
 {
   "name": "queue_backend",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,9 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "seed": "tsx scripts/seed_database.ts"
+    "seed": "tsx scripts/seed_admin.ts",
+    "seed:reset": "tsx scripts/seed_reset.ts",
+    "seed:info": "tsx scripts/seed_info.ts"
   },
   "dependencies": {
     "@fastify/cookie": "^11.1.5",

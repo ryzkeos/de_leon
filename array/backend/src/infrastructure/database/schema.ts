@@ -99,6 +99,16 @@ CREATE INDEX IF NOT EXISTS idx_payments_level ON payments(level_id);
 CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_logs(created_at);
 `;
 
+const USER_EXTRA_COLUMNS = [
+  ["avatar", "BLOB"],
+  ["avatar_type", "TEXT"],
+  ["avatar_updated_at", "TEXT"],
+] as const;
+
 export function create_schema(): void {
   db.exec(SCHEMA_SQL);
+  const existing = new Set((db.prepare("PRAGMA table_info(users)").all() as { name: string }[]).map((column) => column.name));
+  for (const [name, type] of USER_EXTRA_COLUMNS) {
+    if (!existing.has(name)) db.exec(`ALTER TABLE users ADD COLUMN ${name} ${type}`);
+  }
 }

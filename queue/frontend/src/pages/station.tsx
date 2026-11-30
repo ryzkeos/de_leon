@@ -18,7 +18,7 @@ import { AppLayout } from "@/layouts/app_layout";
 import { api_get, api_post, query_string } from "@/services/api_service";
 import { use_async_data } from "@/shared/hooks/use_async_data";
 import { error_message } from "@/shared/utils/form_utils";
-import { full_name } from "@/shared/utils/formatters";
+import { format_queue_number, full_name } from "@/shared/utils/formatters";
 import { use_auth } from "@/state/auth_context";
 import type { Booth, EventItem, QueueRow, Ticket } from "@/types/models";
 
@@ -31,6 +31,7 @@ export default function StationPage() {
   const [search, set_search] = useState("");
   const [debounced, set_debounced] = useState("");
   const [status, set_status] = useState("");
+  const [queue_status, set_queue_status] = useState("");
   const [busy, set_busy] = useState(false);
   const [cancel_target, set_cancel_target] = useState<Ticket | null>(null);
   const [remove_target, set_remove_target] = useState<QueueRow | null>(null);
@@ -78,12 +79,14 @@ export default function StationPage() {
   const queue_rows = queue.data?.queue ?? [];
   const serving_by_booth = new Map(queue_rows.filter((row) => row.status === "serving" && row.booth_id).map((row) => [row.booth_id as number, row] as const));
   const booth_list = [...(booths.data?.booths ?? [])].sort((a, b) => Number(b.staff_user_id === user?.id) - Number(a.staff_user_id === user?.id) || a.number - b.number);
+  const waiting_rows = queue_rows.filter((row) => row.status === "waiting");
+  const visible_queue = queue_rows.filter((row) => !queue_status || row.status === queue_status);
   const can_act = (booth: Booth) => user?.role === "admin" || booth.staff_user_id === user?.id;
   const booth_by_id = new Map(booth_list.map((booth) => [booth.id, booth] as const));
 
   return (
     <AppLayout roles={["staff", "admin"]}>
-      <PageHead title="Station" subtitle="Check in, finish, and call tickets." />
+      <PageHead title="Queue Desk" subtitle="Check in, finish, and call the next number." />
       {events.status === "loading" ? <Skeleton rows={2} /> : null}
       {events.status === "error" ? <ErrorState message={events.error?.message ?? ""} onRetry={events.reload} /> : null}
       {events.status === "success" && usable.length === 0 ? <EmptyState icon="calendar" title="No Active Events" body="Events that are open, running, or finished appear here." /> : null}
@@ -95,16 +98,18 @@ export default function StationPage() {
           {selected && selected.status !== "running" ? <Banner kind="warning">{selected.status === "open" ? "This event has not started. Check in opens when it is running." : "This event is finished. You can still finish late tickets and serve the queue."}</Banner> : null}
 
           <div className="page_block">
-            <SectionHead title="Booths" note={booth_list.length} />
+            <SectionHead title="Booth Queues" note={booth_list.length} />
             {booths.status === "loading" ? <Skeleton rows={2} height="10rem" /> : null}
             {booths.status === "error" ? <ErrorState message={booths.error?.message ?? ""} onRetry={booths.reload} /> : null}
             {booths.status === "success" && booth_list.length === 0 ? <EmptyState icon="booth" title="No Booths" body="Ask an admin to give this event booths." /> : null}
             <div className="event_grid">
               {booth_list.map((booth) => (
-                <div key={booth.id} className="grid_cell">
+                <div key={booth.id} className="booth_cell">
                   <BoothCard
                     booth={booth}
                     serving={serving_by_booth.get(booth.id)}
+                    next_up={waiting_rows.slice(0, 3)}
+                    waiting_count={waiting_rows.length}
                     allowed={can_act(booth)}
                     busy={busy}
                     on_call={() => void run(() => api_post(`/booths/${booth.id}/call_next`), "Ticket called.")}
@@ -117,8 +122,9 @@ export default function StationPage() {
             </div>
           </div>
 
-          <div className="page_block">
-            <SectionHead title="Tickets" note={tickets.data ? `${tickets.data.total}` : undefined} />
+          <div className="table_row">
+          <div className="table_cell">
+            <SectionHead title="Find Ticket" note={tickets.data ? `${tickets.data.total}` : undefined} />
             <div className="filter_row">
               <TextField label="Search Ticket Or Name" type="search" value={search} onChange={set_search} />
               <SelectField label="Status" value={status} onChange={set_status} options={STATUS_OPTIONS} placeholder="All" />
@@ -149,7 +155,7 @@ export default function StationPage() {
                           <td>{ticket.number}</td>
                           <td title={name}>{name}</td>
                           <td data-align="center"><StatusTag value={ticket.status} /></td>
-                          <td data-align="center">{in_queue && ticket.queue ? `No. ${ticket.queue.queue_number}, Booth ${ticket.queue.booth_number ?? "Pending"}` : "None"}</td>
+                          <td data-align="center">{in_queue && ticket.queue ? `${format_queue_number(ticket.queue.queue_number)}${ticket.queue.booth_name ? `, ${ticket.queue.booth_name}` : ", In Line"}` : "None"}</td>
                           <td data-align="center">
                             <span className="table_actions">
                               {ticket.status === "registered" ? <IconButton icon="check" label="Check In" disabled={!running || busy} reason="The event is not running" onClick={() => void run(() => api_post(`/tickets/${ticket.id}/check_in`), "Ticket joined.")} /> : null}
@@ -167,17 +173,21 @@ export default function StationPage() {
             ) : null}
           </div>
 
-          <div className="page_block">
-            <SectionHead title="Queue" note={queue_rows.length} />
+          <div className="table_cell">
+            <SectionHead title="Live Queue" note={queue_rows.length} />
+            <div className="filter_row">
+              <SelectField label="Status" value={queue_status} onChange={set_queue_status} options={[{ value: "waiting", label: "Waiting" }, { value: "serving", label: "Serving" }]} placeholder="All" />
+            </div>
             {queue.status === "loading" ? <Skeleton rows={4} /> : null}
             {queue.status === "error" ? <ErrorState message={queue.error?.message ?? ""} onRetry={queue.reload} /> : null}
             {queue.status === "success" ? (
               <QueueTable
-                rows={queue_rows}
+                rows={visible_queue}
                 on_remove={set_remove_target}
-                can_remove={(row) => user?.role === "admin" || (row.booth_id !== null && booth_by_id.get(row.booth_id)?.staff_user_id === user?.id)}
+                can_remove={(row) => user?.role === "admin" || row.booth_id === null || booth_by_id.get(row.booth_id)?.staff_user_id === user?.id}
               />
             ) : null}
+          </div>
           </div>
         </>
       ) : null}

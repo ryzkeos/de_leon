@@ -8,7 +8,7 @@ export class ApiError extends Error {
 }
 
 interface Options {
-  method?: "GET" | "POST" | "PATCH" | "DELETE";
+  method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
   body?: unknown;
   signal?: AbortSignal;
 }
@@ -54,4 +54,8 @@ export function query_string(params: Record<string, string | number | null | und
   for (const [key, value] of Object.entries(params)) if (value !== undefined && value !== null && value !== "") search.set(key, String(value));
   const text = search.toString();
   return text ? `?${text}` : "";
+}
+
+export function avatar_src(version: string): string {
+  return `${API_BASE}/profile/avatar?v=${encodeURIComponent(version)}`;
 }

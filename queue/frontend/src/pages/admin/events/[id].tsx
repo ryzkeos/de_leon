@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Row } from "@/components/common/row";
 import { useRouter } from "next/router";
 import { useState } from "react";
 import { Banner } from "@/components/common/banner";
@@ -22,7 +23,7 @@ import { AppLayout } from "@/layouts/app_layout";
 import { api_get, api_patch, api_post } from "@/services/api_service";
 import { use_async_data } from "@/shared/hooks/use_async_data";
 import { apply_api_error, error_message, STATUS_LABELS } from "@/shared/utils/form_utils";
-import { format_date, format_date_time, format_number, format_time_of_day, full_name } from "@/shared/utils/formatters";
+import { format_date, format_date_time, format_number, format_queue_number, format_time_of_day, full_name } from "@/shared/utils/formatters";
 import { format_text } from "@/shared/utils/format_text";
 import type { ActivityRow, Booth, CountRow, EventItem, EventStatus, QueueRow } from "@/types/models";
 
@@ -165,12 +166,12 @@ export default function AdminEventPage() {
               <div><dt>{format_text("Registration Closes")}</dt><dd>{format_date_time(item.registration_closes_at)}</dd></div>
               <div><dt>{format_text("Waiver")}</dt><dd>{item.requires_waiver ? "Required" : "Not Required"}</dd></div>
             </dl>
-            <div className="button_row">
+            <Row>
               <Button icon="edit" disabled={item.status === "closed" || item.status === "cancelled"} title={item.status === "closed" || item.status === "cancelled" ? "Closed or cancelled events cannot be edited." : undefined} onClick={() => set_edit_open(true)}>Edit Event</Button>
               {NEXT_STATUS[item.status].map((next) => (
                 <Button key={next.status} variant={next.danger ? "danger" : "primary"} onClick={() => set_status_target(next)}>{next.label}</Button>
               ))}
-            </div>
+            </Row>
           </div>
 
           <div className="stat_grid">
@@ -181,7 +182,8 @@ export default function AdminEventPage() {
             <div className="stat_card"><span className="muted">{format_text("Expired")}</span><span className="stat_value">{count(summary.data?.queue, "expired")}</span></div>
           </div>
 
-          <div className="page_block">
+          <div className="table_row">
+          <div className="table_cell">
             <SectionHead title="Booths" note={booths.data?.booths.length} />
             {booths.status === "loading" ? <Skeleton rows={3} /> : null}
             {booths.status === "error" ? <ErrorState message={booths.error?.message ?? ""} onRetry={booths.reload} /> : null}
@@ -195,8 +197,8 @@ export default function AdminEventPage() {
                       <th>Name</th>
                       <th>Staff</th>
                       <th data-align="center">Status</th>
-                      <th data-align="center">Serving</th>
-                      <th data-align="center">Waiting</th>
+                      <th data-align="center">Now Serving</th>
+                      <th data-align="center">Served</th>
                       <th data-align="center">Actions</th>
                     </tr>
                   </thead>
@@ -207,12 +209,12 @@ export default function AdminEventPage() {
                         <td>{booth.name}</td>
                         <td>{booth.staff_user_id ? full_name(booth.staff_first_name, booth.staff_last_name) : "None"}</td>
                         <td data-align="center"><StatusTag value={booth.status} /></td>
-                        <td data-align="center">{booth.serving_ticket_number ?? "None"}</td>
-                        <td data-align="center" data-numeric>{booth.waiting_count}</td>
+                        <td data-align="center">{format_queue_number(booth.serving_queue_number)}</td>
+                        <td data-align="center" data-numeric>{booth.served_count}</td>
                         <td data-align="center">
                           <span className="table_actions">
                             <IconButton icon="edit" label="Edit Booth" onClick={() => set_booth_edit(booth)} />
-                            <IconButton icon={booth.status === "open" ? "x" : "check"} label={booth.status === "open" ? "Close Booth" : "Open Booth"} disabled={busy || Boolean(booth.serving_ticket_number && booth.status === "open")} reason="Finish the current ticket first" onClick={() => void toggle_booth(booth)} />
+                            <IconButton icon={booth.status === "open" ? "x" : "check"} label={booth.status === "open" ? "Close Booth" : "Open Booth"} disabled={busy || booth.serving_queue_number !== null && booth.status === "open"} reason="Finish the current ticket first" onClick={() => void toggle_booth(booth)} />
                           </span>
                         </td>
                       </tr>
@@ -223,11 +225,12 @@ export default function AdminEventPage() {
             ) : null}
           </div>
 
-          <div className="page_block">
-            <SectionHead title="Queue" note={queue.data?.queue.length} />
+          <div className="table_cell">
+            <SectionHead title="Live Queue" note={queue.data?.queue.length} />
             {queue.status === "loading" ? <Skeleton rows={3} /> : null}
             {queue.status === "error" ? <ErrorState message={queue.error?.message ?? ""} onRetry={queue.reload} /> : null}
             {queue.status === "success" ? <QueueTable rows={queue.data?.queue ?? []} on_remove={(row) => void remove_entry(row)} /> : null}
+          </div>
           </div>
 
           <div className="page_block">

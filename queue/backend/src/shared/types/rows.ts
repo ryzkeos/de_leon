@@ -7,6 +7,7 @@ export interface UserRow {
   email: string;
   phone: string | null;
   password_hash: string;
+  avatar_version: number;
   role: UserRole;
   active: number;
   created_at: string;
@@ -19,6 +20,7 @@ export interface SessionUser {
   last_name: string;
   email: string;
   role: UserRole;
+  avatar_version: number;
 }
 
 export interface EventRow {

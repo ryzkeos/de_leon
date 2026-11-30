@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { conflict, invalid } from "../../core/errors/application_error.js";
 import { db } from "../../infrastructure/database/database_client.js";
-import { BOOTH_HOLDING_EVENT_STATUSES, EVENT_TRANSITIONS, type EventStatus } from "../../shared/constants/domain.js";
+import { EVENT_TRANSITIONS, type EventStatus } from "../../shared/constants/domain.js";
 import type { EventRow } from "../../shared/types/rows.js";
 import { log_activity } from "../../shared/utils/activity_log.js";
 import { get_event } from "../../shared/utils/lookups.js";
@@ -40,7 +40,7 @@ export const event_schema = z
     registration_opens_at: optional_datetime,
     registration_closes_at: optional_datetime,
     max_tickets: z.coerce.number({ error: "Max tickets is required." }).int("Use a whole number.").min(1, "Use at least 1.").max(100000, "Use 100000 or less."),
-    booth_count: z.coerce.number({ error: "Booth count is required." }).int("Use a whole number.").min(0, "Use 0 or more.").max(200, "Use 200 or less."),
+    booth_count: z.coerce.number({ error: "Booth count is required." }).int("Use a whole number.").min(0, "Use 0 or more.").max(100, "Use 100 or less."),
     claim_window_minutes: z.coerce.number({ error: "Claim window is required." }).int("Use a whole number.").min(1, "Use at least 1.").max(1440, "Use 1440 or less."),
     requires_waiver: z.coerce.boolean().default(false),
     waiver_text: optional_text("Waiver text", 4000),
@@ -62,29 +62,6 @@ export const event_schema = z
   });
 
 export type EventInput = z.output<typeof event_schema>;
-
-export function get_total_booths(): number {
-  const row = db.prepare("SELECT value FROM settings WHERE key = 'total_booths'").get() as { value: string };
-  return Number(row.value);
-}
-
-export function allocated_booths(exclude_event_id = 0): number {
-  const marks = BOOTH_HOLDING_EVENT_STATUSES.map(() => "?").join(",");
-  const row = db
-    .prepare(`SELECT COALESCE(SUM(booth_count), 0) AS total FROM events WHERE id != ? AND status IN (${marks})`)
-    .get(exclude_event_id, ...BOOTH_HOLDING_EVENT_STATUSES) as { total: number };
-  return row.total;
-}
-
-function assert_booth_capacity(count: number, exclude_event_id: number): void {
-  const total = get_total_booths();
-  const free = total - allocated_booths(exclude_event_id);
-  if (count > free) {
-    throw invalid("Some fields need attention.", {
-      booth_count: `Only ${Math.max(free, 0)} of ${total} booths are free.`,
-    });
-  }
-}
 
 function tickets_taken(event_id: number): number {
   const row = db
@@ -124,7 +101,6 @@ export function create_event(body: unknown, user_id: number) {
   const input = parse_input(event_schema, body);
   const taken_code = db.prepare("SELECT id FROM events WHERE code = ?").get(input.code);
   if (taken_code) throw invalid("Some fields need attention.", { code: "This code is already used." });
-  assert_booth_capacity(input.booth_count, 0);
   const now = now_iso();
   const run = db.transaction(() => {
     const result = db
@@ -168,7 +144,6 @@ export function update_event(id: number, body: unknown, user_id: number) {
   if (input.max_tickets < taken) {
     throw invalid("Some fields need attention.", { max_tickets: `${taken} tickets are already issued.` });
   }
-  assert_booth_capacity(input.booth_count, id);
   db.transaction(() => {
     db.prepare(
       `UPDATE events SET code = ?, title = ?, category = ?, description = ?, venue = ?, event_date = ?, start_time = ?,

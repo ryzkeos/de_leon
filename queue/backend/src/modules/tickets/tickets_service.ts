@@ -26,7 +26,8 @@ export function ticket_view(ticket: TicketRow) {
     const booth = entry.booth_id
       ? (db.prepare("SELECT number, name, status FROM booths WHERE id = ?").get(entry.booth_id) as { number: number; name: string; status: string } | undefined)
       : undefined;
-    const active = entry.status === "waiting" || entry.status === "serving";
+    const waiting = entry.status === "waiting";
+    const position = waiting ? queue_position(entry) : { ahead: 0, wait_minutes: 0 };
     queue = {
       entry_id: entry.id,
       status: entry.status,
@@ -37,7 +38,8 @@ export function ticket_view(ticket: TicketRow) {
       queued_at: entry.queued_at,
       called_at: entry.called_at,
       expires_at: entry.expires_at,
-      ahead: active && entry.status === "waiting" ? queue_position(entry).ahead : 0,
+      ahead: waiting ? position.ahead : 0,
+      wait_minutes: waiting ? position.wait_minutes : null,
     };
   }
   return { ...ticket, event, owner, queue };

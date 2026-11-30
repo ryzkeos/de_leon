@@ -6,30 +6,6 @@ import { log_activity } from "../../shared/utils/activity_log.js";
 import { get_booth, get_entry, get_event, get_ticket } from "../../shared/utils/lookups.js";
 import { add_minutes, now_iso } from "../../shared/utils/time_utils.js";
 
-export function pick_booth(event_id: number): number | null {
-  const row = db
-    .prepare(
-      `SELECT b.id FROM booths b
-       WHERE b.event_id = ? AND b.status = 'open'
-       ORDER BY (SELECT COUNT(*) FROM queue_entries q WHERE q.booth_id = b.id AND q.status IN ('waiting','serving')) ASC,
-                b.number ASC
-       LIMIT 1`,
-    )
-    .get(event_id) as { id: number } | undefined;
-  return row?.id ?? null;
-}
-
-export function distribute_unassigned(event_id: number): void {
-  const rows = db
-    .prepare("SELECT id FROM queue_entries WHERE event_id = ? AND booth_id IS NULL AND status = 'waiting' ORDER BY queue_number")
-    .all(event_id) as { id: number }[];
-  for (const row of rows) {
-    const booth_id = pick_booth(event_id);
-    if (booth_id === null) return;
-    db.prepare("UPDATE queue_entries SET booth_id = ? WHERE id = ?").run(booth_id, row.id);
-  }
-}
-
 export function enqueue_ticket(ticket: TicketRow, actor_id: number | null): EntryRow {
   const event = get_event(ticket.event_id);
   const run = db.transaction(() => {
@@ -45,7 +21,7 @@ export function enqueue_ticket(ticket: TicketRow, actor_id: number | null): Entr
       .run(
         ticket.event_id,
         ticket.id,
-        pick_booth(ticket.event_id),
+        null,
         next.value,
         queued_at,
         add_minutes(queued_at, event.claim_window_minutes),
@@ -91,17 +67,27 @@ export function assert_booth_access(user: SessionUser, booth: BoothRow): void {
   throw forbidden("This booth is not assigned to you.");
 }
 
-export function queue_position(entry: EntryRow): { ahead: number } {
-  const serving = entry.booth_id
-    ? (db.prepare("SELECT COUNT(*) AS c FROM queue_entries WHERE booth_id = ? AND status = 'serving' AND id != ?").get(entry.booth_id, entry.id) as { c: number }).c
-    : 0;
-  const waiting = db
+export function average_service_minutes(event_id: number): number {
+  const row = db
     .prepare(
-      `SELECT COUNT(*) AS c FROM queue_entries
-       WHERE event_id = ? AND status = 'waiting' AND queue_number < ? AND ((booth_id IS ?) )`,
+      `SELECT AVG((julianday(completed_at) - julianday(called_at)) * 1440) AS minutes FROM (
+         SELECT completed_at, called_at FROM queue_entries
+         WHERE event_id = ? AND status = 'claimed' AND called_at IS NOT NULL AND completed_at IS NOT NULL
+         ORDER BY id DESC LIMIT 20)`,
     )
-    .get(entry.event_id, entry.queue_number, entry.booth_id) as { c: number };
-  return { ahead: waiting.c + serving };
+    .get(event_id) as { minutes: number | null };
+  if (row.minutes === null || row.minutes < 0.5) return 3;
+  return Math.min(row.minutes, 30);
+}
+
+export function queue_position(entry: EntryRow): { ahead: number; wait_minutes: number } {
+  const waiting = db
+    .prepare("SELECT COUNT(*) AS c FROM queue_entries WHERE event_id = ? AND status = 'waiting' AND queue_number < ?")
+    .get(entry.event_id, entry.queue_number) as { c: number };
+  const open_booths = (db.prepare("SELECT COUNT(*) AS c FROM booths WHERE event_id = ? AND status = 'open'").get(entry.event_id) as { c: number }).c;
+  const lanes = Math.max(open_booths, 1);
+  const minutes = Math.ceil(((waiting.c + 1) * average_service_minutes(entry.event_id)) / lanes);
+  return { ahead: waiting.c, wait_minutes: Math.max(minutes, 1) };
 }
 
 export function entry_detail(entry_id: number) {
@@ -151,10 +137,10 @@ export function call_next(booth_id: number, user: SessionUser) {
     const serving = db.prepare("SELECT id FROM queue_entries WHERE booth_id = ? AND status = 'serving'").get(booth_id);
     if (serving) throw conflict("Finish the current ticket first.");
     const next = db
-      .prepare("SELECT * FROM queue_entries WHERE booth_id = ? AND status = 'waiting' ORDER BY queue_number LIMIT 1")
-      .get(booth_id) as EntryRow | undefined;
-    if (!next) throw conflict("No tickets are waiting at this booth.");
-    db.prepare("UPDATE queue_entries SET status = 'serving', called_at = ? WHERE id = ?").run(now_iso(), next.id);
+      .prepare("SELECT * FROM queue_entries WHERE event_id = ? AND status = 'waiting' ORDER BY queue_number LIMIT 1")
+      .get(booth.event_id) as EntryRow | undefined;
+    if (!next) throw conflict("Nobody is waiting in line.");
+    db.prepare("UPDATE queue_entries SET booth_id = ?, status = 'serving', called_at = ? WHERE id = ?").run(booth_id, now_iso(), next.id);
     log_activity({
       event_id: next.event_id,
       ticket_id: next.ticket_id,
@@ -175,7 +161,6 @@ function load_entry_for_action(entry_id: number, user: SessionUser): { entry: En
     assert_booth_access(user, booth);
     return { entry, booth };
   }
-  if (user.role !== "admin") throw forbidden("Only an admin can change tickets without a booth.");
   return { entry, booth: null };
 }
 
@@ -213,6 +198,17 @@ export function requeue_ticket(ticket_id: number, user: SessionUser) {
     .prepare("SELECT id FROM queue_entries WHERE ticket_id = ? AND status IN ('waiting','serving')")
     .get(ticket_id);
   if (active) throw conflict("This ticket is already in the queue.");
-  const entry = enqueue_ticket(ticket, user.id);
-  return entry_detail(entry.id);
+  const previous = db
+    .prepare("SELECT * FROM queue_entries WHERE ticket_id = ? AND status IN ('skipped','removed') ORDER BY id DESC LIMIT 1")
+    .get(ticket_id) as EntryRow | undefined;
+  if (!previous) return entry_detail(enqueue_ticket(ticket, user.id).id);
+  const event = get_event(ticket.event_id);
+  db.transaction(() => {
+    db.prepare("UPDATE queue_entries SET status = 'waiting', booth_id = NULL, called_at = NULL, completed_at = NULL, expires_at = ? WHERE id = ?").run(
+      add_minutes(now_iso(), event.claim_window_minutes),
+      previous.id,
+    );
+    log_activity({ event_id: ticket.event_id, ticket_id, actor_user_id: user.id, action: "ticket_requeued", detail: `queue number ${previous.queue_number}` });
+  })();
+  return entry_detail(previous.id);
 }

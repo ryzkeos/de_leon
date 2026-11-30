@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { Avatar } from "@/components/common/avatar";
 import { Icon } from "@/components/common/icon";
 import { use_auth } from "@/state/auth_context";
 import { format_text } from "@/shared/utils/format_text";
@@ -20,7 +21,6 @@ export function ProfileMenu() {
   }, [open]);
 
   if (!user) return null;
-  const initials = user.full_name.split(/\s+/).map((part) => part[0]).slice(0, 2).join("").toUpperCase();
 
   const on_key = (event: React.KeyboardEvent) => {
     const items = [...(root_ref.current?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
@@ -35,7 +35,7 @@ export function ProfileMenu() {
   return (
     <div className="profile_menu" ref={root_ref} onKeyDown={on_key}>
       <button ref={trigger_ref} type="button" className="profile_trigger" aria-haspopup="menu" aria-expanded={open} aria-label={`${user.full_name} Menu`} onClick={() => set_open((v) => !v)}>
-        <span className="avatar" aria-hidden="true">{initials}</span>
+        <Avatar name={user.full_name} version={user.avatar_version} />
         <span className="profile_name">{user.full_name}</span>
         <Icon name="chevron_down" size={16} />
       </button>

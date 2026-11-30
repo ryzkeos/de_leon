@@ -1,9 +1,11 @@
 "use client";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import { LoginVisual } from "@/components/auth/login_visual";
 import { Banner } from "@/components/common/banner";
 import { Button } from "@/components/common/button";
-import { Icon } from "@/components/common/icon";
+import { Logo } from "@/components/common/logo";
+import { Row } from "@/components/common/row";
 import { TextField } from "@/components/common/text_field";
 import { ThemeToggle } from "@/components/navigation/theme_toggle";
 import { APP_NAME } from "@/config/app_config";
@@ -25,7 +27,7 @@ export default function LoginPage() {
     event.preventDefault();
     if (busy) return;
     const next: Record<string, string> = {};
-    if (!username.trim()) next.username = "Enter Your Username";
+    if (!username.trim()) next.username = "Enter Your Username Or Email";
     if (!password) next.password = "Enter Your Password";
     set_errors(next);
     set_message("");
@@ -43,21 +45,25 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="auth_page">
-      <div className="auth_theme"><ThemeToggle /></div>
-      <form className="card auth_card" onSubmit={submit} noValidate>
-        <div style={{ display: "grid", justifyItems: "center", gap: "0.5rem" }}>
-          <span className="state_badge"><Icon name="car" size={32} /></span>
-          <h1>{APP_NAME}</h1>
-          <p className="muted">Log in to manage entrance, exit and payments.</p>
-        </div>
-        {message && <Banner kind="error">{message}</Banner>}
-        <div>
-          <TextField label="Username" value={username} onChange={set_username} error={errors.username} autoComplete="username" autoCapitalize="none" />
-          <TextField label="Password" type="password" value={password} onChange={set_password} error={errors.password} autoComplete="current-password" />
-        </div>
-        <Button type="submit" variant="primary" loading={busy} grow>Log In</Button>
-      </form>
+    <div className="login_layout">
+      <LoginVisual />
+      <main className="login_panel">
+        <div className="auth_theme"><ThemeToggle /></div>
+        <form className="login_card" onSubmit={submit} noValidate>
+          <div className="login_card_head">
+            <Logo size={48} className="login_mobile_mark" />
+            <h1>Welcome Back</h1>
+            <p className="muted">Log in to {APP_NAME} to manage slots, tickets and payments.</p>
+          </div>
+          {message && <Banner kind="error">{message}</Banner>}
+          <div>
+            <TextField label="Username Or Email" value={username} onChange={set_username} error={errors.username} autoComplete="username" autoCapitalize="none" />
+            <TextField label="Password" type="password" value={password} onChange={set_password} error={errors.password} autoComplete="current-password" />
+          </div>
+          <Row justify="between" fill><Button type="submit" variant="primary" icon="log_in" loading={busy}>Log In</Button></Row>
+          <p className="muted login_help">Forgot your password? Ask an administrator to reset it.</p>
+        </form>
+      </main>
     </div>
   );
 }

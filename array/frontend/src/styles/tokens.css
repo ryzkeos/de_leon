@@ -5,7 +5,9 @@
   --control_height: 2.75rem; --touch_target: 2.75rem;
   --font_body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --font_size_caption: 0.8125rem; --font_size_body: 0.9375rem; --font_size_section: 1.125rem; --font_size_title: 1.5rem;
-  --z_header: 40; --z_menu: 50; --z_modal: 60; --z_toast: 70;
+  --z_header: 40; --z_menu: 50; --z_modal: 60; --z_popover: 65; --z_toast: 70;
+  --popover_min: 17rem; --day_max: 2.5rem; --card_basis: 22rem; --stat_basis: 11rem; --stat_basis_small: 9.5rem;
+  --table_min: 14rem; --table_max: 30rem; --avatar_sm: 2rem; --avatar_lg: 7rem; --avatar_xl: 10rem; --login_card: 28rem; --crop_size: 18rem;
   --bg: #f4f5f7; --surface: #ffffff; --surface_alt: #eceef2; --field_bg: #ffffff;
   --text: #15171c; --text_muted: #545b69; --border: #cfd4dd;
   --accent: #0b5fff; --accent_text: #ffffff;

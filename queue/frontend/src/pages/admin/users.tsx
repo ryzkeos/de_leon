@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Row } from "@/components/common/row";
 import { Button } from "@/components/common/button";
 import { EmptyState } from "@/components/common/empty_state";
 import { ErrorState } from "@/components/common/error_state";
@@ -43,6 +44,8 @@ export default function AdminUsersPage() {
     [debounced, role, offset],
   );
   const total = users.data?.total ?? 0;
+  const pages = Math.max(Math.ceil(total / PAGE_SIZE), 1);
+  const page = Math.min(Math.floor(offset / PAGE_SIZE) + 1, pages);
 
   return (
     <AppLayout roles={["admin"]}>
@@ -87,10 +90,11 @@ export default function AdminUsersPage() {
               </tbody>
             </table>
           </TableWrapper>
-          <div className="button_row">
+          <Row justify="between">
             <Button disabled={offset === 0} onClick={() => set_offset(Math.max(offset - PAGE_SIZE, 0))}>Previous</Button>
+            <span className="pager_label muted" aria-live="polite">{page} / {pages}</span>
             <Button disabled={offset + PAGE_SIZE >= total} onClick={() => set_offset(offset + PAGE_SIZE)}>Next</Button>
-          </div>
+          </Row>
         </>
       ) : null}
       {form ? (

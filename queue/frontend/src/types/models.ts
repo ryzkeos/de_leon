@@ -9,6 +9,7 @@ export interface SessionUser {
   last_name: string;
   email: string;
   role: UserRole;
+  avatar_version: number;
 }
 
 export interface Profile {
@@ -23,6 +24,8 @@ export interface Profile {
   address: string | null;
   emergency_contact_name: string | null;
   emergency_contact_phone: string | null;
+  avatar_version: number;
+  created_at: string;
   profile_complete: boolean;
 }
 
@@ -60,6 +63,7 @@ export interface QueueInfo {
   called_at: string | null;
   expires_at: string;
   ahead: number;
+  wait_minutes: number | null;
 }
 
 export interface Ticket {
@@ -90,8 +94,8 @@ export interface Booth {
   staff_user_id: number | null;
   staff_first_name: string | null;
   staff_last_name: string | null;
-  waiting_count: number;
-  serving_ticket_number: string | null;
+  served_count: number;
+  serving_queue_number: number | null;
 }
 
 export interface QueueRow {
@@ -131,20 +135,13 @@ export interface ActivityRow {
   actor_last_name: string | null;
 }
 
-export interface SettingsInfo {
-  total_booths: number;
-  allocated_booths: number;
-  free_booths: number;
-}
-
 export interface BoardBooth {
   id: number;
   number: number;
   name: string;
   status: "open" | "closed";
-  now_serving: string | null;
-  waiting_count: number;
-  next_up: string[];
+  now_serving: number | null;
+  served_count: number;
 }
 
 export interface CountRow {

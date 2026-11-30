@@ -6,6 +6,9 @@ CREATE TABLE IF NOT EXISTS users (
   email TEXT NOT NULL UNIQUE,
   phone TEXT,
   password_hash TEXT NOT NULL,
+  avatar_data BLOB,
+  avatar_type TEXT,
+  avatar_version INTEGER NOT NULL DEFAULT 0,
   role TEXT NOT NULL CHECK (role IN ('admin','staff','participant')),
   active INTEGER NOT NULL DEFAULT 1,
   created_at TEXT NOT NULL,
@@ -27,11 +30,6 @@ CREATE TABLE IF NOT EXISTS sessions (
   user_id INTEGER NOT NULL REFERENCES users(id),
   expires_at TEXT NOT NULL,
   created_at TEXT NOT NULL
-);
-
-CREATE TABLE IF NOT EXISTS settings (
-  key TEXT PRIMARY KEY,
-  value TEXT NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS events (
