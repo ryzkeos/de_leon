@@ -2,6 +2,8 @@ import { useState, useRef } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../state/auth';
 import { useToast } from '../state/toast';
+import { BrandMark } from '../components/ui/BrandMark';
+import { TextField } from '../components/ui/TextField';
 
 export function LoginPage() {
   const navigate = useNavigate();
@@ -57,13 +59,7 @@ export function LoginPage() {
         <div className="auth-card">
           <div className="auth-header">
             <Link to="/" className="auth-brand">
-              <svg width="38" height="38" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <rect width="32" height="32" rx="6" fill="currentColor" />
-                <rect x="6" y="6" width="20" height="20" rx="3" stroke="white" strokeWidth="2" />
-                <path d="M10 16 L14 12 L18 16 L22 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                <circle cx="16" cy="22" r="3" fill="currentColor" />
-                <path d="M16 25 L16 27" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
+              <BrandMark size={38} />
               <span className="brand-text">
                 <strong>Court</strong>Finder
               </span>
@@ -73,51 +69,31 @@ export function LoginPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="auth-form" noValidate>
-            <div className="form-field">
-              <label htmlFor="email" className="form-label">Email</label>
-              <input
-                ref={emailRef}
-                type="email"
-                id="email"
-                name="email"
-                className={`input ${errors.email ? 'input-error' : ''}`}
-                value={email}
-                onChange={e => setEmail(e.target.value)}
-                placeholder="you@example.com"
-                autoComplete="email"
-                disabled={loading}
-                aria-invalid={!!errors.email}
-                aria-describedby={errors.email ? 'email-error' : undefined}
-              />
-              {errors.email && (
-                <p id="email-error" className="form-error" role="alert">
-                  {errors.email}
-                </p>
-              )}
-            </div>
+            <TextField
+              ref={emailRef}
+              type="email"
+              id="email"
+              name="email"
+              label="Email"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              autoComplete="email"
+              disabled={loading}
+              error={errors.email}
+            />
 
-            <div className="form-field">
-              <label htmlFor="password" className="form-label">Password</label>
-              <input
-                ref={passwordRef}
-                type="password"
-                id="password"
-                name="password"
-                className={`input ${errors.password ? 'input-error' : ''}`}
-                value={password}
-                onChange={e => setPassword(e.target.value)}
-                placeholder="••••••••"
-                autoComplete="current-password"
-                disabled={loading}
-                aria-invalid={!!errors.password}
-                aria-describedby={errors.password ? 'password-error' : undefined}
-              />
-              {errors.password && (
-                <p id="password-error" className="form-error" role="alert">
-                  {errors.password}
-                </p>
-              )}
-            </div>
+            <TextField
+              ref={passwordRef}
+              type="password"
+              id="password"
+              name="password"
+              label="Password"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              autoComplete="current-password"
+              disabled={loading}
+              error={errors.password}
+            />
 
             <button type="submit" className="btn btn-primary btn-block btn-lg" disabled={loading}>
               {loading ? 'Signing In...' : 'Sign In'}

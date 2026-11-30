@@ -2,6 +2,7 @@ import { Outlet, Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../state/auth';
 import { useTheme } from '../../state/theme';
 import { Disclosure } from './Disclosure';
+import { BrandMark } from './BrandMark';
 
 type UserMenuItem =
   | { type?: 'link'; path: string; label: string; icon: string }
@@ -41,13 +42,7 @@ export function Layout() {
       <header className="header">
         <div className="container header-inner">
           <Link to="/" className="brand" aria-label="Court Finder Home">
-            <svg width="34" height="34" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <rect width="32" height="32" rx="6" fill="currentColor" />
-              <rect x="6" y="6" width="20" height="20" rx="3" stroke="white" strokeWidth="2" />
-              <path d="M10 16 L14 12 L18 16 L22 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-              <circle cx="16" cy="22" r="3" fill="currentColor" />
-              <path d="M16 25 L16 27" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            </svg>
+            <BrandMark size={34} />
             <span className="brand-text">
               <strong>Court</strong>Finder
             </span>
@@ -209,13 +204,7 @@ export function Layout() {
           <div className="footer-grid">
             <div>
               <Link to="/" className="brand">
-                <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                  <rect width="32" height="32" rx="6" fill="currentColor" />
-                  <rect x="6" y="6" width="20" height="20" rx="3" stroke="white" strokeWidth="2" />
-                  <path d="M10 16 L14 12 L18 16 L22 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                  <circle cx="16" cy="22" r="3" fill="currentColor" />
-                  <path d="M16 25 L16 27" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                </svg>
+                <BrandMark size={30} />
                 <span className="brand-text">
                   <strong>Court</strong>Finder
                 </span>

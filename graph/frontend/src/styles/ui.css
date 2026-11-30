@@ -2411,7 +2411,7 @@ button.rating-star:hover {
 .auth-form {
   display: flex;
   flex-direction: column;
-  gap: var(--space_4);
+  gap: var(--space_2);
 }
 
 .auth-footer {
@@ -3410,4 +3410,143 @@ button.rating-star:hover {
   .price-inputs {
     grid-template-columns: 1fr;
   }
+}
+
+/* --------------------------------------------------------------------------
+   Brand mark and floating label field
+   -------------------------------------------------------------------------- */
+
+.brand-mark { display: block; flex: none; }
+.brand-mark-bg { fill: currentColor; }
+.brand-mark-frame { fill: none; stroke: var(--accent_text); stroke-width: 2; }
+.brand-mark-line { fill: none; stroke: var(--accent_text); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.brand-mark-dot { fill: var(--accent_text); }
+
+.float-field {
+  --label_bg: var(--surface);
+  min-width: 0;
+}
+
+.float-field-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.float-field-input {
+  width: 100%;
+  min-height: var(--control_height);
+  padding: 0 var(--space_4);
+  font-family: inherit;
+  font-size: var(--text_md);
+  color: var(--text);
+  background: var(--surface);
+  border: var(--border_width) solid var(--control_border);
+  border-radius: var(--radius_md);
+  outline: none;
+  transition: border-color var(--motion_fast) var(--ease_standard),
+              box-shadow var(--motion_fast) var(--ease_standard);
+}
+
+.float-field-input-action {
+  padding-right: calc(var(--touch_target) + var(--space_1));
+}
+
+.float-field-input:hover:not(:disabled):not(:focus) {
+  border-color: var(--border_strong);
+}
+
+.float-field-input:focus {
+  border-color: var(--focus);
+  box-shadow: 0 0 0 1px var(--focus);
+}
+
+.float-field-input:disabled {
+  background: var(--surface_sunken);
+  color: var(--text_muted);
+  cursor: not-allowed;
+}
+
+.float-field-input:-webkit-autofill,
+.float-field-input:-webkit-autofill:hover,
+.float-field-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text);
+  box-shadow: 0 0 0 100rem var(--surface) inset;
+  caret-color: var(--text);
+}
+
+.float-field-label {
+  position: absolute;
+  left: var(--space_3);
+  top: 50%;
+  max-width: calc(100% - var(--space_6));
+  padding: 0 var(--space_2);
+  overflow: hidden;
+  color: var(--text_muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: top var(--motion_fast) var(--ease_standard),
+              font-size var(--motion_fast) var(--ease_standard),
+              color var(--motion_fast) var(--ease_standard);
+}
+
+.float-field-input:focus ~ .float-field-label,
+.float-field-input:not(:placeholder-shown) ~ .float-field-label,
+.float-field-input:-webkit-autofill ~ .float-field-label,
+.float-field-floated .float-field-label {
+  top: 0;
+  font-size: var(--text_xs);
+  color: var(--text);
+  background: var(--label_bg);
+}
+
+.float-field-input:focus ~ .float-field-label {
+  color: var(--focus);
+}
+
+.float-field-invalid .float-field-input {
+  border-color: var(--error);
+}
+
+.float-field-invalid .float-field-input:focus {
+  box-shadow: 0 0 0 1px var(--error);
+}
+
+.float-field-invalid .float-field-label {
+  color: var(--error);
+}
+
+.float-field-action {
+  position: absolute;
+  right: var(--space_1);
+  display: grid;
+  place-items: center;
+  width: var(--touch_target);
+  height: var(--touch_target);
+  color: var(--text_muted);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius_md);
+  cursor: pointer;
+}
+
+.float-field-action:hover:not(:disabled) {
+  color: var(--text);
+  background: var(--surface_sunken);
+}
+
+.float-field-message {
+  min-height: var(--field_message_height);
+  margin: 0;
+  padding-top: var(--space_1);
+  font-size: var(--text_xs);
+  line-height: 1rem;
+  color: var(--text_muted);
+}
+
+.float-field-message-error {
+  color: var(--error);
+  font-weight: var(--font_weight_medium);
 }

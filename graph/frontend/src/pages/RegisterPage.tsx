@@ -4,6 +4,8 @@ import { useAuth } from '../state/auth';
 import { useToast } from '../state/toast';
 import type { SportType } from '../types';
 import { SPORT_TYPES, sportLabel, todayISO } from '../lib/format';
+import { BrandMark } from '../components/ui/BrandMark';
+import { TextField } from '../components/ui/TextField';
 
 export function RegisterPage() {
   const navigate = useNavigate();
@@ -121,13 +123,7 @@ export function RegisterPage() {
         <div className="auth-card">
           <div className="auth-header">
             <Link to="/" className="auth-brand">
-              <svg width="38" height="38" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <rect width="32" height="32" rx="6" fill="currentColor" />
-                <rect x="6" y="6" width="20" height="20" rx="3" stroke="white" strokeWidth="2" />
-                <path d="M10 16 L14 12 L18 16 L22 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-                <circle cx="16" cy="22" r="3" fill="currentColor" />
-                <path d="M16 25 L16 27" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-              </svg>
+              <BrandMark size={38} />
               <span className="brand-text">
                 <strong>Court</strong>Finder
               </span>
@@ -137,137 +133,82 @@ export function RegisterPage() {
           </div>
 
           <form onSubmit={handleSubmit} className="auth-form" noValidate>
-            <div className="form-field">
-              <label htmlFor="name" className="form-label">Full Name</label>
-              <input
-                ref={nameRef}
-                type="text"
-                id="name"
-                name="name"
-                className={`input ${errors.name ? 'input-error' : ''}`}
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="John Doe"
-                autoComplete="name"
-                disabled={loading}
-                aria-invalid={!!errors.name}
-                aria-describedby={errors.name ? 'name-error' : undefined}
-              />
-              {errors.name && (
-                <p id="name-error" className="form-error" role="alert">
-                  {errors.name}
-                </p>
-              )}
-            </div>
+            <TextField
+              ref={nameRef}
+              type="text"
+              id="name"
+              name="name"
+              label="Full Name"
+              value={formData.name}
+              onChange={handleChange}
+              autoComplete="name"
+              disabled={loading}
+              error={errors.name}
+            />
 
-            <div className="form-field">
-              <label htmlFor="email" className="form-label">Email</label>
-              <input
-                ref={emailRef}
-                type="email"
-                id="email"
-                name="email"
-                className={`input ${errors.email ? 'input-error' : ''}`}
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="you@example.com"
-                autoComplete="email"
-                disabled={loading}
-                aria-invalid={!!errors.email}
-                aria-describedby={errors.email ? 'email-error' : undefined}
-              />
-              {errors.email && (
-                <p id="email-error" className="form-error" role="alert">
-                  {errors.email}
-                </p>
-              )}
-            </div>
+            <TextField
+              ref={emailRef}
+              type="email"
+              id="email"
+              name="email"
+              label="Email"
+              value={formData.email}
+              onChange={handleChange}
+              autoComplete="email"
+              disabled={loading}
+              error={errors.email}
+            />
 
-            <div className="form-field">
-              <label htmlFor="password" className="form-label">Password</label>
-              <input
-                ref={passwordRef}
-                type="password"
-                id="password"
-                name="password"
-                className={`input ${errors.password ? 'input-error' : ''}`}
-                value={formData.password}
-                onChange={handleChange}
-                placeholder="••••••••"
-                autoComplete="new-password"
-                disabled={loading}
-                aria-invalid={!!errors.password}
-                aria-describedby={`password-hint${errors.password ? ' password-error' : ''}`}
-              />
-              {errors.password && (
-                <p id="password-error" className="form-error" role="alert">
-                  {errors.password}
-                </p>
-              )}
-              <p className="form-hint" id="password-hint">
-                At Least 8 Characters With Uppercase, Lowercase, and a Number.
-              </p>
-            </div>
+            <TextField
+              ref={passwordRef}
+              type="password"
+              id="password"
+              name="password"
+              label="Password"
+              value={formData.password}
+              onChange={handleChange}
+              autoComplete="new-password"
+              disabled={loading}
+              error={errors.password}
+              hint="At Least 8 Characters With Uppercase, Lowercase, and a Number."
+            />
 
-            <div className="form-field">
-              <label htmlFor="confirmPassword" className="form-label">Confirm Password</label>
-              <input
-                ref={confirmRef}
-                type="password"
-                id="confirmPassword"
-                name="confirmPassword"
-                className={`input ${errors.confirmPassword ? 'input-error' : ''}`}
-                value={formData.confirmPassword}
-                onChange={handleChange}
-                placeholder="••••••••"
-                autoComplete="new-password"
-                disabled={loading}
-                aria-invalid={!!errors.confirmPassword}
-                aria-describedby={errors.confirmPassword ? 'confirm-error' : undefined}
-              />
-              {errors.confirmPassword && (
-                <p id="confirm-error" className="form-error" role="alert">
-                  {errors.confirmPassword}
-                </p>
-              )}
-            </div>
+            <TextField
+              ref={confirmRef}
+              type="password"
+              id="confirmPassword"
+              name="confirmPassword"
+              label="Confirm Password"
+              value={formData.confirmPassword}
+              onChange={handleChange}
+              autoComplete="new-password"
+              disabled={loading}
+              error={errors.confirmPassword}
+            />
 
-            <div className="form-field">
-              <label htmlFor="phone" className="form-label">Phone (Optional)</label>
-              <input
-                ref={phoneRef}
-                type="tel"
-                id="phone"
-                name="phone"
-                className={`input ${errors.phone ? 'input-error' : ''}`}
-                value={formData.phone}
-                onChange={handleChange}
-                placeholder="+1 (555) 000-0000"
-                autoComplete="tel"
-                disabled={loading}
-                aria-invalid={!!errors.phone}
-                aria-describedby={errors.phone ? 'phone-error' : undefined}
-              />
-              {errors.phone && (
-                <p id="phone-error" className="form-error" role="alert">
-                  {errors.phone}
-                </p>
-              )}
-            </div>
+            <TextField
+              ref={phoneRef}
+              type="tel"
+              id="phone"
+              name="phone"
+              label="Phone (Optional)"
+              value={formData.phone}
+              onChange={handleChange}
+              autoComplete="tel"
+              disabled={loading}
+              error={errors.phone}
+            />
 
-            <div className="form-field">
-              <label htmlFor="dateOfBirth" className="form-label">Date of Birth (Optional)</label>
-              <input
-                type="date"
-                id="dateOfBirth"
-                name="dateOfBirth"
-                className="input"
-                value={formData.dateOfBirth}
-                onChange={handleChange}
-                max={todayISO()}
-                disabled={loading}
-              />
-            </div>
+            <TextField
+              type="date"
+              id="dateOfBirth"
+              name="dateOfBirth"
+              label="Date of Birth (Optional)"
+              value={formData.dateOfBirth}
+              onChange={handleChange}
+              max={todayISO()}
+              disabled={loading}
+            />
 
             <fieldset className="form-field form-fieldset">
               <legend className="form-label form-legend">Favorite Sports</legend>
