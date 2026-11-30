@@ -88,12 +88,6 @@ function placePoint(place: RawPlace, nodes: Map<number, [number, number]>): [num
   return [points.reduce((sum, point) => sum + point[0], 0) / points.length, points.reduce((sum, point) => sum + point[1], 0) / points.length];
 }
 
-export function clearOsmData(): void {
-  db.transaction(() => {
-    db.exec('DELETE FROM osm_segments; DELETE FROM osm_nodes; DELETE FROM osm_places; DELETE FROM osm_sources;');
-  })();
-}
-
 /** Rebuilds the road network from every JSON file in the osm folder. */
 export function importOsmFolder(log: (message: string) => void = console.log): ImportSummary {
   const files = listOsmFiles();

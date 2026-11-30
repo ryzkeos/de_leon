@@ -187,7 +187,7 @@ export function FinderPage() {
 
           {status && !status.ready && (
             <p className="map-note map-note-info" role="status">
-              Map data has not been imported yet. An admin needs to put OSM JSON files in the osm folder and run npm run seed:osm.
+              Map data has not been imported yet. An admin needs to put OSM JSON files in the osm folder and run npm run seed:info.
             </p>
           )}
 

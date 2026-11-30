@@ -3,10 +3,10 @@
 Drop OpenStreetMap JSON files in this folder, then run:
 
 ```bash
-npm run seed:osm
+npm run seed:info
 ```
 
-The script reads every `.json` file here, builds the road network and saves it to the database. Run it again whenever you add or change a file. The backend picks up the new data on the next request, no restart needed.
+The script reads every `.json` file here, builds the road network and saves it to the database, together with the demo courts. Run it again whenever you add or change a file. Files that did not change are skipped. The backend picks up the new data on the next request, no restart needed.
 
 ## What to export
 
@@ -35,4 +35,4 @@ out body;
 - Walking uses roads and footpaths. Driving uses roads only and follows one-way streets and speed limits.
 - Roads marked `access=private` or `no` are skipped.
 - GitHub rejects files over 100 MB. For a large area, split it into several files or keep it out of git.
-- `npm run seed:osm:clear` removes the imported network.
+- `npm run seed:reset` removes the imported network along with everything else.

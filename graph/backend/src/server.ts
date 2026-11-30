@@ -15,6 +15,10 @@ import sportsRoutes from './routes/sports.js';
 import searchRoutes from './routes/search.js';
 import osmRoutes from './routes/osm.js';
 import { pendingOsmFiles } from './osm/importer.js';
+import { seedSystem } from './seed/system.js';
+
+// The sports catalog is reference data the app reads, so make sure it exists. Safe to repeat.
+seedSystem({ quiet: true });
 
 const app = express();
 
@@ -78,7 +82,7 @@ app.listen(config.port, () => {
   console.log(`🏟️ Court Finder API running on http://localhost:${config.port}`);
   console.log(`Environment: ${config.nodeEnv}`);
   const pending = pendingOsmFiles();
-  if (pending.length > 0) console.log(`New or changed map files in ${config.osmDir}: ${pending.join(', ')}. Run npm run seed:osm to import them.`);
+  if (pending.length > 0) console.log(`New or changed map files in ${config.osmDir}: ${pending.join(', ')}. Run npm run seed:info to import them.`);
 });
 
 export default app;
