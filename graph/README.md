@@ -40,7 +40,6 @@ court-finder/
 │   │   └── styles/           # Global styles (tokens, layout, UI)
 │   └── public/               # Static assets
 │
-├── osm/                       # Your OSM JSON files go here (see osm/README.md)
 │
 ├── backend/                   # Express + TypeScript
 │   ├── src/
@@ -52,6 +51,7 @@ court-finder/
 │   │   ├── seed/              # Database seeding
 │   │   ├── types/             # Shared TypeScript types
 │   │   └── config.ts          # Configuration
+│   ├── osm/                   # Your OSM JSON files go here (see osm/README.md)
 │   └── data/                  # SQLite database file
 │
 └── package.json              # Root package.json with workspace scripts
@@ -96,7 +96,7 @@ npm run migrate
 # Create the admin only (admin@local.com / admin777, shown as John Ruenz)
 npm run seed
 
-# Load everything for a demo: sports, demo courts, bookings, reviews and the map data in osm/
+# Load everything for a demo: sports, demo courts, bookings, reviews and the map data in backend/osm/
 npm run seed:info
 
 # Wipe the database, the map data and the uploaded images
@@ -106,7 +106,7 @@ npm run seed:reset
 Every script is safe to run again, nothing gets duplicated:
 
 - `seed` leaves an existing admin as it is, so a changed password is kept. Change the defaults with `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` and `SEED_ADMIN_NAME` in `backend/.env`.
-- `seed:info` also makes sure the admin exists, adds the demo owner (`owner@courtfinder.com`) and user (`user@courtfinder.com`, both with `password123`), and loads the demo courts only if they are not there yet. It imports the files in `osm/` only when they are new or changed, then moves demo courts that lie outside the map onto it, on real pitches from your data first. The demo address uses `SEED_CITY`, `SEED_STATE` and `SEED_COUNTRY` (default Valenzuela, Metro Manila, Philippines).
+- `seed:info` also makes sure the admin exists, adds the demo owner (`owner@courtfinder.com`) and user (`user@courtfinder.com`, both with `password123`), and loads the demo courts only if they are not there yet. It imports the files in `backend/osm/` only when they are new or changed, then moves demo courts that lie outside the map onto it, on real pitches from your data first. The demo address uses `SEED_CITY`, `SEED_STATE` and `SEED_COUNTRY` (default Valenzuela, Metro Manila, Philippines).
 - `seed:reset` needs the backend stopped. In production it needs `--force`.
 
 ### Building for Production
@@ -122,11 +122,11 @@ The Map Finder (`/finder`) shows courts on a real OpenStreetMap map, ranks them 
 
 ### How it works
 
-1. **Data.** You put OpenStreetMap JSON files in `osm/` and run `npm run seed:info`. The script reads every `.json` file there, turns roads and paths into a graph (intersections are nodes, road pieces are edges with a length, name, speed and one-way rules) and stores it in SQLite. Pitches and sports centres in the data are saved as suggestions for admins.
+1. **Data.** You put OpenStreetMap JSON files in `backend/osm/` and run `npm run seed:info`. The script reads every `.json` file there, turns roads and paths into a graph (intersections are nodes, road pieces are edges with a length, name, speed and one-way rules) and stores it in SQLite. Pitches and sports centres in the data are saved as suggestions for admins.
 2. **Routing.** The backend loads the graph into memory (typed arrays, one graph for walking and one for driving). Start and destination are snapped to the nearest road point, then A* with a straight-line heuristic finds the shortest path. The nearest-courts list runs one Dijkstra search from the user and settles every court in a single pass. Turn directions come from the change of bearing between road names.
 3. **Map.** The frontend uses Leaflet with OpenStreetMap tiles. Set `VITE_TILE_URL` in `frontend/.env` to use another tile server.
 
-The graph reloads by itself after you run `npm run seed:info` again, no restart needed. If a file in `osm/` is new or changed, the backend prints a reminder when it starts.
+The graph reloads by itself after you run `npm run seed:info` again, no restart needed. If a file in `backend/osm/` is new or changed, the backend prints a reminder when it starts.
 
 ### Admins and court owners: setting a court location
 
@@ -235,7 +235,7 @@ cp frontend/.env.example frontend/.env
 PORT=4023
 NODE_ENV=development
 DB_PATH=./data/court_finder.sqlite
-OSM_DIR=../osm
+OSM_DIR=osm
 SEED_ADMIN_EMAIL=admin@local.com
 SEED_ADMIN_PASSWORD=admin777
 SEED_ADMIN_NAME=John Ruenz

@@ -1,6 +1,9 @@
 import dotenv from 'dotenv';
 import * as path from 'path';
+import { fileURLToPath } from 'url';
 dotenv.config();
+
+const backendRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
 export const config = {
   port: parseInt(process.env.PORT || '4023', 10),
@@ -20,7 +23,7 @@ export const config = {
     state: process.env.SEED_STATE?.trim() || 'Metro Manila',
     country: process.env.SEED_COUNTRY?.trim() || 'Philippines',
   },
-  osmDir: path.resolve(process.cwd(), process.env.OSM_DIR || '../osm'),
+  osmDir: path.resolve(backendRoot, process.env.OSM_DIR || 'osm'),
   uploadDir: process.env.UPLOAD_DIR || './uploads',
   maxFileSize: parseInt(process.env.MAX_FILE_SIZE || '10485760', 10), // 10MB
   rateLimit: {
