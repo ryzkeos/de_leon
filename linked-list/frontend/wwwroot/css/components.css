@@ -363,6 +363,126 @@ textarea.ui_field_input:not(:placeholder-shown) ~ .ui_field_label,
 }
 
 .stat_error .stat_value { color: var(--error); }
+.stat_success .stat_value { color: var(--success); }
+
+.stat_card,
+.card_row > .card {
+  transition: border-color var(--duration) var(--ease_out);
+}
+
+.stat_card:hover,
+.card_row > .card:hover {
+  border-color: var(--border_strong);
+}
+
+.stat_icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  aspect-ratio: 1 / 1;
+  border-radius: var(--radius_small);
+  background: var(--accent_soft);
+  color: var(--accent);
+}
+
+.stat_icon .icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.stat_error .stat_icon {
+  background: var(--error_bg);
+  color: var(--error);
+}
+
+.stat_success .stat_icon {
+  background: var(--success_bg);
+  color: var(--success);
+}
+
+.hero_card {
+  --label_bg: var(--surface_raised);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space_6);
+  padding: var(--space_8) var(--space_6);
+  border: var(--border_width) solid var(--border);
+  border-radius: var(--radius_large);
+  background:
+    radial-gradient(34rem 16rem at 100% 0%, var(--glow), transparent 70%),
+    var(--surface_raised);
+}
+
+.hero_text {
+  display: flex;
+  flex: 1 1 20rem;
+  flex-direction: column;
+  gap: var(--space_3);
+  min-width: 0;
+  max-width: 34rem;
+}
+
+.hero_eyebrow {
+  color: var(--accent);
+  font-size: var(--text_caption);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hero_title {
+  font-size: clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero_sub {
+  color: var(--text_muted);
+  font-size: var(--text_section);
+}
+
+.hero_actions {
+  margin-top: var(--space_2);
+}
+
+.hero_ring {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-content: center;
+  width: 8rem;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) var(--value, 0%), var(--surface_hover) 0);
+  text-align: center;
+}
+
+.hero_ring::before {
+  content: "";
+  position: absolute;
+  inset: 0.625rem;
+  border-radius: 50%;
+  background: var(--surface_raised);
+}
+
+.hero_ring > * {
+  position: relative;
+}
+
+.hero_ring_value {
+  font-size: var(--text_title);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+}
+
+.hero_ring_label {
+  color: var(--text_muted);
+  font-size: var(--text_caption);
+}
 
 .progress {
   height: 0.5rem;
@@ -631,7 +751,7 @@ textarea.ui_field_input:not(:placeholder-shown) ~ .ui_field_label,
 }
 
 .line_item_link:hover {
-  text-decoration: underline;
+  color: var(--accent);
 }
 
 .day_card_title {
@@ -793,6 +913,15 @@ textarea.ui_field_input:not(:placeholder-shown) ~ .ui_field_label,
 
   .card {
     padding: var(--space_4);
+  }
+
+  .hero_card {
+    justify-content: center;
+    padding: var(--space_6) var(--space_4);
+  }
+
+  .hero_text {
+    max-width: none;
   }
 
   .page_head {

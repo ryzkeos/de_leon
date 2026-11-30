@@ -4,21 +4,46 @@
     ViewData["Title"] = "Log In";
 }
 
-<section class="auth_card" aria-labelledby="auth_title">
-    <div class="auth_head">
-        <ui-icon name="layers"></ui-icon>
-        <h1 class="auth_title" id="auth_title">Student Task Tracker</h1>
-        <p class="auth_sub">@TextFormat.Format("Welcome back. Log in to see your tasks.")</p>
-    </div>
+<div class="auth_shell">
+    <section class="auth_aside" aria-labelledby="aside_title">
+        <span class="auth_brand">
+            <ui-icon name="layers"></ui-icon>
+            <span>Student Task Tracker</span>
+        </span>
+        <h2 class="auth_aside_title" id="aside_title">@TextFormat.Format("Every school task, linked in one place.")</h2>
+        <p class="auth_aside_text">@TextFormat.Format("Break work into subtasks, follow your schedule and never miss a due date.")</p>
 
-    <form method="post">
-        <input type="hidden" asp-for="ReturnUrl" />
-        <ui-field asp-for="Input.Email" label="Email" type="email" autocomplete="username" required="true" />
-        <ui-field asp-for="Input.Password" label="Password" type="password" autocomplete="current-password" required="true" />
-        <ui-row justify="evenly">
-            <ui-button type="submit" variant="primary" icon="lock">Log In</ui-button>
-        </ui-row>
-    </form>
+        <div class="chain" aria-hidden="true">
+            <span class="chain_node"><ui-icon name="tasks"></ui-icon><span>Task</span></span>
+            <span class="chain_link"></span>
+            <span class="chain_node"><ui-icon name="activity"></ui-icon><span>Subtask</span></span>
+            <span class="chain_link"></span>
+            <span class="chain_node chain_node_done"><ui-icon name="check_circle"></ui-icon><span>Done</span></span>
+        </div>
 
-    <p class="auth_foot">New here? <a href="/account/register">Create Account</a></p>
-</section>
+        <ul class="auth_points plain_list">
+            <li><ui-icon name="book"></ui-icon><span>@TextFormat.Format("Subjects and teachers")</span></li>
+            <li><ui-icon name="clock"></ui-icon><span>@TextFormat.Format("Weekly class schedule")</span></li>
+            <li><ui-icon name="calendar"></ui-icon><span>@TextFormat.Format("Due dates and school events")</span></li>
+        </ul>
+    </section>
+
+    <section class="auth_card" aria-labelledby="auth_title">
+        <div class="auth_head">
+            <span class="auth_badge"><ui-icon name="layers"></ui-icon></span>
+            <h1 class="auth_title" id="auth_title">@TextFormat.Format("Welcome back")</h1>
+            <p class="auth_sub">@TextFormat.Format("Log in to see your tasks.")</p>
+        </div>
+
+        <form method="post">
+            <input type="hidden" asp-for="ReturnUrl" />
+            <ui-field asp-for="Input.Email" label="Email" type="email" autocomplete="username" required="true" />
+            <ui-field asp-for="Input.Password" label="Password" type="password" autocomplete="current-password" required="true" />
+            <ui-row justify="evenly">
+                <ui-button type="submit" variant="primary" icon="lock">Log In</ui-button>
+            </ui-row>
+        </form>
+
+        <p class="auth_foot">New here? <a href="/account/register">Create Account</a></p>
+    </section>
+</div>

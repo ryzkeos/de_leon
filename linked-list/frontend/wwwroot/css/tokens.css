@@ -18,7 +18,7 @@
   --info_row_height: 2.5rem;
   --image_size: calc(var(--info_row_height) * 3 + var(--space_2) * 2);
 
-  --font_body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font_body: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   --text_caption: 0.8125rem;
   --text_body: 0.9375rem;
   --text_section: 1.125rem;
@@ -47,6 +47,9 @@
   --accent: #f2b84b;
   --accent_hover: #f7c969;
   --accent_text: #16130d;
+  --accent_soft: rgb(242 184 75 / 0.14);
+  --glow: rgb(242 184 75 / 0.16);
+  --grid_dot: rgb(255 255 255 / 0.07);
   --focus: #8ab4ff;
   --success: #4cc38a;
   --success_bg: rgb(76 195 138 / 0.14);
@@ -74,6 +77,9 @@
   --accent: #8a5a00;
   --accent_hover: #704800;
   --accent_text: #ffffff;
+  --accent_soft: rgb(138 90 0 / 0.1);
+  --glow: rgb(138 90 0 / 0.12);
+  --grid_dot: rgb(23 23 26 / 0.09);
   --focus: #1a56db;
   --success: #17794d;
   --success_bg: #e0f3ea;

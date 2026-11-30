@@ -5,33 +5,37 @@
 }
 
 <div class="page_stack">
-    <ui-page-head title="Dashboard" subtitle="@Model.Greeting">
-        <ui-button href="/tasks/edit" variant="primary" icon="plus" short-label="Add">Add Task</ui-button>
-    </ui-page-head>
+    <section class="hero_card" aria-labelledby="hero_title">
+        <div class="hero_text">
+            <p class="hero_eyebrow">Dashboard</p>
+            <h1 class="hero_title" id="hero_title">@Model.Greeting</h1>
+            <p class="hero_sub">@TextFormat.Format($"{Model.Summary.DueToday} due today, {Model.Summary.Overdue} late and {Model.Summary.DueThisWeek} due in the next 7 days.")</p>
+            <ui-row justify="evenly" class="hero_actions">
+                <ui-button href="/tasks/edit" variant="primary" icon="plus" short-label="Add">Add Task</ui-button>
+                <ui-button href="/tasks" variant="secondary" icon="tasks" short-label="Tasks">View Tasks</ui-button>
+            </ui-row>
+        </div>
+        <div class="hero_ring" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@Model.Summary.CompletionPercent" aria-label="Completion" style="--value:@(Model.Summary.CompletionPercent)%">
+            <span class="hero_ring_value">@Model.Summary.CompletionPercent%</span>
+            <span class="hero_ring_label">Complete</span>
+        </div>
+    </section>
 
     <ui-row justify="evenly" wrap="true" class="stat_row">
-        <div class="stat_card"><span class="stat_label">Total Tasks</span><span class="stat_value">@Model.Summary.Total</span></div>
-        <div class="stat_card"><span class="stat_label">To Do</span><span class="stat_value">@Model.Summary.Todo</span></div>
-        <div class="stat_card"><span class="stat_label">In Progress</span><span class="stat_value">@Model.Summary.InProgress</span></div>
-        <div class="stat_card"><span class="stat_label">Done</span><span class="stat_value">@Model.Summary.Done</span></div>
-        <div class="stat_card stat_error"><span class="stat_label">Overdue</span><span class="stat_value">@Model.Summary.Overdue</span></div>
-        <div class="stat_card"><span class="stat_label">Due Today</span><span class="stat_value">@Model.Summary.DueToday</span></div>
+        <div class="stat_card"><span class="stat_icon"><ui-icon name="tasks"></ui-icon></span><span class="stat_label">Total Tasks</span><span class="stat_value">@Model.Summary.Total</span></div>
+        <div class="stat_card"><span class="stat_icon"><ui-icon name="circle"></ui-icon></span><span class="stat_label">To Do</span><span class="stat_value">@Model.Summary.Todo</span></div>
+        <div class="stat_card"><span class="stat_icon"><ui-icon name="activity"></ui-icon></span><span class="stat_label">In Progress</span><span class="stat_value">@Model.Summary.InProgress</span></div>
+        <div class="stat_card stat_success"><span class="stat_icon"><ui-icon name="check_circle"></ui-icon></span><span class="stat_label">Done</span><span class="stat_value">@Model.Summary.Done</span></div>
+        <div class="stat_card stat_error"><span class="stat_icon"><ui-icon name="alert"></ui-icon></span><span class="stat_label">Overdue</span><span class="stat_value">@Model.Summary.Overdue</span></div>
+        <div class="stat_card"><span class="stat_icon"><ui-icon name="flag"></ui-icon></span><span class="stat_label">Due Today</span><span class="stat_value">@Model.Summary.DueToday</span></div>
     </ui-row>
-
-    <section class="card" aria-label="Progress">
-        <ui-section-head title="Completion"><span>@Model.Summary.CompletionPercent%</span></ui-section-head>
-        <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="@Model.Summary.CompletionPercent" aria-label="Completion">
-            <span class="progress_bar" style="--value:@(Model.Summary.CompletionPercent)%"></span>
-        </div>
-        <p class="stat_label">@Model.Summary.DueThisWeek due in the next 7 days</p>
-    </section>
 
     @if (Model.StaffStats.Count > 0)
     {
         <ui-row justify="evenly" wrap="true" class="stat_row">
             @foreach (var stat in Model.StaffStats)
             {
-                <div class="stat_card"><span class="stat_label">@stat.Label</span><span class="stat_value">@stat.Value</span></div>
+                <div class="stat_card"><span class="stat_icon"><ui-icon name="users"></ui-icon></span><span class="stat_label">@stat.Label</span><span class="stat_value">@stat.Value</span></div>
             }
         </ui-row>
     }
