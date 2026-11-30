@@ -47,3 +47,7 @@ The shared pieces other systems can reuse are the tag helpers (`ui-button`, `ui-
 - Added profile photo upload with the new ui-image-field component.
 - Moved the navigation to a side bar that becomes a drawer on small screens.
 - Added the npm scripts seed, seed:reset and seed:info for the admin, a full wipe and the demo data.
+
+### v0.5 (2026-11-30)
+
+- Redesigned the login and sign up pages with a split layout, an animated task preview and a themed hero.
