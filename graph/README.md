@@ -259,6 +259,10 @@ API_TARGET=http://127.0.0.1:4023
 - ESLint + Prettier for frontend
 - Zod schemas for all API validation
 - CSS variables for all theming
+- Design tokens are snake_case (`--accent`, `--space_4`, `--surface_raised`) and live in `frontend/src/styles/tokens.css`
+- The theme is the `data-theme` attribute on `<html>`, dark by default, saved as `court-finder-theme`
+- No hard-coded colors outside `tokens.css`; map and image overlays use `--on_map`, `--map_shadow` and `--image_overlay`
+- Shared UI pieces: `TextField` (floating label, password reveal, hint and error slot) and `BrandMark`
 
 ### Component Patterns
 - Compound components for complex UI
