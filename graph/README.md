@@ -93,15 +93,21 @@ npm run dev:backend     # Backend on http://localhost:4023
 # Run migrations
 npm run migrate
 
-# Seed database with sample data
+# Create the admin only (admin@local.com / admin777, shown as John Ruenz)
 npm run seed
 
-# Reset and re-seed
-npm run seed:reset
+# Load everything for a demo: sports, demo courts, bookings, reviews and the map data in osm/
+npm run seed:info
 
-# Import map data from the osm folder (see "Map and Directions")
-npm run seed:osm
+# Wipe the database, the map data and the uploaded images
+npm run seed:reset
 ```
+
+Every script is safe to run again, nothing gets duplicated:
+
+- `seed` leaves an existing admin as it is, so a changed password is kept. Change the defaults with `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD` and `SEED_ADMIN_NAME` in `backend/.env`.
+- `seed:info` also makes sure the admin exists, adds the demo owner (`owner@courtfinder.com`) and user (`user@courtfinder.com`, both with `password123`), and loads the demo courts only if they are not there yet. It imports the files in `osm/` only when they are new or changed, then moves demo courts that lie outside the map onto it, on real pitches from your data first. The demo address uses `SEED_CITY`, `SEED_STATE` and `SEED_COUNTRY` (default Valenzuela, Metro Manila, Philippines).
+- `seed:reset` needs the backend stopped. In production it needs `--force`.
 
 ### Building for Production
 
@@ -116,11 +122,11 @@ The Map Finder (`/finder`) shows courts on a real OpenStreetMap map, ranks them 
 
 ### How it works
 
-1. **Data.** You put OpenStreetMap JSON files in `osm/` and run `npm run seed:osm`. The script reads every `.json` file there, turns roads and paths into a graph (intersections are nodes, road pieces are edges with a length, name, speed and one-way rules) and stores it in SQLite. Pitches and sports centres in the data are saved as suggestions for admins.
+1. **Data.** You put OpenStreetMap JSON files in `osm/` and run `npm run seed:info`. The script reads every `.json` file there, turns roads and paths into a graph (intersections are nodes, road pieces are edges with a length, name, speed and one-way rules) and stores it in SQLite. Pitches and sports centres in the data are saved as suggestions for admins.
 2. **Routing.** The backend loads the graph into memory (typed arrays, one graph for walking and one for driving). Start and destination are snapped to the nearest road point, then A* with a straight-line heuristic finds the shortest path. The nearest-courts list runs one Dijkstra search from the user and settles every court in a single pass. Turn directions come from the change of bearing between road names.
 3. **Map.** The frontend uses Leaflet with OpenStreetMap tiles. Set `VITE_TILE_URL` in `frontend/.env` to use another tile server.
 
-The graph reloads by itself after you run `npm run seed:osm` again, no restart needed. If a file in `osm/` is new or changed, the backend prints a reminder when it starts.
+The graph reloads by itself after you run `npm run seed:info` again, no restart needed. If a file in `osm/` is new or changed, the backend prints a reminder when it starts.
 
 ### Admins and court owners: setting a court location
 
@@ -230,6 +236,9 @@ PORT=4023
 NODE_ENV=development
 DB_PATH=./data/court_finder.sqlite
 OSM_DIR=../osm
+SEED_ADMIN_EMAIL=admin@local.com
+SEED_ADMIN_PASSWORD=admin777
+SEED_ADMIN_NAME=John Ruenz
 JWT_SECRET=change_me_to_a_random_string_of_at_least_32_chars
 JWT_EXPIRES_IN=7d
 CORS_ORIGIN=http://localhost:6023
