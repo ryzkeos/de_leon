@@ -65,7 +65,31 @@ export function seed_tree() {
   return db.prepare('SELECT COUNT(*) AS total FROM nodes').get().total;
 }
 
+/** Gives the admin a ready delegation to show. Only runs while the admin has no picks. */
+export function seed_demo_picks() {
+  const admin = find_user_by_email(config.seed_admin_email);
+  if (!admin) return null;
+  if (db.prepare('SELECT COUNT(*) AS total FROM picks WHERE user_id = ?').get(admin.id).total > 0) return null;
+
+  const sports = db.prepare("SELECT id FROM nodes WHERE kind = 'sport' ORDER BY id LIMIT 2").all();
+  const insert = db.prepare('INSERT OR IGNORE INTO picks (user_id, player_id, created_at) VALUES (?, ?, ?)');
+  let added = 0;
+  transaction(() => {
+    sports.forEach((sport, sport_index) => {
+      const division = db.prepare("SELECT id FROM nodes WHERE parent_id = ? AND kind = 'division' ORDER BY position LIMIT 1").get(sport.id);
+      if (!division) return;
+      const roles = db.prepare("SELECT id, slots FROM nodes WHERE parent_id = ? AND kind = 'role' ORDER BY position").all(division.id);
+      for (const role of roles) {
+        const wanted = sport_index === 0 ? role.slots ?? 1 : 1;
+        const players = db.prepare("SELECT id FROM nodes WHERE parent_id = ? AND kind = 'player' ORDER BY position LIMIT ?").all(role.id, wanted);
+        for (const player of players) added += Number(insert.run(admin.id, player.id, new Date().toISOString()).changes);
+      }
+    });
+  });
+  return added;
+}
+
+/** The admin only, enough to sign in. Used by the server on start. */
 export async function ensure_seed() {
   await seed_admin();
-  seed_tree();
 }
