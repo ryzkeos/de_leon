@@ -27,11 +27,25 @@ A query that gets both for a bounding box (south, west, north, east):
 out body;
 ```
 
+The same for a named city, so you do not have to frame it on the map:
+
+```
+[out:json][timeout:300];
+{{geocodeArea:Valenzuela, Metro Manila, Philippines}}->.a;
+(
+  way["highway"](area.a);
+  nwr["leisure"~"^(pitch|sports_centre|sports_hall|stadium)$"](area.a);
+);
+(._;>;);
+out body;
+```
+
 `out geom` and `out center` exports also work.
 
 ## Notes
 
-- Several files are merged, so you can split a big city into parts.
+- Several files are merged, so you can split a big city into parts. Roads that appear in two files are only stored once.
+- Running `npm run seed:info` again is safe. Unchanged files are skipped, and a new, changed or removed file rebuilds the map from the files that are there, with no duplicates.
 - Walking uses roads and footpaths. Driving uses roads only and follows one-way streets and speed limits.
 - Roads marked `access=private` or `no` are skipped.
 - GitHub rejects files over 100 MB. For a large area, split it into several files or keep it out of git.
