@@ -97,7 +97,7 @@
   display: grid;
   grid-template-columns: minmax(20rem, 26rem) minmax(0, 1fr);
   gap: var(--space_4);
-  height: clamp(34rem, calc(100vh - 11rem), 60rem);
+  height: clamp(34rem, calc(100dvh - 11rem), 60rem);
 }
 .finder-panel {
   display: flex;
@@ -110,6 +110,9 @@
   border: 1px solid var(--border);
   border-radius: var(--radius_lg);
 }
+.finder-header { display: grid; gap: var(--space_1); }
+.finder-results { display: grid; gap: var(--space_2); min-width: 0; }
+.finder-step-text { min-width: 0; overflow-wrap: anywhere; }
 .finder-title { font-family: var(--font_display); font-size: var(--text_xl); line-height: var(--line_height_tight); }
 .finder-sub { color: var(--text_muted); font-size: var(--text_sm); margin-top: var(--space_1); }
 .finder-controls { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space_3); align-items: center; }
