@@ -106,7 +106,7 @@ export function TicketCard({ ticket, on_changed, show_event_link = true }: { tic
       <Banner kind={ticket.status === "expired" || ticket.status === "cancelled" ? "warning" : "info"}>{STEP_HELP[ticket.status] ?? ""}</Banner>
       {queue ? (
         <div className="queue_panel" aria-live="polite">
-          <div><span className="muted">{format_text(queue.status === "serving" ? "Go To" : "People Ahead")}</span><span className="queue_big">{queue.status === "serving" ? `Booth ${queue.booth_number ?? ""}` : queue.ahead}</span></div>
+          <div><span className="muted">{format_text(queue.status === "serving" ? "Go To" : "People Ahead")}</span><span className="queue_big">{queue.status === "serving" ? (queue.booth_name ?? `Booth ${queue.booth_number ?? ""}`) : queue.ahead}</span></div>
           <div><span className="muted">{format_text(queue.status === "serving" ? "Status" : "Estimated Wait")}</span><span className="queue_big">{queue.status === "serving" ? format_text("Your Turn") : `${queue.wait_minutes ?? 1} min`}</span></div>
           <div><span className="muted">{format_text("Claim Before")}</span><span className="queue_big">{format_clock(queue.expires_at)}</span></div>
         </div>

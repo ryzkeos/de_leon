@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/common/button";
 import { TextField } from "@/components/common/text_field";
 import { use_toast } from "@/components/common/toast";
-import { PublicLayout } from "@/layouts/public_layout";
+import { AuthLayout } from "@/layouts/auth_layout";
 import { apply_api_error } from "@/shared/utils/form_utils";
 import { format_text } from "@/shared/utils/format_text";
 import { use_auth } from "@/state/auth_context";
@@ -43,8 +43,8 @@ export default function SignupPage() {
   }
 
   return (
-    <PublicLayout narrow>
-      <div className="auth_card">
+    <AuthLayout>
+      <div className="auth_card auth_card_plain">
         <div>
           <h1>{format_text("Create Account")}</h1>
           <p className="muted">{format_text("Register once and join any event.")}</p>
@@ -60,6 +60,6 @@ export default function SignupPage() {
         </form>
         <p className="auth_alt muted">{format_text("Already registered?")} <Link href="/login">{format_text("Log In")}</Link></p>
       </div>
-    </PublicLayout>
+    </AuthLayout>
   );
 }

@@ -4,8 +4,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/common/button";
 import { TextField } from "@/components/common/text_field";
 import { use_toast } from "@/components/common/toast";
-import { APP_NAME } from "@/config/app_config";
-import { PublicLayout } from "@/layouts/public_layout";
+import { AuthLayout } from "@/layouts/auth_layout";
 import { apply_api_error } from "@/shared/utils/form_utils";
 import { format_text } from "@/shared/utils/format_text";
 import { use_auth } from "@/state/auth_context";
@@ -41,11 +40,11 @@ export default function LoginPage() {
   }
 
   return (
-    <PublicLayout narrow>
-      <div className="auth_card">
+    <AuthLayout>
+      <div className="auth_card auth_card_plain">
         <div>
           <h1>{format_text("Welcome Back")}</h1>
-          <p className="muted">{format_text(`Log in to ${APP_NAME}.`)}</p>
+          <p className="muted">{format_text("Log in to see your place in line.")}</p>
         </div>
         <form onSubmit={(event) => void submit(event)} noValidate>
           <TextField label="Email" type="email" autoComplete="email" value={email} onChange={set_email} error={errors.email} />
@@ -54,6 +53,6 @@ export default function LoginPage() {
         </form>
         <p className="auth_alt muted">{format_text("No account?")} <Link href="/signup">{format_text("Sign Up")}</Link></p>
       </div>
-    </PublicLayout>
+    </AuthLayout>
   );
 }

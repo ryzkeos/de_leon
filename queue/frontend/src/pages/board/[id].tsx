@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
+import { BackLink } from "@/components/common/back_link";
 import { EmptyState } from "@/components/common/empty_state";
 import { ErrorState } from "@/components/common/error_state";
 import { Skeleton } from "@/components/common/skeleton";
@@ -22,7 +22,7 @@ interface BoardData {
 
 const CLOCK = new Intl.DateTimeFormat("en-US", { hour: "numeric", minute: "2-digit", second: "2-digit" });
 
-function BoardRow({ booth }: { booth: BoardBooth }) {
+function BoardRow({ booth, ended }: { booth: BoardBooth; ended: boolean }) {
   const serving = booth.now_serving !== null;
   return (
     <div className={["board_row", serving ? "board_row_live" : "", booth.status === "closed" ? "board_row_closed" : ""].join(" ")} role="row">
@@ -31,7 +31,7 @@ function BoardRow({ booth }: { booth: BoardBooth }) {
         <StatusTag value={booth.status} />
       </div>
       <div className="board_cell board_cell_now" role="cell" aria-live="polite">
-        {serving ? <span className="board_number">{format_queue_number(booth.now_serving)}</span> : <span className="board_idle">{format_text(booth.status === "closed" ? "Booth Closed" : "Ready For The Next Number")}</span>}
+        {serving ? <span className="board_number">{format_queue_number(booth.now_serving)}</span> : <span className="board_idle">{format_text(booth.status === "closed" ? "Booth Closed" : ended ? "Service Ended" : "Ready For The Next Number")}</span>}
       </div>
       <div className="board_cell board_cell_waiting" role="cell">
         <span className="board_waiting_count">{format_number(booth.served_count)}</span>
@@ -52,16 +52,19 @@ export default function BoardPage() {
     if (data) set_updated(new Date());
   }, [data]);
 
+  const ended = data?.event ? ["finished", "closed", "cancelled"].includes(data.event.status) : false;
   const serving_count = data?.booths.filter((booth) => booth.now_serving !== null).length ?? 0;
   const hidden_waiting = data ? Math.max(data.waiting_total - data.next_up.length, 0) : 0;
 
   return (
     <main id="main" className="board_frame">
+      {data?.event ? null : <div className="board_back"><BackLink href="/board" label="All Events" /></div>}
       {board.status === "loading" ? <Skeleton rows={4} height="5rem" /> : null}
       {board.status === "error" ? <ErrorState message={board.error?.message ?? ""} onRetry={board.reload} /> : null}
       {board.status === "success" && data && !data.event ? <EmptyState icon="monitor" title="Board Not Available" body="This event is not live yet." /> : null}
       {data?.event ? (
         <>
+          <div className="board_back"><BackLink href="/board" label="All Events" /></div>
           <header className="board_head">
             <div className="board_title">
               <h1>{format_text(data.event.title)}</h1>
@@ -69,8 +72,7 @@ export default function BoardPage() {
             </div>
             <div className="board_meta">
               <StatusTag value={data.event.status} />
-              <span className="board_live"><span className="board_dot" aria-hidden="true" />{format_text("Live")}{updated ? ` · ${CLOCK.format(updated)}` : ""}</span>
-              <Link href="/board" className="board_link">{format_text("All Events")}</Link>
+              <span className="board_live"><span className="board_dot" aria-hidden="true" />{format_text(ended ? "Final" : "Live")}{updated ? ` · ${CLOCK.format(updated)}` : ""}</span>
             </div>
           </header>
 
@@ -95,7 +97,7 @@ export default function BoardPage() {
                 <span role="columnheader">{format_text("Now Serving")}</span>
                 <span role="columnheader">{format_text("Served")}</span>
               </div>
-              {data.booths.map((booth) => <BoardRow key={booth.id} booth={booth} />)}
+              {data.booths.map((booth) => <BoardRow key={booth.id} booth={booth} ended={ended} />)}
             </div>
           )}
         </>

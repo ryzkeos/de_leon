@@ -35,7 +35,7 @@ export function QueueTable({ rows, on_remove, can_remove }: QueueTableProps) {
                 <td data-align="center" data-numeric>{format_queue_number(row.queue_number)}</td>
                 <td>{row.ticket_number}</td>
                 <td title={name}>{name}</td>
-                <td data-align="center">{row.booth_number ?? "Any"}</td>
+                <td data-align="center">{row.booth_name ?? "Any"}</td>
                 <td data-align="center"><StatusTag value={row.status} /></td>
                 <td data-align="center" data-numeric>{format_clock(row.expires_at)}</td>
                 {on_remove ? (
