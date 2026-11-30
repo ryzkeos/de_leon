@@ -1,6 +1,6 @@
 {
   "name": "sports-delegation",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Sports Delegation, a tree of events, sports, roles and players",
@@ -11,6 +11,7 @@
     "start": "node --disable-warning=ExperimentalWarning backend/src/server.js",
     "dev": "node --disable-warning=ExperimentalWarning --watch backend/src/server.js",
     "seed": "node --disable-warning=ExperimentalWarning backend/src/seed/seed.js",
+    "seed:info": "node --disable-warning=ExperimentalWarning backend/src/seed/seed_info.js",
     "seed:reset": "node --disable-warning=ExperimentalWarning backend/src/seed/reset.js"
   }
 }

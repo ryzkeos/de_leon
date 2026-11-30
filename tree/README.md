@@ -22,6 +22,15 @@ The app is plain Node 22 with the built in `node:sqlite` and a frontend of vanil
 - Open Delegation to review or remove your picks.
 - Use the profile popout in the header to go Home, open Profile or log out.
 
+### Seed scripts
+
+Run these in the `tree` folder. Every script is safe to run again, nothing gets duplicated.
+
+- `npm run seed` creates the admin only. Default login: `admin@local.com` and `admin777`, shown as John Ruenz. Change them with `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `.env`.
+- `npm run seed:info` adds the full demo for presenting: the seven level tree with its players and stats, and a ready delegation for the admin. It also makes sure the admin exists. If the tree is already loaded it adds nothing.
+- `npm run seed:reset` wipes the database and the uploaded photos. Stop the server first, then run `npm run seed` or `npm run seed:info` again. In production it needs `--force`.
+- `npm start` runs the app. On start it creates the admin if missing, but it does not load the tree. Run `npm run seed:info` for that.
+
 ## Credits
 
 - Author: ryzkeos
@@ -35,3 +44,8 @@ The app is plain Node 22 with the built in `node:sqlite` and a frontend of vanil
 - Added the seven level sports tree with the search, the role slots, the picks and the delegation page.
 - Added the accounts, the profile popout and the avatar upload.
 - Added the dark and light themes.
+
+### v0.2 (2026-11-30)
+
+- Split the seed into `seed` (admin only), `seed:info` (the tree and a demo delegation) and `seed:reset` (wipe everything).
+- The server now creates only the admin on start, so the tree is loaded with `seed:info`.
