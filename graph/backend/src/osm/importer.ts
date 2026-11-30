@@ -201,3 +201,9 @@ export function pendingOsmFiles(): string[] {
     return known.size !== stat.size || known.mtime_ms !== Math.round(stat.mtimeMs);
   });
 }
+
+/** Files that were imported before but are no longer in the osm folder. */
+export function removedOsmFiles(): string[] {
+  const present = new Set(listOsmFiles());
+  return (db.prepare('SELECT file FROM osm_sources').all() as { file: string }[]).map(row => row.file).filter(file => !present.has(file));
+}
