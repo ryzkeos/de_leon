@@ -1,6 +1,6 @@
 {
   "name": "sports-delegation",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "type": "module",
   "description": "Sports Delegation, a tree of events, sports, roles and players",

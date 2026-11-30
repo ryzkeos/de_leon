@@ -6,7 +6,7 @@ How to set up and run each system in this repository.
 
 - Node.js 22 or newer and npm for ParkWise, Event Queue, the Sports Information System and Court Finder.
 - Node.js 22.5 or newer for Sports Delegation, which needs no npm install.
-- .NET 10 SDK for the Student Task Tracker.
+- .NET 8 SDK for the Student Task Tracker. The project targets net8.0, so the .NET 8 runtime must be installed to run it.
 - No database server is needed. Every system uses a local SQLite file that is created on the first start.
 
 Each system is independent. Run only the one you need.
@@ -39,7 +39,7 @@ npm run dev
 - Frontend: http://localhost:6022
 - Ports can be changed with `PORT` in each `.env` file.
 - `npm run seed` creates the admin account. The defaults are John Ruenz, admin@local.com and admin777, and they can be changed with `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `.env`.
-- `npm run seed:info` loads the mock information: the rates, the levels, the areas, the slots, a manager account, an attendant account and sample tickets and payments.
+- `npm run seed:info` loads the mock information: the vehicle types and rates, the three levels, the areas, the slots, a manager account, an attendant account and sample tickets and payments. The staff accounts are `manager@local.com` with `manager777` and `attendant@local.com` with `attendant777`.
 - `npm run seed:reset` wipes the whole database. Run `npm run seed` after it to create the admin again.
 - The database is `backend/data/parking.db`.
 
@@ -105,11 +105,11 @@ npm run dev
 - The database starts empty. `npm run seed` creates the admin account (default admin@local.com, admin777, John Ruenz).
 - `npm run seed:info` loads the sample data: four sports, seventeen teams, 119 players and 28 matches. It refuses to run if sports already exist.
 - `npm run seed:reset` deletes everything, including the users and the uploads. Run `npm run seed` again afterwards.
-- The database and the uploads are in `backend/data`.
+- The database and the uploads are in `backend/data`. The database file is `data/sports_information_system.sqlite`.
 
 ## Student Task Tracker (linked-list)
 
-Requires the .NET 10 SDK.
+Requires the .NET 8 SDK. The project targets net8.0, so the .NET 8 runtime is needed to run it.
 
 ```bash
 cd linked-list
@@ -147,9 +147,12 @@ npm run dev
 - Backend: http://localhost:4023
 - Frontend: http://localhost:6023
 - The backend reads an optional `.env` in `graph/backend`. Without one it uses port 4023, the database `backend/data/court_finder.sqlite` and the uploads in `backend/uploads`.
-- The frontend reads an optional `.env` in `graph/frontend`. `PORT` sets the dev server port and `API_TARGET` the backend the `/api` proxy points at. They default to 6023 and http://localhost:4023.
-- `npm run seed` loads the sports catalog, the three accounts and the mock courts, bookings, reviews and favorites. The accounts are `admin@courtfinder.com`, `owner@courtfinder.com` and `user@courtfinder.com`, all with the password `password123`.
-- The seed runs in parts as well: `npm run seed:system` for the sports, `npm run seed:admin` for the accounts, `npm run seed:mock` for the sample courts and `npm run seed:mock:clear` to remove them.
+- The frontend reads an optional `.env` in `graph/frontend`. `PORT` sets the dev server port and `API_TARGET` the backend the `/api` proxy points at. They default to 6023 and http://127.0.0.1:4023.
+- `npm run seed` creates the admin account. The defaults are John Ruenz, admin@local.com and admin777, and they can be changed with `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` in `graph/backend/.env`.
+- `npm run seed:info` loads the sports catalog, the demo owner and user, the OpenStreetMap data and the mock courts. The demo accounts are `owner@courtfinder.com` and `user@courtfinder.com`, both with the password `password123`.
+- `npm run seed:reset` wipes the database, the imported map data and the uploaded images. Stop the backend first.
+- The map data comes from the json files in `graph/backend/osm`. The Valenzuela export ships with the repository as `court_finder-valenzuela.json`, so the seed finds it without any setup. To use a different area, put its json files in that folder and run `npm run seed:info` again. The import reports the nodes, the road segments and the sports places it loaded, and it places the demo courts on the real pitches.
+- `npm run migrate` applies the database migrations without loading any sample data.
 - The root of the system folder starts both servers together with `npm run dev`, after the backend and the frontend are installed.
 
 ## Sports Delegation (tree)
@@ -164,7 +167,7 @@ npm start
 - The first admin is `admin@local.com` with the password `admin777`. Set `SEED_ADMIN_EMAIL` and `SEED_ADMIN_PASSWORD` to change them.
 - `npm run seed` creates the admin (John Ruenz) and loads the IT Olympics tree. It is safe to run again.
 - `npm run seed:reset` deletes the database and the uploaded avatars. Stop the app first.
-- Data lives in `backend/data`. Copy `.env.example` to `.env` to change the port or the paths.
+- Data lives in `backend/data`. The database is `backend/data/sports_delegation.sqlite`. Copy `.env.example` to `.env` to change the port or the paths.
 - Other devices on the network open `http://<computer-ip>:4024`.
 
 ## Checks

@@ -1,0 +1,27 @@
+{
+  "name": "court-finder",
+  "version": "1.0.2",
+  "private": true,
+  "description": "Court Finder - Discover and book sports courts",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:frontend": "npm run dev --prefix frontend",
+    "dev:backend": "npm run dev --prefix backend",
+    "build": "npm run build --prefix frontend && npm run build --prefix backend",
+    "build:frontend": "npm run build --prefix frontend",
+    "build:backend": "npm run build --prefix backend",
+    "start": "npm run start --prefix backend",
+    "seed": "npm run seed --prefix backend",
+    "seed:info": "npm run seed:info --prefix backend",
+    "seed:reset": "npm run seed:reset --prefix backend",
+    "migrate": "npm run migrate --prefix backend",
+    "typecheck": "npm run typecheck --prefix frontend && npm run typecheck --prefix backend",
+    "lint": "npm run lint --prefix frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

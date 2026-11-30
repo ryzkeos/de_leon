@@ -1,6 +1,6 @@
 {
   "name": "student-task-tracker",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "private": true,
   "description": "Student Task Tracker on .NET Razor Pages and SQLite",
   "scripts": {
