@@ -146,7 +146,7 @@ export function initializeDatabase() {
     )
   `);
 
-  // OpenStreetMap road network, filled by `npm run seed:osm`
+  // OpenStreetMap road network, filled by `npm run seed:info`
   db.exec(`
     CREATE TABLE IF NOT EXISTS osm_nodes (
       id INTEGER PRIMARY KEY,

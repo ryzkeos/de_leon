@@ -98,7 +98,7 @@ export function LocationPicker({ value, onSelect, disabled = false }: LocationPi
   const center: [number, number] = hasValue ? [value.lat, value.lng] : DEFAULT_CENTER;
   let note: { tone: 'info' | 'warning' | 'success'; text: string } | null = null;
   if (status && !status.ready) {
-    note = { tone: 'info', text: 'Map data has not been imported yet, so directions are off. Put OSM JSON files in the osm folder and run npm run seed:osm. You can still place the court.' };
+    note = { tone: 'info', text: 'Map data has not been imported yet, so directions are off. Put OSM JSON files in the osm folder and run npm run seed:info. You can still place the court.' };
   } else if (status?.ready && hasValue && snap) {
     if (!snap.covered || !snap.snap) {
       note = { tone: 'warning', text: 'No mapped road or path within 1 km of this spot. The finder cannot give directions here.' };

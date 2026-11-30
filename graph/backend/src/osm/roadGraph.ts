@@ -197,7 +197,7 @@ export function loadRoadGraph(): RoadGraph | null {
 let cached: RoadGraph | null = null;
 let cachedVersion: string | null = null;
 
-/** The road network, reloaded automatically after `npm run seed:osm` has run again. */
+/** The road network, reloaded automatically after `npm run seed:info` has run again. */
 export function getRoadGraph(): RoadGraph | null {
   const version = (db.prepare('SELECT COALESCE(MAX(imported_at), \'\') AS v FROM osm_sources').get() as { v: string }).v;
   if (cachedVersion !== version) {

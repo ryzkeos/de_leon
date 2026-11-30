@@ -3,7 +3,6 @@ import { hashPassword } from '../utils/password.js';
 import { v4 as uuidv4 } from 'uuid';
 import { SPORTS, COURT_SURFACES, AMENITIES } from './sports-data.js';
 import { seedAccounts, SEED_PASSWORD } from './admin.js';
-import { isDirectRun } from './run-direct.js';
 
 export const MOCK_OWNER_ID = 'seed-owner';
 
@@ -264,6 +263,10 @@ function generateActivity(courts: GeneratedCourt[], mockUsers: { id: string }[])
  * bookings, reviews, favorites). Courts created by real users, sports, and the
  * fixed seed accounts are left untouched.
  */
+export function countMockCourts(): number {
+  return (db.prepare('SELECT COUNT(*) AS total FROM courts WHERE owner_id = ?').get(MOCK_OWNER_ID) as { total: number }).total;
+}
+
 export function clearMockData(): number {
   const mockCourtIds = (db.prepare('SELECT id FROM courts WHERE owner_id = ?').all(MOCK_OWNER_ID) as { id: string }[]).map(r => r.id);
 
@@ -382,16 +385,4 @@ export async function seedMock(options: { ensureAccounts?: boolean } = {}): Prom
   console.log(`   Reviews:  ${reviews.length}`);
   console.log(`   Favorites:${favorites.length}`);
   return courts.length;
-}
-
-if (isDirectRun(import.meta.url)) {
-  const args = process.argv.slice(2);
-  if (args.includes('--clear')) {
-    const removed = clearMockData();
-    console.log(`✅ Cleared ${removed} mock courts (sports, accounts, and user-created courts untouched)`);
-  } else {
-    seedMock().then(() => {
-      console.log('✅ Mock data seeded');
-    });
-  }
 }

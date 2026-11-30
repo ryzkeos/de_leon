@@ -19,7 +19,7 @@ const optimize = z.enum(['distance', 'time']).default('distance');
 function notReady(res: Response) {
   return res.status(503).json({
     code: 'OSM_NOT_READY',
-    message: 'No map data has been imported yet. Put OSM JSON files in the osm folder and run npm run seed:osm.',
+    message: 'No map data has been imported yet. Put OSM JSON files in the osm folder and run npm run seed:info.',
   });
 }
 
