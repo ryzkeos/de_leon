@@ -41,6 +41,7 @@
   --scrim: rgb(0 0 0 / 0.62);
   --on_map: #ffffff;
   --map_shadow: rgb(0 0 0 / 0.45);
+  --image_overlay: rgb(0 0 0 / 0.62);
 
   --shadow_sm: 0 1px 2px rgb(0 0 0 / 0.4);
   --shadow_md: 0 4px 10px -2px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.4);
@@ -84,6 +85,7 @@
   --scrim: rgb(20 20 30 / 0.45);
   --on_map: #ffffff;
   --map_shadow: rgb(0 0 0 / 0.35);
+  --image_overlay: rgb(0 0 0 / 0.62);
 
   --shadow_sm: 0 1px 2px rgb(20 20 30 / 0.08);
   --shadow_md: 0 4px 10px -2px rgb(20 20 30 / 0.12), 0 2px 4px -2px rgb(20 20 30 / 0.08);

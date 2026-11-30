@@ -599,6 +599,15 @@
   height: auto;
 }
 
+.court-field { fill: var(--surface); stroke: var(--accent); stroke-width: 3; }
+.court-zone { fill: var(--accent_soft); stroke: var(--accent); stroke-width: 2; }
+.court-line { fill: none; stroke: var(--accent); stroke-width: 2; }
+.court-line-thin { stroke-width: 1; }
+.court-dash { stroke-dasharray: 10 10; }
+.court-dash-thin { stroke-dasharray: 5 5; }
+.court-ball { fill: var(--surface_raised); stroke: var(--accent); stroke-width: 2; }
+.court-post { fill: var(--text_soft); fill-opacity: 0.3; stroke: var(--text_muted); stroke-width: 1; }
+
 /* --------------------------------------------------------------------------
    8. Cards and grids
    -------------------------------------------------------------------------- */
@@ -2738,10 +2747,12 @@ button.rating-star:hover {
 .select {
   appearance: none;
   padding-right: var(--space_7);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7783' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text_muted) 50%),
+    linear-gradient(135deg, var(--text_muted) 50%, transparent 50%);
+  background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+  background-size: 6px 6px, 6px 6px;
   background-repeat: no-repeat;
-  background-position: right var(--space_3) center;
-  background-size: 16px;
   cursor: pointer;
 }
 
@@ -2887,8 +2898,8 @@ button.rating-star:hover {
   justify-content: center;
   width: 28px;
   height: 28px;
-  color: var(--text_inverse);
-  background: rgba(0, 0, 0, 0.62);
+  color: var(--on_map);
+  background: var(--image_overlay);
   border: none;
   border-radius: var(--radius_full);
   cursor: pointer;

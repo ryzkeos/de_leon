@@ -43,7 +43,7 @@ const TILE_URL = (import.meta.env.VITE_TILE_URL as string | undefined) || 'https
 const ATTRIBUTION = '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 const PIN_SVG =
-  '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="currentColor" stroke="#fff" stroke-width="1.5"/><circle cx="12" cy="10" r="3" fill="#fff"/></svg>';
+  '<svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" fill="currentColor" stroke-width="1.5" style="stroke:var(--on_map)"/><circle cx="12" cy="10" r="3" style="fill:var(--on_map)"/></svg>';
 
 function iconFor(kind: PinKind): L.DivIcon {
   if (kind === 'origin') {

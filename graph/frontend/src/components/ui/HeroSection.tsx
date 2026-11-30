@@ -28,14 +28,14 @@ export function HeroSection({ title, subtitle, primaryAction, secondaryAction }:
         <div className="hero-visual" aria-hidden="true">
           <div className="hero-court-illustration">
             <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <rect x="20" y="30" width="360" height="240" rx="8" fill="#e8f5e9" stroke="#2e7d32" strokeWidth="3"/>
-              <line x1="200" y1="30" x2="200" y2="270" stroke="#2e7d32" strokeWidth="2" strokeDasharray="10,10"/>
-              <rect x="80" y="100" width="240" height="100" rx="4" fill="#1b5e20" fillOpacity="0.1" stroke="#2e7d32" strokeWidth="2"/>
-              <circle cx="200" cy="150" r="20" stroke="#2e7d32" strokeWidth="2" fill="none"/>
-              <line x1="80" y1="150" x2="320" y2="150" stroke="#2e7d32" strokeWidth="1" strokeDasharray="5,5"/>
-              <ellipse cx="200" cy="150" rx="15" ry="8" fill="#fff" stroke="#2e7d32" strokeWidth="2"/>
-              <rect x="50" y="100" width="10" height="100" rx="2" fill="#fff" fillOpacity="0.3" stroke="#fff" strokeWidth="1"/>
-              <rect x="340" y="100" width="10" height="100" rx="2" fill="#fff" fillOpacity="0.3" stroke="#fff" strokeWidth="1"/>
+              <rect className="court-field" x="20" y="30" width="360" height="240" rx="8"/>
+              <line className="court-line court-dash" x1="200" y1="30" x2="200" y2="270"/>
+              <rect className="court-zone" x="80" y="100" width="240" height="100" rx="4"/>
+              <circle className="court-line" cx="200" cy="150" r="20"/>
+              <line className="court-line court-line-thin court-dash-thin" x1="80" y1="150" x2="320" y2="150"/>
+              <ellipse className="court-ball" cx="200" cy="150" rx="15" ry="8"/>
+              <rect className="court-post" x="50" y="100" width="10" height="100" rx="2"/>
+              <rect className="court-post" x="340" y="100" width="10" height="100" rx="2"/>
             </svg>
           </div>
         </div>
