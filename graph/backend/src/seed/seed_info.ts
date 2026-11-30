@@ -4,7 +4,7 @@ import { seedAccounts, SEED_PASSWORD } from './admin.js';
 import { seedSystem } from './system.js';
 import { countMockCourts, seedMock } from './mock.js';
 import { placeMockCourtsOnMap } from './place_on_map.js';
-import { importOsmFolder, listOsmFiles, pendingOsmFiles } from '../osm/importer.js';
+import { importOsmFolder, listOsmFiles, pendingOsmFiles, removedOsmFiles } from '../osm/importer.js';
 import { db } from '../db/connection.js';
 
 /**
@@ -27,7 +27,8 @@ async function main(): Promise<void> {
   const imported = (db.prepare('SELECT COUNT(*) AS total FROM osm_sources').get() as { total: number }).total;
   if (files.length === 0) {
     console.log(`Map data: no .json files in ${config.osmDir}, skipped. Add OSM JSON there and run npm run seed:info again.`);
-  } else if (imported > 0 && pendingOsmFiles().length === 0) {
+    if (imported > 0) console.log('Map data from files you removed is still in the database. npm run seed:reset clears it.');
+  } else if (imported > 0 && pendingOsmFiles().length === 0 && removedOsmFiles().length === 0) {
     console.log(`Map data: already imported (${files.length} file${files.length === 1 ? '' : 's'}), nothing changed.`);
   } else {
     const summary = importOsmFolder(message => console.log(`Map data: ${message}`));
