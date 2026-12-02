@@ -111,3 +111,9 @@
 .sl_cell.sl_long { grid-column: 1 / -1; }
 .sl_cell .sl_row { display: block; font-size: inherit; }
 .sl_sub { font-style: italic; }
+.sl_grid { display: grid; gap: var(--space_3); grid-template-columns: minmax(0, 1fr); }
+.sl_gr { display: flex; gap: var(--space_3); }
+.sl_gr .sl_cell { flex: 1 1 0; min-width: 0; min-height: 5.5rem; align-content: center; justify-items: center; text-align: center; }
+.sl_cell span { text-transform: uppercase; letter-spacing: 0.06em; }
+.sl_grid:not([data-split]) .sl_cell b, .sl_grid:not([data-split]) .sl_cell span { display: block; overflow: hidden; white-space: nowrap; max-width: 100%; }
+.sl_grid[data-split] .sl_cell { overflow-wrap: anywhere; }
