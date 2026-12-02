@@ -161,6 +161,9 @@ public class SlideNode
     public string Id { get; set; } = "";
     public string Title { get; set; } = "";
     public string Body { get; set; } = "";
+    public string Sport { get; set; } = "";
+    public string Layout { get; set; } = "";
+    public string Status { get; set; } = "pending";
     public string? NextId { get; set; }
     public bool IsHead { get; set; }
 }

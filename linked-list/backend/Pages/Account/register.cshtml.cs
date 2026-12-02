@@ -61,7 +61,7 @@ public class RegisterModel(AppDbContext db, PasswordService passwords, ActivityL
 
     public async Task<IActionResult> OnGetAsync()
     {
-        if (User.Identity?.IsAuthenticated == true) return LocalRedirect("/");
+        if (User.Identity?.IsAuthenticated == true) return LocalRedirect("/slides");
         await LoadOptionsAsync();
         return Page();
     }
@@ -114,8 +114,8 @@ public class RegisterModel(AppDbContext db, PasswordService passwords, ActivityL
         await logger.LogAsync(user.Id, "Register", "User", user.Id);
 
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme, UserClaims.Build(user));
-        TempData["toast"] = "Account created. Pick your subjects to start.";
-        return LocalRedirect("/subjects");
+        TempData["toast"] = "Account created. Build your sports deck.";
+        return LocalRedirect("/slides");
     }
 
     private async Task LoadOptionsAsync()
