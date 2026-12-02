@@ -112,7 +112,7 @@
     if (!list.length) return k === "cover" ? "" : '<p class="sl_none">No details yet</p>';
     if (k === "cover") return '<p class="sl_sub">' + esc(list[0][1] ? list[0][0] + ": " + list[0][1] : list[0][0]) + '</p>';
     if (k === "sum") return '<div class="sl_sum">' + String(n.body).split("\n").map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) { return "<p>" + esc(l) + "</p>"; }).join("") + '</div>';
-    if (k === "grid") return '<div class="sl_grid">' + list.map(function (r) { return '<div class="sl_cell' + (Math.max((r[1] || r[0]).length, r[1] ? r[0].length : 0) > 24 ? " sl_long" : "") + '"><b>' + two(r[1] || r[0]) + '</b><span>' + two(r[1] ? r[0] : "") + '</span></div>'; }).join("") + '</div>';
+    if (k === "grid") return '<div class="sl_grid">' + list.map(function (r) { return '<div class="sl_cell' + ((r[1] || r[0]).length > 24 ? " sl_long" : "") + '"><b>' + two(r[1] || r[0]) + '</b><span>' + esc(r[1] ? r[0] : "") + '</span></div>'; }).join("") + '</div>';
     return '<ul class="sl_facts">' + list.map(function (r) { return '<li>' + (r[1] ? "<b>" + esc(r[0]) + "</b> " + esc(r[1]) : esc(r[0])) + '</li>'; }).join("") + '</ul>';
   }
 
