@@ -94,6 +94,10 @@
                                                 <ui-icon name="@item.Icon"></ui-icon>
                                                 <span>@item.Label</span>
                                             </a>
+                                            @if (item.Href == "/slides")
+                                            {
+                                                <div id="nav_tree" class="nt"></div>
+                                            }
                                         </li>
                                     }
                                 </ul>
