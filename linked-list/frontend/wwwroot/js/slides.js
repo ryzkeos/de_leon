@@ -36,6 +36,9 @@
       }
     });
   }
+  var ICON_EDIT = '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>';
+  var ICON_TRASH = '<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>';
+  function icon(path) { return '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' + path + '</svg>'; }
   function lum(h) { var n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; }
   function parseTpl(id) {
     for (var i = 0; i < TPLS.length; i++) if (TPLS[i].id === id) return TPLS[i];
@@ -183,11 +186,15 @@
     var cur = list.filter(function (n) { return n.id === state.cur; })[0] || list[0];
     state.cur = cur.id;
     var idx = list.indexOf(cur);
-    var chain = list.map(function (n, i) {
-      return '<button type="button" class="sl_node" data-id="' + n.id + '"' + (n === cur ? ' aria-current="true"' : "") + '><span class="sl_data"><span class="sl_idx">' + (i + 1) + '</span><span class="sl_name">' + esc(n.title.trim() || "Untitled") + '</span>' + (n.status === "approved" ? "" : chip(n.status)) + '</span></button>';
-    }).join('<span class="sl_arrow">&rarr;</span>');
+    var tree = list.map(function (n, i) {
+      var on = n === cur ? ' aria-current="true"' : "";
+      return '<li class="sl_item"' + on + '><button type="button" class="sl_node" data-id="' + n.id + '"' + on + '><span class="sl_data"><span class="sl_idx">' + (i + 1) + '</span><span class="sl_name">' + esc(n.title.trim() || "Untitled") + '</span>' + (n.status === "approved" ? "" : chip(n.status)) + '</span></button>' +
+        '<div class="sl_acts"><button type="button" class="sl_icon" data-act="edit" data-id="' + n.id + '" aria-label="Edit slide">' + icon(ICON_EDIT) + '</button>' +
+        '<button type="button" class="sl_icon sl_icon_danger" data-act="remove" data-id="' + n.id + '" data-confirm="Delete this slide?" data-confirm-action="Delete" aria-label="Delete slide">' + icon(ICON_TRASH) + '</button></div></li>';
+    }).join("");
     root.innerHTML = tabs() +
-      '<div class="sl_chain" aria-label="Slides">' + chain + '<button type="button" class="sl_add_card" data-act="add-end" aria-label="Add slide at end">+</button></div>' +
+      '<ol class="sl_tree" aria-label="Slides">' + tree + '</ol>' +
+      '<button type="button" class="sl_add_card" data-act="add-end" aria-label="Add slide at end">+ Add Slide</button>' +
       '<section class="sl_panel">' +
       '<div class="sl_head"><span class="sl_info">Slide ' + (idx + 1) + ' of ' + list.length + '</span><span class="sl_status" data-state="' + status + '"></span><button type="button" class="btn btn_secondary sl_present" data-act="present">Present</button></div>' +
       stage(cur, "sl_stage", idx + 1) +
@@ -287,7 +294,18 @@
       save(); render();
       document.getElementById("sl_title").focus();
     }
-    else if (act === "remove" && cur) { removeNode(cur); save(); render(); }
+    else if (act === "edit") {
+      state.cur = btn.getAttribute("data-id"); render();
+      var t = document.getElementById("sl_title");
+      if (t) t.focus();
+    }
+    else if (act === "remove" && cur) {
+      var tgt = get(btn.getAttribute("data-id")) || cur;
+      var keep = tgt === cur ? null : cur;
+      removeNode(tgt);
+      if (keep) state.cur = keep.id;
+      save(); render();
+    }
     else if (act === "present") {
       if (!walk().some(function (n) { return n.status === "approved"; })) return toast("No approved slides to present yet.", "error");
       if (root.requestFullscreen) root.requestFullscreen().then(function () { presenting = true; render(); });
