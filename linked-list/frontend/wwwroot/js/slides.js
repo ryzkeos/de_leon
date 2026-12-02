@@ -54,11 +54,10 @@
     var cur = get(state.cur) || list[0];
     state.cur = cur.id;
     var idx = list.indexOf(cur);
-    var chain = '<span class="sl_tag">HEAD</span><span class="sl_arrow">&rarr;</span>';
+    var chain = "";
     list.forEach(function (n, i) {
-      chain += '<button type="button" class="sl_node" data-id="' + n.id + '"' + (n === cur ? ' aria-current="true"' : "") + '><span class="sl_data"><span class="sl_idx">' + i + '</span><span class="sl_name">' + esc(n.title || "Untitled") + '</span></span><span class="sl_next">&bull;</span></button><span class="sl_arrow">&rarr;</span>';
+      chain += '<button type="button" class="sl_node" data-id="' + n.id + '"' + (n === cur ? ' aria-current="true"' : "") + '><span class="sl_data"><span class="sl_idx">' + i + '</span><span class="sl_name">' + esc(n.title || "Untitled") + '</span></span><span class="sl_next">&bull;</span></button>' + (i < list.length - 1 ? '<span class="sl_arrow">&rarr;</span>' : "");
     });
-    chain += '<span class="sl_tag">NULL</span>';
     var nextTitle = cur.next ? (get(cur.next).title || "Untitled") : "null";
     root.innerHTML =
       '<div class="sl_chain" aria-label="Linked list">' + chain + '</div>' +
