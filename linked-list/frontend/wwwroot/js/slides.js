@@ -18,6 +18,14 @@
   var dirty = false;
 
   function make() { return { id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) + (uid++), title: "", body: "", sport: "", layout: "aurora", status: is_admin ? "approved" : "pending", next: null }; }
+  function two(v) {
+    v = String(v);
+    if (v.length <= 24) return esc(v);
+    var m = v.length / 2, best = -1;
+    for (var i = 0; i < v.length; i++) if (v[i] === " " && (best < 0 || Math.abs(i - m) < Math.abs(best - m))) best = i;
+    if (best < 0) return esc(v);
+    return '<span class="sl_row">' + esc(v.slice(0, best)) + '</span><span class="sl_row">' + esc(v.slice(best + 1)) + '</span>';
+  }
   function lum(h) { var n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; }
   function parseTpl(id) {
     for (var i = 0; i < TPLS.length; i++) if (TPLS[i].id === id) return TPLS[i];
@@ -104,7 +112,7 @@
     if (!list.length) return k === "cover" ? "" : '<p class="sl_none">No details yet</p>';
     if (k === "cover") return '<p class="sl_sub">' + esc(list[0][1] ? list[0][0] + ": " + list[0][1] : list[0][0]) + '</p>';
     if (k === "sum") return '<div class="sl_sum">' + String(n.body).split("\n").map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) { return "<p>" + esc(l) + "</p>"; }).join("") + '</div>';
-    if (k === "grid") return '<div class="sl_grid">' + list.map(function (r) { return '<div class="sl_cell' + ((r[1] || r[0]).length > 22 ? " sl_long" : "") + '"><b>' + esc(r[1] || r[0]) + '</b><span>' + esc(r[1] ? r[0] : "") + '</span></div>'; }).join("") + '</div>';
+    if (k === "grid") return '<div class="sl_grid">' + list.map(function (r) { return '<div class="sl_cell' + (Math.max((r[1] || r[0]).length, r[1] ? r[0].length : 0) > 24 ? " sl_long" : "") + '"><b>' + two(r[1] || r[0]) + '</b><span>' + two(r[1] ? r[0] : "") + '</span></div>'; }).join("") + '</div>';
     return '<ul class="sl_facts">' + list.map(function (r) { return '<li>' + (r[1] ? "<b>" + esc(r[0]) + "</b> " + esc(r[1]) : esc(r[0])) + '</li>'; }).join("") + '</ul>';
   }
 
