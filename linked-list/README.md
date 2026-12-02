@@ -59,4 +59,5 @@ Signing in opens a sports slide deck. Each user adds, edits and deletes their ow
 - Added three slide templates the user picks from, with admins able to add more.
 - Made sport, title and details plain inputs and simplified the slide cards.
 - Added demo slide decks to the mock data with approved, pending and rejected slides for the review demo.
+- Added a decks tree on the right of the slides page, so each sport topic is its own deck, with the user able to add more.
 - Added cover, info, grid and summary slide layouts, with sports decks in the mock data that go cover, info, grid per sport.
