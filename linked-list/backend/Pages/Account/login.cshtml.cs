@@ -28,7 +28,7 @@ public class LoginModel(AppDbContext db, PasswordService passwords, ActivityLogg
     }
 
     public IActionResult OnGet() =>
-        User.Identity?.IsAuthenticated == true ? LocalRedirect("/") : Page();
+        User.Identity?.IsAuthenticated == true ? LocalRedirect("/slides") : Page();
 
     public async Task<IActionResult> OnPostAsync()
     {
@@ -65,6 +65,6 @@ public class LoginModel(AppDbContext db, PasswordService passwords, ActivityLogg
             UserClaims.Build(user),
             new AuthenticationProperties { IsPersistent = false });
 
-        return LocalRedirect(Url.IsLocalUrl(ReturnUrl) ? ReturnUrl! : "/");
+        return LocalRedirect(Url.IsLocalUrl(ReturnUrl) ? ReturnUrl! : "/slides");
     }
 }
