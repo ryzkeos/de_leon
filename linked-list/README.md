@@ -53,3 +53,10 @@ Signing in opens a sports slide deck. Each user adds, edits and deletes their ow
 ### v0.5 (2026-11-30)
 
 - Redesigned the login and sign up pages with a split layout, an animated task preview and a themed hero.
+
+### v0.6 (2026-12-03)
+
+- Added three slide templates the user picks from, with admins able to add more.
+- Made sport, title and details plain inputs and simplified the slide cards.
+- Added demo slide decks to the mock data with approved, pending and rejected slides for the review demo.
+- Added cover, info, grid and summary slide layouts, with sports decks in the mock data that go cover, info, grid per sport.
