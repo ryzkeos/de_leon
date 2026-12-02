@@ -51,7 +51,7 @@
 .sl_card { display: grid; gap: var(--space_1); padding: var(--space_3) var(--space_4); border: var(--border_width) solid var(--border); border-left: 0.35rem solid var(--c); border-radius: var(--radius_medium); background: var(--surface); }
 .sl_card b { color: var(--c); }
 .sl_card em { font-style: normal; font-size: var(--text_caption); color: var(--text_muted); }
-.sl_title { margin: 0; text-transform: uppercase; font-style: italic; overflow-wrap: anywhere; }
+.sl_title { margin: 0; text-transform: uppercase; overflow-wrap: anywhere; }
 .sl_badge { align-self: flex-start; padding: var(--space_1) var(--space_3); border-radius: var(--radius_small); background: var(--accent); color: var(--accent_text); font-size: var(--text_caption); font-weight: 700; text-transform: uppercase; }
 .sl_view { flex: none; overflow-wrap: anywhere; }
 .sl_facts { display: grid; gap: var(--space_2); margin: 0; padding-left: var(--space_6); font-size: clamp(1rem, 2.2vw, 1.5rem); }
@@ -108,3 +108,6 @@
 .sl_cell.sl_long b { font-size: clamp(1rem, 2.2vw, 1.25rem); font-weight: 500; line-height: 1.4; }
 .sl_sum { display: grid; gap: var(--space_3); max-width: 60ch; padding-left: var(--space_4); border-left: 0.3rem solid var(--t_accent, var(--accent)); font-size: clamp(1rem, 2.2vw, 1.4rem); line-height: 1.6; }
 .sl_sum p { margin: 0; }
+.sl_cell.sl_long { grid-column: 1 / -1; }
+.sl_cell .sl_row { display: block; font-size: inherit; }
+.sl_sub { font-style: italic; }
