@@ -18,13 +18,22 @@
   var dirty = false;
 
   function make() { return { id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) + (uid++), title: "", body: "", sport: "", layout: "aurora", status: is_admin ? "approved" : "pending", next: null }; }
-  function two(v) {
-    v = String(v);
-    if (v.length <= 24) return esc(v);
-    var m = v.length / 2, best = -1;
-    for (var i = 0; i < v.length; i++) if (v[i] === " " && (best < 0 || Math.abs(i - m) < Math.abs(best - m))) best = i;
-    if (best < 0) return esc(v);
-    return '<span class="sl_row">' + esc(v.slice(0, best)) + '</span><span class="sl_row">' + esc(v.slice(best + 1)) + '</span>';
+  function fit() {
+    root.querySelectorAll(".sl_grid").forEach(function (g) {
+      var cells = Array.prototype.slice.call(g.querySelectorAll(".sl_cell"));
+      function build(parts) {
+        g.textContent = "";
+        parts.forEach(function (part) { var row = document.createElement("div"); row.className = "sl_gr"; part.forEach(function (c) { row.appendChild(c); }); g.appendChild(row); });
+      }
+      g.removeAttribute("data-split");
+      build([cells]);
+      var over = cells.some(function (c) { return Array.prototype.some.call(c.children, function (el) { return el.scrollWidth > el.clientWidth + 1; }); });
+      if (over && cells.length > 1) {
+        var half = Math.ceil(cells.length / 2);
+        g.setAttribute("data-split", "2");
+        build([cells.slice(0, half), cells.slice(half)]);
+      }
+    });
   }
   function lum(h) { var n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; }
   function parseTpl(id) {
@@ -112,7 +121,7 @@
     if (!list.length) return k === "cover" ? "" : '<p class="sl_none">No details yet</p>';
     if (k === "cover") return '<p class="sl_sub">' + esc(list[0][1] ? list[0][0] + ": " + list[0][1] : list[0][0]) + '</p>';
     if (k === "sum") return '<div class="sl_sum">' + String(n.body).split("\n").map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) { return "<p>" + esc(l) + "</p>"; }).join("") + '</div>';
-    if (k === "grid") return '<div class="sl_grid">' + list.map(function (r) { return '<div class="sl_cell' + ((r[1] || r[0]).length > 24 ? " sl_long" : "") + '"><b>' + two(r[1] || r[0]) + '</b><span>' + esc(r[1] ? r[0] : "") + '</span></div>'; }).join("") + '</div>';
+    if (k === "grid") return '<div class="sl_grid"><div class="sl_gr">' + list.map(function (r) { return '<div class="sl_cell"><b>' + esc(r[1] || r[0]) + '</b><span>' + esc(r[1] ? r[0] : "") + '</span></div>'; }).join("") + '</div></div>';
     return '<ul class="sl_facts">' + list.map(function (r) { return '<li>' + (r[1] ? "<b>" + esc(r[0]) + "</b> " + esc(r[1]) : esc(r[0])) + '</li>'; }).join("") + '</ul>';
   }
 
@@ -160,6 +169,7 @@
     root.innerHTML = tabs() + (queue.length ? '<div class="sl_queue">' + queue.map(function (q, i) {
       return '<article class="sl_review"><p class="sl_info">' + esc(q.owner) + '</p>' + stage(q) + '<div class="sl_bar"><button type="button" class="btn btn_primary" data-act="approve" data-index="' + i + '">Approve</button><button type="button" class="btn btn_danger" data-act="reject" data-index="' + i + '">Reject</button></div></article>';
     }).join("") + '</div>' : empty("Nothing To Review", "New information will show here."));
+    fit();
   }
 
   function render() {
@@ -189,6 +199,7 @@
       '<button type="button" class="btn btn_danger" data-act="remove" data-confirm="Delete this slide?" data-confirm-action="Delete">Delete</button>' +
       '</div></section>';
     setStatus(status);
+    fit();
     var active = root.querySelector('.sl_node[aria-current="true"]');
     if (active) active.scrollIntoView({ block: "nearest", inline: "center" });
   }
@@ -199,6 +210,7 @@
     var el = document.getElementById("sl_stage");
     var num = el.querySelector(".sl_num").outerHTML;
     el.innerHTML = slide(node) + num;
+    fit();
     var card = root.querySelector('.sl_node[aria-current="true"]');
     card.querySelector(".sl_name").textContent = node.title.trim() || "Untitled";
     var old = card.querySelector(".sl_chip");
@@ -278,6 +290,9 @@
       if (root.requestFullscreen) root.requestFullscreen().then(function () { presenting = true; render(); });
     }
   });
+
+  var rz;
+  window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(fit, 150); });
 
   document.addEventListener("fullscreenchange", function () {
     if (!document.fullscreenElement && presenting) { presenting = false; render(); }

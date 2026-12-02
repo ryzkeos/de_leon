@@ -212,19 +212,19 @@ public static class MockData
         {
             ("Basketball", "Inter Program League 2026", "Basketball", "aurora/cover", "approved"),
             ("How the Game Works", "Players: 5 Per Team\nQuarters: 4 of 10 Minutes\nShot Clock: 24 Seconds\nFouls: 5 and You Sit Out", "Basketball", "aurora/list", "approved"),
-            ("Court and Gear", "Court: 28 by 15 Meters\nHoop: 3.05 Meters High\nBall: Size 7\nThree Point Line: 6.75 Meters", "Basketball", "aurora/grid", "approved"),
+            ("Court and Gear", "Court: 28 × 15 M\nHoop: 3.05 M High\nBall: Size 7\nThree Point Line: 6.75 M", "Basketball", "aurora/grid", "approved"),
             ("In Summary", "Basketball is a fast game of five against five. Teams score by shooting the ball through the hoop, and the team with more points after four quarters wins. Games are played at a quick pace.", "Basketball", "aurora/sum", "approved"),
             ("Football", "The World Game on Our Grounds", "Football", "court/cover", "approved"),
-            ("Rules in Short", "Players: 11 Per Team\nMatch: 2 Halves of 45 Minutes\nOffside: Behind the Last Defender\nPenalty: 11 Meters", "Football", "court/list", "approved"),
-            ("Pitch Facts", "Pitch: 105 by 68 Meters\nGoal: 7.32 by 2.44 Meters\nBall: Size 5\nSubstitutes: 5 Allowed", "Football", "court/grid", "approved"),
+            ("Rules in Short", "Players: 11 Per Team\nMatch: 2 Halves of 45 Minutes\nOffside: Behind the Last Defender\nPenalty: 11 M", "Football", "court/list", "approved"),
+            ("Pitch Facts", "Pitch: 105 × 68 M\nGoal: 7.32 × 2.44 M\nBall: Size 5\nSubstitutes: 5 Allowed", "Football", "court/grid", "approved"),
             ("In Summary", "Football is played by two teams of eleven. The goal is to put the ball in the other net, and the team with more goals after two halves wins. Draws can go to penalties.", "Football", "court/sum", "approved"),
             ("Volleyball", "Spike. Set. Score.", "Volleyball", "noir/cover", "approved"),
             ("Scoring and Rotation", "Sets: Best of 5\nPoints: First to 25\nTouches: 3 Per Side\nRotation: Clockwise After a Won Serve", "Volleyball", "noir/list", "approved"),
-            ("Net and Court", "Net Height: 2.43 Meters\nCourt: 18 by 9 Meters\nPlayers: 6 Per Team\nLibero: 1 Per Team", "Volleyball", "noir/grid", "approved"),
+            ("Net and Court", "Net Height: 2.43 M\nCourt: 18 × 9 M\nPlayers: 6 Per Team\nLibero: 1 Per Team", "Volleyball", "noir/grid", "approved"),
             ("In Summary", "Volleyball is played over a net by two teams of six. A team scores by landing the ball on the other side, and the first to win three sets takes the match. Every rally counts.", "Volleyball", "noir/sum", "approved"),
             ("Swimming", "Every Lap Counts", "Swimming", "aurora/cover", "approved"),
             ("Four Strokes", "Freestyle: Fastest Stroke\nBackstroke: On Your Back\nBreaststroke: Frog Kick\nButterfly: Dolphin Kick", "Swimming", "aurora/list", "approved"),
-            ("Pool Records", "100m Free: 58.4 Seconds\n200m Back: 2:12\nLap Pool: 25 Meters\nLanes: 6", "Swimming", "aurora/grid", "approved"),
+            ("Pool Records", "100m Free: 58.4 Seconds\n200m Back: 2:12\nLap Pool: 25 M\nLanes: 6", "Swimming", "aurora/grid", "approved"),
             ("In Summary", "Swimming races test speed and technique over set distances. Each stroke has its own rules, and the swimmer who touches the wall first wins. Times are recorded to the tenth of a second.", "Swimming", "aurora/sum", "approved")
         });
         if (students.Count > 1)
@@ -233,7 +233,7 @@ public static class MockData
             {
                 ("Tennis", "Campus Ladder Season", "Tennis", "court/cover", "pending"),
                 ("Scoring", "Points: 15, 30, 40, Game\nSets: Best of 3\nTiebreak: First to 7\nServe: Two Tries", "Tennis", "court/list", "pending"),
-                ("Court Facts", "Court: 23.8 by 8.2 Meters\nNet: 0.91 Meters\nBall: 6.5 Centimeters\nSurface: Hard", "Tennis", "court/grid", "approved")
+                ("Court Facts", "Court: 23.8 × 8.2 M\nNet: 0.91 M\nBall: 6.5 Centimeters\nSurface: Hard", "Tennis", "court/grid", "approved")
             });
             AddDeck(db, students[1].Id, new (string, string, string, string, string)[]
             {
