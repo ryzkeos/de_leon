@@ -103,3 +103,8 @@
 .sl_cell { display: grid; gap: var(--space_1); padding: var(--space_4); border-radius: var(--radius_medium); border-bottom: 3px solid var(--t_accent, var(--accent)); background: color-mix(in srgb, currentColor 10%, transparent); }
 .sl_cell b { font-size: clamp(1.25rem, 3.5vw, 2rem); line-height: 1.1; }
 .sl_cell span { font-size: var(--text_caption); opacity: 0.7; }
+.sl_grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.sl_cell { min-width: 0; align-content: start; overflow-wrap: anywhere; hyphens: auto; }
+.sl_cell.sl_long b { font-size: clamp(1rem, 2.2vw, 1.25rem); font-weight: 500; line-height: 1.4; }
+.sl_sum { display: grid; gap: var(--space_3); max-width: 60ch; padding-left: var(--space_4); border-left: 0.3rem solid var(--t_accent, var(--accent)); font-size: clamp(1rem, 2.2vw, 1.4rem); line-height: 1.6; }
+.sl_sum p { margin: 0; }

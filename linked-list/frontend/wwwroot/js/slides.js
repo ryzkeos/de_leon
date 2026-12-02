@@ -25,9 +25,9 @@
     if (p[0] !== "c" || !/^[0-9a-f]{6}$/i.test(p[1] || "") || !/^[0-9a-f]{6}$/i.test(p[2] || "")) return null;
     return { id: id, name: p.slice(3).join(":") || "Custom", bg: "#" + p[1], accent: "#" + p[2] };
   }
-  var KINDS = [["cover", "Cover"], ["list", "Info"], ["grid", "Grid"]];
+  var KINDS = [["cover", "Cover"], ["list", "Info"], ["grid", "Grid"], ["sum", "Summary"]];
   function tid(l) { return String(l || "").split("/")[0]; }
-  function kind(l) { var k = String(l || "").split("/")[1]; return k === "cover" || k === "grid" ? k : "list"; }
+  function kind(l) { var k = String(l || "").split("/")[1]; return k === "cover" || k === "grid" || k === "sum" ? k : "list"; }
   function join(t, k) { var v = t + "/" + k; return v.length > 40 ? t.slice(0, 39 - k.length) + "/" + k : v; }
   function tplAttr(id) {
     var t = parseTpl(tid(id)) || TPLS[0];
@@ -103,7 +103,8 @@
     var list = rows(n.body), k = kind(n.layout);
     if (!list.length) return k === "cover" ? "" : '<p class="sl_none">No details yet</p>';
     if (k === "cover") return '<p class="sl_sub">' + esc(list[0][1] ? list[0][0] + ": " + list[0][1] : list[0][0]) + '</p>';
-    if (k === "grid") return '<div class="sl_grid">' + list.map(function (r) { return '<div class="sl_cell"><b>' + esc(r[1] || r[0]) + '</b><span>' + esc(r[1] ? r[0] : "") + '</span></div>'; }).join("") + '</div>';
+    if (k === "sum") return '<div class="sl_sum">' + String(n.body).split("\n").map(function (l) { return l.trim(); }).filter(Boolean).map(function (l) { return "<p>" + esc(l) + "</p>"; }).join("") + '</div>';
+    if (k === "grid") return '<div class="sl_grid">' + list.map(function (r) { return '<div class="sl_cell' + ((r[1] || r[0]).length > 22 ? " sl_long" : "") + '"><b>' + esc(r[1] || r[0]) + '</b><span>' + esc(r[1] ? r[0] : "") + '</span></div>'; }).join("") + '</div>';
     return '<ul class="sl_facts">' + list.map(function (r) { return '<li>' + (r[1] ? "<b>" + esc(r[0]) + "</b> " + esc(r[1]) : esc(r[0])) + '</li>'; }).join("") + '</ul>';
   }
 
