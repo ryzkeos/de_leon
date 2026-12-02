@@ -119,6 +119,7 @@ app.UseAuthorization();
 
 app.MapRazorPages();
 app.MapApiEndpoints();
+app.MapSlideEndpoints();
 app.MapMediaEndpoints();
 
 app.Run();

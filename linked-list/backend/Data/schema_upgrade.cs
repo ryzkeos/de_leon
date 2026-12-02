@@ -27,6 +27,8 @@ public static class SchemaUpgrade
         }
         if (!wasOpen) connection.Close();
 
+        db.Database.ExecuteSqlRaw("CREATE TABLE IF NOT EXISTS Slides (UserId INTEGER NOT NULL, Id TEXT NOT NULL, Title TEXT NOT NULL, Body TEXT NOT NULL, NextId TEXT NULL, IsHead INTEGER NOT NULL, PRIMARY KEY (UserId, Id))");
+
         foreach (var (column, type) in ProfileColumns)
         {
             if (existing.Contains(column)) continue;
