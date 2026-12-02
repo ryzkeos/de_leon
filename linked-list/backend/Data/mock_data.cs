@@ -208,6 +208,29 @@ public static class MockData
         }
         db.SaveChanges();
 
+        AddDeck(db, admin.Id, new (string, string, string, string, string)[]
+        {
+            ("Season Opener", "Date: Dec 12\nVenue: Main Gym\nTeams: 8 programs", "Basketball", "aurora", "approved"),
+            ("Top Scorers", "Mark Reyes: 24 points\nAna Cruz: 21 points\nLeo Santos: 18 points", "Basketball", "court", "approved"),
+            ("Swim Meet", "Event: 100m freestyle\nRecord: 58.4 seconds\nHolder: Kim Lopez", "Swimming", "noir", "approved"),
+            ("Volleyball Finals", "Date: Dec 18\nVenue: School Grounds\nWinner gets the trophy", "Volleyball", "aurora", "approved")
+        });
+        if (students.Count > 1)
+        {
+            AddDeck(db, students[0].Id, new (string, string, string, string, string)[]
+            {
+                ("Football Roster", "Goalkeeper: Paolo Diaz\nDefense: Rico Tan\nStriker: Jay Ocampo", "Football", "court", "pending"),
+                ("Tennis Ladder", "Rank 1: Mia Chua\nRank 2: Ben Uy\nMatch day: Fridays", "Tennis", "noir", "pending"),
+                ("Track Day", "Event: 400m relay\nTime: 3 minutes 52 seconds", "Athletics", "aurora", "approved")
+            });
+            AddDeck(db, students[1].Id, new (string, string, string, string, string)[]
+            {
+                ("Badminton Open", "Date: Dec 15\nVenue: Covered Court\nEntry: Free", "Badminton", "aurora", "pending"),
+                ("Chess Club Cup", "Format: Swiss rounds\nRounds: 5", "Chess", "court", "rejected")
+            });
+        }
+        db.SaveChanges();
+
         var events = new (string Title, string Description, int Days, int Hour, string Location)[]
         {
             ("Midterm Week", "Exams for all subjects.", 7, 8, "Main Building"),
@@ -225,8 +248,21 @@ public static class MockData
         db.ActivityLogs.Add(new ActivityLog { UserId = admin.Id, Action = "Create", EntityType = "Mock Data", Details = "Loaded the mock data.", CreatedAtUtc = now });
         db.SaveChanges();
 
-        return $"Mock data loaded: {programs.Length} programs, {sections.Count} sections, {subjects.Count} subjects, {teachers.Count} teachers, {students.Count} students, {taskCount} tasks, {events.Length} events.\n"
+        return $"Mock data loaded: {programs.Length} programs, {sections.Count} sections, {subjects.Count} subjects, {teachers.Count} teachers, {students.Count} students, {taskCount} tasks, {events.Length} events, 3 slide decks.\n"
             + $"Teachers: teacher1@local.com to teacher{teachers.Count}@local.com with {TeacherPassword}. Students: student1@local.com to student{students.Count}@local.com with {StudentPassword}.";
+    }
+
+    private static void AddDeck(AppDbContext db, int userId, (string Title, string Body, string Sport, string Layout, string Status)[] items)
+    {
+        var ids = items.Select((_, i) => $"m{userId}_{i}").ToArray();
+        for (var i = 0; i < items.Length; i++)
+        {
+            db.Slides.Add(new SlideNode
+            {
+                UserId = userId, Id = ids[i], Title = items[i].Title, Body = items[i].Body, Sport = items[i].Sport,
+                Layout = items[i].Layout, Status = items[i].Status, NextId = i + 1 < ids.Length ? ids[i + 1] : null, IsHead = i == 0
+            });
+        }
     }
 
     private static AcademicProgram ProgramFor(AppDbContext db, string code, string name) =>
