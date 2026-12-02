@@ -5,7 +5,7 @@ using StudentTaskTracker.Services;
 
 namespace StudentTaskTracker.Api;
 
-public record SlideDto(string Id, string? Title, string? Body, string? Next);
+public record SlideDto(string Id, string? Title, string? Body, string? Next, string? Sport = null, string? Layout = null);
 public record SlideDeck(string? Head, List<SlideDto>? Nodes);
 
 public static class SlideEndpoints
@@ -22,7 +22,7 @@ public static class SlideEndpoints
             return Results.Ok(new
             {
                 head,
-                nodes = rows.Select(r => new { id = r.Id, title = r.Title, body = r.Body, next = r.NextId })
+                nodes = rows.Select(r => new { id = r.Id, title = r.Title, body = r.Body, sport = r.Sport, layout = r.Layout, next = r.NextId })
             });
         });
 
@@ -44,6 +44,8 @@ public static class SlideEndpoints
                     Id = n.Id,
                     Title = Clip(n.Title, 200),
                     Body = Clip(n.Body, 4000),
+                    Sport = Clip(n.Sport, 40),
+                    Layout = Clip(n.Layout, 40),
                     NextId = n.Next is not null && ids.Contains(n.Next) ? n.Next : null,
                     IsHead = n.Id == deck.Head
                 });
