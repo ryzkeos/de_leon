@@ -17,9 +17,20 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<SubtaskItem> Subtasks => Set<SubtaskItem>();
     public DbSet<SchoolEvent> Events => Set<SchoolEvent>();
     public DbSet<ActivityLog> ActivityLogs => Set<ActivityLog>();
+    public DbSet<SlideNode> Slides => Set<SlideNode>();
 
     protected override void OnModelCreating(ModelBuilder b)
     {
+        b.Entity<SlideNode>(e =>
+        {
+            e.ToTable("Slides");
+            e.HasKey(x => new { x.UserId, x.Id });
+            e.Property(x => x.Id).HasMaxLength(40);
+            e.Property(x => x.NextId).HasMaxLength(40);
+            e.Property(x => x.Title).HasMaxLength(200);
+            e.Property(x => x.Body).HasMaxLength(4000);
+        });
+
         b.Entity<AppUser>(e =>
         {
             e.HasIndex(x => x.Email).IsUnique();
