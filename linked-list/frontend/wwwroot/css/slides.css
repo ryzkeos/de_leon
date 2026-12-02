@@ -117,3 +117,19 @@
 .sl_cell span { text-transform: uppercase; letter-spacing: 0.06em; }
 .sl_grid:not([data-split]) .sl_cell b, .sl_grid:not([data-split]) .sl_cell span { display: block; overflow: hidden; white-space: nowrap; max-width: 100%; }
 .sl_grid[data-split] .sl_cell { overflow-wrap: anywhere; }
+.sl_options { display: flex; gap: var(--space_1); padding: var(--space_1); border: var(--border_width) solid var(--border); border-radius: 999px; background: var(--surface); }
+.sl_tabs { max-width: 22rem; }
+.sl_option { flex: 1 1 0; min-height: 2.5rem; padding: 0 var(--space_4); border: 0; border-radius: 999px; background: transparent; color: var(--text_muted); font-weight: 600; white-space: nowrap; cursor: pointer; transition: background var(--duration), color var(--duration); }
+.sl_option:hover { background: var(--surface_hover); color: var(--text); }
+.sl_option[aria-pressed="true"] { background: var(--accent); color: var(--accent_text); box-shadow: 0 1px 6px rgb(0 0 0 / 0.25); }
+.sl_option:focus-visible, .sl_tpl:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sl_tpls { gap: var(--space_3); }
+.sl_tpl { position: relative; display: flex; align-items: flex-end; justify-content: flex-start; flex: 1 1 7rem; min-height: 4.5rem; padding: var(--space_2) var(--space_3); overflow: hidden; border: var(--border_width) solid var(--border); border-radius: var(--radius_medium); box-shadow: none; font-size: var(--text_caption); letter-spacing: 0.04em; text-align: left; transition: transform var(--duration); }
+.sl_tpl:hover { transform: translateY(-2px); }
+.sl_tpl::before { content: ""; position: absolute; left: var(--space_3); top: var(--space_3); width: 1.5rem; height: 0.25rem; border-radius: 999px; background: var(--t_accent); box-shadow: 0 0.6rem 0 -0.02rem color-mix(in srgb, var(--t_fg) 35%, transparent); }
+.sl_tpl[aria-pressed="true"] { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sl_tpl[aria-pressed="true"]::after { content: "\2713"; position: absolute; right: var(--space_3); top: var(--space_2); color: var(--t_accent); font-weight: 700; }
+.sl_tpl_add { flex: 0 0 4.5rem; align-items: center; justify-content: center; background: transparent; border: 2px dashed var(--border_strong); color: var(--text_muted); font-size: 1.5rem; }
+.sl_tpl_add::before { display: none; }
+.sl_tpl_add:hover { border-color: var(--accent); color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .sl_tpl, .sl_option { transition: none; } .sl_tpl:hover { transform: none; } }
