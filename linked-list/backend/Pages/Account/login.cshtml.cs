@@ -65,6 +65,6 @@ public class LoginModel(AppDbContext db, PasswordService passwords, ActivityLogg
             UserClaims.Build(user),
             new AuthenticationProperties { IsPersistent = false });
 
-        return LocalRedirect(Url.IsLocalUrl(ReturnUrl) ? ReturnUrl! : "/slides");
+        return LocalRedirect(Url.IsLocalUrl(ReturnUrl) && ReturnUrl != "/" ? ReturnUrl! : "/slides");
     }
 }
