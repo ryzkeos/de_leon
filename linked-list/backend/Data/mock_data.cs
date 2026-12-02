@@ -210,23 +210,31 @@ public static class MockData
 
         AddDeck(db, admin.Id, new (string, string, string, string, string)[]
         {
-            ("Season Opener", "Date: Dec 12\nVenue: Main Gym\nTeams: 8 programs", "Basketball", "aurora", "approved"),
-            ("Top Scorers", "Mark Reyes: 24 points\nAna Cruz: 21 points\nLeo Santos: 18 points", "Basketball", "court", "approved"),
-            ("Swim Meet", "Event: 100m freestyle\nRecord: 58.4 seconds\nHolder: Kim Lopez", "Swimming", "noir", "approved"),
-            ("Volleyball Finals", "Date: Dec 18\nVenue: School Grounds\nWinner gets the trophy", "Volleyball", "aurora", "approved")
+            ("Basketball", "Inter program league 2026", "Basketball", "aurora/cover", "approved"),
+            ("How The Game Works", "Players: 5 per team\nQuarters: 4 of 10 minutes\nShot clock: 24 seconds\nFouls: 5 and you sit out", "Basketball", "aurora/list", "approved"),
+            ("Court And Gear", "Court: 28 x 15 m\nHoop: 3.05 m high\nBall: Size 7\nThree point line: 6.75 m", "Basketball", "aurora/grid", "approved"),
+            ("Football", "The world game on our grounds", "Football", "court/cover", "approved"),
+            ("Rules In Short", "Players: 11 per team\nMatch: 2 halves of 45 minutes\nOffside: Behind the last defender\nPenalty: 11 meters", "Football", "court/list", "approved"),
+            ("Pitch Facts", "Pitch: 105 x 68 m\nGoal: 7.32 x 2.44 m\nBall: Size 5\nSubstitutes: 5 allowed", "Football", "court/grid", "approved"),
+            ("Volleyball", "Spike. Set. Score.", "Volleyball", "noir/cover", "approved"),
+            ("Scoring And Rotation", "Sets: Best of 5\nPoints: First to 25\nTouches: 3 per side\nRotation: Clockwise after a won serve", "Volleyball", "noir/list", "approved"),
+            ("Net And Court", "Net height: 2.43 m\nCourt: 18 x 9 m\nPlayers: 6 per team\nLibero: 1 per team", "Volleyball", "noir/grid", "approved"),
+            ("Swimming", "Every lap counts", "Swimming", "aurora/cover", "approved"),
+            ("Four Strokes", "Freestyle: Fastest stroke\nBackstroke: On your back\nBreaststroke: Frog kick\nButterfly: Dolphin kick", "Swimming", "aurora/list", "approved"),
+            ("Pool Records", "100m free: 58.4 sec\n200m back: 2:12\nLap pool: 25 m\nLanes: 6", "Swimming", "aurora/grid", "approved")
         });
         if (students.Count > 1)
         {
             AddDeck(db, students[0].Id, new (string, string, string, string, string)[]
             {
-                ("Football Roster", "Goalkeeper: Paolo Diaz\nDefense: Rico Tan\nStriker: Jay Ocampo", "Football", "court", "pending"),
-                ("Tennis Ladder", "Rank 1: Mia Chua\nRank 2: Ben Uy\nMatch day: Fridays", "Tennis", "noir", "pending"),
-                ("Track Day", "Event: 400m relay\nTime: 3 minutes 52 seconds", "Athletics", "aurora", "approved")
+                ("Tennis", "Campus ladder season", "Tennis", "court/cover", "pending"),
+                ("Scoring", "Points: 15, 30, 40, game\nSets: Best of 3\nTiebreak: First to 7\nServe: Two tries", "Tennis", "court/list", "pending"),
+                ("Court Facts", "Court: 23.8 x 8.2 m\nNet: 0.91 m\nBall: 6.5 cm\nSurface: Hard", "Tennis", "court/grid", "approved")
             });
             AddDeck(db, students[1].Id, new (string, string, string, string, string)[]
             {
-                ("Badminton Open", "Date: Dec 15\nVenue: Covered Court\nEntry: Free", "Badminton", "aurora", "pending"),
-                ("Chess Club Cup", "Format: Swiss rounds\nRounds: 5", "Chess", "court", "rejected")
+                ("Badminton", "Open tournament", "Badminton", "noir/cover", "pending"),
+                ("Match Rules", "Game: First to 21\nWin by: 2 points\nMatch: Best of 3\nServe: Diagonal", "Badminton", "noir/list", "rejected")
             });
         }
         db.SaveChanges();
