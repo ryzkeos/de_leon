@@ -4,7 +4,10 @@
 }
 <link rel="stylesheet" href="~/_content/StudentTaskTracker.Ui/css/slides.css" />
 <div class="page_stack">
-    <ui-page-head title="Sports Slides" subtitle="Add sports information to your deck."></ui-page-head>
+    <div class="sl_top">
+        <ui-page-head title="Sports Slides" subtitle="Add sports information to your deck."></ui-page-head>
+        <div id="slides_tabs" class="sl_tabs_slot"></div>
+    </div>
     <div id="slides_root" class="slides" data-admin="@(User.IsAdmin() ? "true" : "false")"></div>
 </div>
 @section Scripts {

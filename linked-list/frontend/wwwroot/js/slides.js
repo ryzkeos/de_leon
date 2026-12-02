@@ -7,6 +7,7 @@
   var tpl_form = false;
   try { customs = JSON.parse(localStorage.getItem("sl_tpls") || "[]").filter(function (c) { return parseTpl(c); }); } catch (e) { customs = []; }
   var STATUS = { pending: "Pending", approved: "Approved", rejected: "Rejected" };
+  var tabs_el = document.getElementById("slides_tabs");
   var is_admin = root.getAttribute("data-admin") === "true";
   var uid = 0;
   var state = { head: null, nodes: [], cur: null };
@@ -156,9 +157,11 @@
 
   function tabs() {
     if (!is_admin) return "";
-    return '<div class="sl_options sl_tabs" role="group" aria-label="View">' + [["deck", "My Deck"], ["review", "Review"]].map(function (t) {
+    var h = '<div class="sl_options sl_tabs" role="group" aria-label="View">' + [["deck", "My Deck"], ["review", "Review"]].map(function (t) {
       return '<button type="button" class="sl_option" data-view="' + t[0] + '" aria-pressed="' + (view === t[0]) + '">' + t[1] + '</button>';
     }).join("") + '</div>';
+    if (tabs_el) { tabs_el.innerHTML = h; return ""; }
+    return h;
   }
 
   function empty(title, text, act, name) {
@@ -187,8 +190,8 @@
       '<div class="sl_chain" aria-label="Slides">' + chain + '<button type="button" class="sl_add_card" data-act="add-end" aria-label="Add slide at end">+</button></div>' +
       '<section class="sl_panel">' +
       '<div class="sl_head"><span class="sl_info">Slide ' + (idx + 1) + ' of ' + list.length + '</span><span class="sl_status" data-state="' + status + '"></span><button type="button" class="btn btn_secondary sl_present" data-act="present">Present</button></div>' +
-      tpls(cur) + stage(cur, "sl_stage", idx + 1) +
-      '<div class="sl_form">' +
+      stage(cur, "sl_stage", idx + 1) +
+      '<div class="sl_form">' + tpls(cur) +
       '<label class="sl_field"><input id="sl_sport" maxlength="40" placeholder=" " value="' + esc(cur.sport) + '"><span>Sport</span></label>' +
       '<label class="sl_field"><input id="sl_title" maxlength="200" placeholder=" " value="' + esc(cur.title) + '"><span>Title</span></label>' +
       '<label class="sl_field"><textarea id="sl_body" rows="5" maxlength="4000" placeholder=" ">' + esc(cur.body) + '</textarea><span>Details</span></label></div>' +
@@ -289,6 +292,13 @@
       if (!walk().some(function (n) { return n.status === "approved"; })) return toast("No approved slides to present yet.", "error");
       if (root.requestFullscreen) root.requestFullscreen().then(function () { presenting = true; render(); });
     }
+  });
+
+  if (tabs_el) tabs_el.addEventListener("click", function (e) {
+    var tab = e.target.closest("[data-view]");
+    if (!tab) return;
+    view = tab.getAttribute("data-view");
+    return view === "review" ? flush().then(loadReview) : load();
   });
 
   var rz;
