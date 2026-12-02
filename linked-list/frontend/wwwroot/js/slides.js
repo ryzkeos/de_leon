@@ -25,8 +25,12 @@
     if (p[0] !== "c" || !/^[0-9a-f]{6}$/i.test(p[1] || "") || !/^[0-9a-f]{6}$/i.test(p[2] || "")) return null;
     return { id: id, name: p.slice(3).join(":") || "Custom", bg: "#" + p[1], accent: "#" + p[2] };
   }
+  var KINDS = [["cover", "Cover"], ["list", "Info"], ["grid", "Grid"]];
+  function tid(l) { return String(l || "").split("/")[0]; }
+  function kind(l) { var k = String(l || "").split("/")[1]; return k === "cover" || k === "grid" ? k : "list"; }
+  function join(t, k) { var v = t + "/" + k; return v.length > 40 ? t.slice(0, 39 - k.length) + "/" + k : v; }
   function tplAttr(id) {
-    var t = parseTpl(id) || TPLS[0];
+    var t = parseTpl(tid(id)) || TPLS[0];
     if (!t.bg) return ' data-tpl="' + t.id + '"';
     return ' data-tpl="custom" style="--t_bg:' + t.bg + ";--t_fg:" + (lum(t.bg) > 0.5 ? "#111111" : "#f8f8f8") + ";--t_accent:" + t.accent + ";--t_on:" + (lum(t.accent) > 0.5 ? "#111111" : "#ffffff") + '"';
   }
@@ -42,7 +46,7 @@
 
   function insertAfter(node) {
     var fresh = make();
-    if (node) { fresh.layout = node.layout; fresh.next = node.next; node.next = fresh.id; } else { state.head = fresh.id; }
+    if (node) { fresh.layout = join(tid(node.layout), "list"); fresh.next = node.next; node.next = fresh.id; } else { state.head = fresh.id; }
     state.nodes.push(fresh);
     state.cur = fresh.id;
   }
@@ -96,8 +100,10 @@
   }
 
   function content(n) {
-    var list = rows(n.body);
-    if (!list.length) return '<p class="sl_none">No details yet</p>';
+    var list = rows(n.body), k = kind(n.layout);
+    if (!list.length) return k === "cover" ? "" : '<p class="sl_none">No details yet</p>';
+    if (k === "cover") return '<p class="sl_sub">' + esc(list[0][1] ? list[0][0] + ": " + list[0][1] : list[0][0]) + '</p>';
+    if (k === "grid") return '<div class="sl_grid">' + list.map(function (r) { return '<div class="sl_cell"><b>' + esc(r[1] || r[0]) + '</b><span>' + esc(r[1] ? r[0] : "") + '</span></div>'; }).join("") + '</div>';
     return '<ul class="sl_facts">' + list.map(function (r) { return '<li>' + (r[1] ? "<b>" + esc(r[0]) + "</b> " + esc(r[1]) : esc(r[0])) + '</li>'; }).join("") + '</ul>';
   }
 
@@ -107,17 +113,19 @@
   }
 
   function stage(n, id, num) {
-    return '<div class="sl_stage"' + (id ? ' id="' + id + '"' : "") + tplAttr(n.layout) + '>' + slide(n) + (num ? '<span class="sl_num">' + num + '</span>' : "") + '</div>';
+    return '<div class="sl_stage"' + (id ? ' id="' + id + '"' : "") + ' data-kind="' + kind(n.layout) + '"' + tplAttr(n.layout) + '>' + slide(n) + (num ? '<span class="sl_num">' + num + '</span>' : "") + '</div>';
   }
 
   function tpls(cur) {
-    var all = TPLS.concat(customs.map(parseTpl));
-    var t = parseTpl(cur.layout);
+    var all = TPLS.concat(customs.map(parseTpl)), cid = tid(cur.layout), ck = kind(cur.layout);
+    var t = parseTpl(cid);
     if (t && !all.some(function (x) { return x.id === t.id; })) all.push(t);
-    return '<div class="sl_tpls" role="group" aria-label="Template">' + all.map(function (x) {
-      return '<button type="button" class="sl_tpl" data-pick="' + esc(x.id) + '" aria-pressed="' + (x.id === cur.layout) + '"' + tplAttr(x.id) + '><span>' + esc(x.name) + '</span></button>';
+    return '<div class="sl_options" role="group" aria-label="Layout">' + KINDS.map(function (k) {
+      return '<button type="button" class="sl_option" data-lay="' + k[0] + '" aria-pressed="' + (k[0] === ck) + '">' + k[1] + '</button>';
+    }).join("") + '</div><div class="sl_tpls" role="group" aria-label="Template">' + all.map(function (x) {
+      return '<button type="button" class="sl_tpl" data-pick="' + esc(x.id) + '" aria-pressed="' + (x.id === cid) + '"' + tplAttr(x.id) + '><span>' + esc(x.name) + '</span></button>';
     }).join("") + (is_admin ? '<button type="button" class="sl_tpl sl_tpl_add" data-act="tpl-add" aria-label="Add template">+</button>' : "") +
-      (is_admin && tpl_form ? '<div class="sl_tpl_form"><label class="sl_field"><input id="sl_tpl_name" maxlength="20" placeholder=" "><span>Name</span></label><input type="color" id="sl_tpl_bg" value="#0b1020" aria-label="Background"><input type="color" id="sl_tpl_accent" value="#5eead4" aria-label="Accent"><button type="button" class="btn btn_primary" data-act="tpl-save">Save</button></div>' : "") + '</div>';
+      (is_admin && tpl_form ? '<div class="sl_tpl_form"><label class="sl_field"><input id="sl_tpl_name" maxlength="12" placeholder=" "><span>Name</span></label><input type="color" id="sl_tpl_bg" value="#0b1020" aria-label="Background"><input type="color" id="sl_tpl_accent" value="#5eead4" aria-label="Accent"><button type="button" class="btn btn_primary" data-act="tpl-save">Save</button></div>' : "") + '</div>';
   }
 
   function chip(s) { return '<span class="sl_chip" data-status="' + s + '">' + (STATUS[s] || STATUS.pending) + '</span>'; }
@@ -229,8 +237,10 @@
       return view === "review" ? flush().then(loadReview) : load();
     }
     var cur = get(state.cur);
+    var lp = e.target.closest("[data-lay]");
+    if (lp && cur) { cur.layout = join(tid(cur.layout), lp.getAttribute("data-lay")); cur.status = is_admin ? "approved" : "pending"; save(); return render(); }
     var tp = e.target.closest("[data-pick]");
-    if (tp && cur) { cur.layout = tp.getAttribute("data-pick"); cur.status = is_admin ? "approved" : "pending"; save(); return render(); }
+    if (tp && cur) { cur.layout = join(tp.getAttribute("data-pick"), kind(cur.layout)); cur.status = is_admin ? "approved" : "pending"; save(); return render(); }
     var btn = e.target.closest("[data-act]");
     if (!btn) return;
     if (btn.hasAttribute("data-confirm") && e.isTrusted) return;
@@ -239,11 +249,11 @@
     else if (act === "approve" || act === "reject") decide(btn);
     else if (act === "tpl-add" && is_admin) { tpl_form = !tpl_form; render(); }
     else if (act === "tpl-save" && is_admin && cur) {
-      var nm = (document.getElementById("sl_tpl_name").value || "Custom").replace(/:/g, "").trim().slice(0, 20) || "Custom";
+      var nm = (document.getElementById("sl_tpl_name").value || "Custom").replace(/[:\/]/g, "").trim().slice(0, 12) || "Custom";
       var id = "c:" + document.getElementById("sl_tpl_bg").value.slice(1) + ":" + document.getElementById("sl_tpl_accent").value.slice(1) + ":" + nm;
       if (customs.indexOf(id) < 0) customs.push(id);
       try { localStorage.setItem("sl_tpls", JSON.stringify(customs)); } catch (x) {}
-      tpl_form = false; cur.layout = id; cur.status = "approved"; save(); render();
+      tpl_form = false; cur.layout = join(id, kind(cur.layout)); cur.status = "approved"; save(); render();
     }
     else if (act === "next") step(1);
     else if (act === "prev") step(-1);
@@ -283,7 +293,7 @@
     if (dirty) return render();
     loading();
     request("/api/slides").then(function (data) {
-      state.nodes = (data.nodes || []).map(function (n) { return { id: n.id, title: n.title || "", body: n.body || "", sport: n.sport || "", layout: parseTpl(n.layout) ? n.layout : "aurora", status: n.status || "pending", next: n.next || null }; });
+      state.nodes = (data.nodes || []).map(function (n) { return { id: n.id, title: n.title || "", body: n.body || "", sport: n.sport || "", layout: parseTpl(tid(n.layout)) ? n.layout : "aurora", status: n.status || "pending", next: n.next || null }; });
       state.head = data.head && get(data.head) ? data.head : (state.nodes[0] ? state.nodes[0].id : null);
       if (!get(state.cur)) state.cur = state.head;
       if (view === "deck") render();
