@@ -2,9 +2,10 @@
   "use strict";
   var root = document.getElementById("slides_root");
   if (!root) return;
-  var SPORTS = ["Basketball", "Football", "Volleyball", "Swimming", "Tennis", "Athletics", "Other"];
-  var LAYOUTS = { facts: "Facts", stats: "Stats", roster: "Players", schedule: "Schedule" };
-  var HINTS = { facts: "One fact per line", stats: "Points: 24", roster: "Name: position", schedule: "Dec 12: finals" };
+  var TPLS = [{ id: "aurora", name: "Aurora" }, { id: "court", name: "Court" }, { id: "noir", name: "Noir" }];
+  var customs = [];
+  var tpl_form = false;
+  try { customs = JSON.parse(localStorage.getItem("sl_tpls") || "[]").filter(function (c) { return parseTpl(c); }); } catch (e) { customs = []; }
   var STATUS = { pending: "Pending", approved: "Approved", rejected: "Rejected" };
   var is_admin = root.getAttribute("data-admin") === "true";
   var uid = 0;
@@ -16,7 +17,19 @@
   var timer = null;
   var dirty = false;
 
-  function make() { return { id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) + (uid++), title: "", body: "", sport: SPORTS[0], layout: "facts", status: is_admin ? "approved" : "pending", next: null }; }
+  function make() { return { id: "n" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7) + (uid++), title: "", body: "", sport: "", layout: "aurora", status: is_admin ? "approved" : "pending", next: null }; }
+  function lum(h) { var n = parseInt(h.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) / 255; }
+  function parseTpl(id) {
+    for (var i = 0; i < TPLS.length; i++) if (TPLS[i].id === id) return TPLS[i];
+    var p = String(id || "").split(":");
+    if (p[0] !== "c" || !/^[0-9a-f]{6}$/i.test(p[1] || "") || !/^[0-9a-f]{6}$/i.test(p[2] || "")) return null;
+    return { id: id, name: p.slice(3).join(":") || "Custom", bg: "#" + p[1], accent: "#" + p[2] };
+  }
+  function tplAttr(id) {
+    var t = parseTpl(id) || TPLS[0];
+    if (!t.bg) return ' data-tpl="' + t.id + '"';
+    return ' data-tpl="custom" style="--t_bg:' + t.bg + ";--t_fg:" + (lum(t.bg) > 0.5 ? "#111111" : "#f8f8f8") + ";--t_accent:" + t.accent + ";--t_on:" + (lum(t.accent) > 0.5 ? "#111111" : "#ffffff") + '"';
+  }
   function get(id) { for (var i = 0; i < state.nodes.length; i++) if (state.nodes[i].id === id) return state.nodes[i]; return null; }
   function walk() { var out = [], n = state.head ? get(state.head) : null; while (n && out.indexOf(n) === -1) { out.push(n); n = n.next ? get(n.next) : null; } return out; }
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -29,7 +42,7 @@
 
   function insertAfter(node) {
     var fresh = make();
-    if (node) { fresh.next = node.next; node.next = fresh.id; } else { state.head = fresh.id; }
+    if (node) { fresh.layout = node.layout; fresh.next = node.next; node.next = fresh.id; } else { state.head = fresh.id; }
     state.nodes.push(fresh);
     state.cur = fresh.id;
   }
@@ -85,14 +98,26 @@
   function content(n) {
     var list = rows(n.body);
     if (!list.length) return '<p class="sl_none">No details yet</p>';
-    if (n.layout === "stats") return '<div class="sl_tiles">' + list.map(function (r) { return '<div class="sl_tile"><b>' + esc(r[1] || r[0]) + '</b><span>' + esc(r[1] ? r[0] : "") + '</span></div>'; }).join("") + '</div>';
-    if (n.layout === "roster") return '<div class="sl_cards">' + list.map(function (r) { return '<article class="sl_card"><b>' + esc(r[0]) + '</b><span>' + esc(r[1]) + '</span></article>'; }).join("") + '</div>';
-    if (n.layout === "schedule") return '<ol class="sl_line">' + list.map(function (r) { return '<li><time>' + esc(r[0]) + '</time><div><b>' + esc(r[1]) + '</b></div></li>'; }).join("") + '</ol>';
-    return '<ul class="sl_facts">' + list.map(function (r) { return '<li>' + esc(r[1] ? r[0] + ": " + r[1] : r[0]) + '</li>'; }).join("") + '</ul>';
+    return '<ul class="sl_facts">' + list.map(function (r) { return '<li>' + (r[1] ? "<b>" + esc(r[0]) + "</b> " + esc(r[1]) : esc(r[0])) + '</li>'; }).join("") + '</ul>';
   }
 
   function slide(n) {
-    return '<span class="sl_badge">' + esc(n.sport || "Other") + " · " + (LAYOUTS[n.layout] || LAYOUTS.facts) + '</span><h2 class="sl_title">' + esc(n.title.trim() || "Untitled") + '</h2><div class="sl_view">' + content(n) + '</div>';
+    var sp = (n.sport || "").trim();
+    return (sp ? '<span class="sl_badge">' + esc(sp) + '</span>' : "") + '<h2 class="sl_title">' + esc(n.title.trim() || "Untitled") + '</h2><div class="sl_view">' + content(n) + '</div>';
+  }
+
+  function stage(n, id, num) {
+    return '<div class="sl_stage"' + (id ? ' id="' + id + '"' : "") + tplAttr(n.layout) + '>' + slide(n) + (num ? '<span class="sl_num">' + num + '</span>' : "") + '</div>';
+  }
+
+  function tpls(cur) {
+    var all = TPLS.concat(customs.map(parseTpl));
+    var t = parseTpl(cur.layout);
+    if (t && !all.some(function (x) { return x.id === t.id; })) all.push(t);
+    return '<div class="sl_tpls" role="group" aria-label="Template">' + all.map(function (x) {
+      return '<button type="button" class="sl_tpl" data-pick="' + esc(x.id) + '" aria-pressed="' + (x.id === cur.layout) + '"' + tplAttr(x.id) + '><span>' + esc(x.name) + '</span></button>';
+    }).join("") + (is_admin ? '<button type="button" class="sl_tpl sl_tpl_add" data-act="tpl-add" aria-label="Add template">+</button>' : "") +
+      (is_admin && tpl_form ? '<div class="sl_tpl_form"><label class="sl_field"><input id="sl_tpl_name" maxlength="20" placeholder=" "><span>Name</span></label><input type="color" id="sl_tpl_bg" value="#0b1020" aria-label="Background"><input type="color" id="sl_tpl_accent" value="#5eead4" aria-label="Accent"><button type="button" class="btn btn_primary" data-act="tpl-save">Save</button></div>' : "") + '</div>';
   }
 
   function chip(s) { return '<span class="sl_chip" data-status="' + s + '">' + (STATUS[s] || STATUS.pending) + '</span>'; }
@@ -116,7 +141,7 @@
 
   function renderReview() {
     root.innerHTML = tabs() + (queue.length ? '<div class="sl_queue">' + queue.map(function (q, i) {
-      return '<article class="sl_review"><p class="sl_info">' + esc(q.owner) + '</p><div class="sl_stage">' + slide(q) + '</div><div class="sl_bar"><button type="button" class="btn btn_primary" data-act="approve" data-index="' + i + '">Approve</button><button type="button" class="btn btn_danger" data-act="reject" data-index="' + i + '">Reject</button></div></article>';
+      return '<article class="sl_review"><p class="sl_info">' + esc(q.owner) + '</p>' + stage(q) + '<div class="sl_bar"><button type="button" class="btn btn_primary" data-act="approve" data-index="' + i + '">Approve</button><button type="button" class="btn btn_danger" data-act="reject" data-index="' + i + '">Reject</button></div></article>';
     }).join("") + '</div>' : empty("Nothing To Review", "New information will show here."));
   }
 
@@ -129,19 +154,17 @@
     state.cur = cur.id;
     var idx = list.indexOf(cur);
     var chain = list.map(function (n, i) {
-      return '<button type="button" class="sl_node" data-id="' + n.id + '"' + (n === cur ? ' aria-current="true"' : "") + '><span class="sl_data"><span class="sl_idx">' + (i + 1) + " · " + esc(n.sport || "Other") + '</span><span class="sl_name">' + esc(n.title.trim() || "Untitled") + '</span>' + chip(n.status) + '</span><span class="sl_next">&bull;</span></button>';
+      return '<button type="button" class="sl_node" data-id="' + n.id + '"' + (n === cur ? ' aria-current="true"' : "") + '><span class="sl_data"><span class="sl_idx">' + (i + 1) + '</span><span class="sl_name">' + esc(n.title.trim() || "Untitled") + '</span>' + (n.status === "approved" ? "" : chip(n.status)) + '</span></button>';
     }).join('<span class="sl_arrow">&rarr;</span>');
     root.innerHTML = tabs() +
       '<div class="sl_chain" aria-label="Slides">' + chain + '<button type="button" class="sl_add_card" data-act="add-end" aria-label="Add slide at end">+</button></div>' +
       '<section class="sl_panel">' +
       '<div class="sl_head"><span class="sl_info">Slide ' + (idx + 1) + ' of ' + list.length + '</span><span class="sl_status" data-state="' + status + '"></span><button type="button" class="btn btn_secondary sl_present" data-act="present">Present</button></div>' +
-      '<div class="sl_stage" id="sl_stage">' + slide(cur) + '<span class="sl_num">' + (idx + 1) + '</span></div>' +
+      tpls(cur) + stage(cur, "sl_stage", idx + 1) +
       '<div class="sl_form">' +
-      options("sport", SPORTS.map(function (s) { return [s, s]; }), cur.sport) +
-      options("layout", Object.keys(LAYOUTS).map(function (k) { return [k, LAYOUTS[k]]; }), cur.layout) +
+      '<label class="sl_field"><input id="sl_sport" maxlength="40" placeholder=" " value="' + esc(cur.sport) + '"><span>Sport</span></label>' +
       '<label class="sl_field"><input id="sl_title" maxlength="200" placeholder=" " value="' + esc(cur.title) + '"><span>Title</span></label>' +
-      '<label class="sl_field"><textarea id="sl_body" rows="5" maxlength="4000" placeholder=" ">' + esc(cur.body) + '</textarea><span>Details</span></label>' +
-      '<p class="sl_info" id="sl_hint">' + HINTS[cur.layout] + '</p></div>' +
+      '<label class="sl_field"><textarea id="sl_body" rows="5" maxlength="4000" placeholder=" ">' + esc(cur.body) + '</textarea><span>Details</span></label></div>' +
       '<div class="sl_bar">' +
       '<button type="button" class="btn btn_secondary" data-act="prev"' + (idx === 0 ? " disabled" : "") + '>Prev</button>' +
       '<button type="button" class="btn btn_secondary" data-act="next"' + (idx === list.length - 1 ? " disabled" : "") + '>Next</button>' +
@@ -156,19 +179,21 @@
   function changed(node) {
     node.status = is_admin ? "approved" : "pending";
     save();
-    var stage = document.getElementById("sl_stage");
-    var num = stage.querySelector(".sl_num").outerHTML;
-    stage.innerHTML = slide(node) + num;
+    var el = document.getElementById("sl_stage");
+    var num = el.querySelector(".sl_num").outerHTML;
+    el.innerHTML = slide(node) + num;
     var card = root.querySelector('.sl_node[aria-current="true"]');
-    card.querySelector(".sl_idx").textContent = card.querySelector(".sl_idx").textContent.split(" · ")[0] + " · " + node.sport;
     card.querySelector(".sl_name").textContent = node.title.trim() || "Untitled";
-    card.querySelector(".sl_chip").outerHTML = chip(node.status);
+    var old = card.querySelector(".sl_chip");
+    if (old) old.remove();
+    if (node.status !== "approved") card.querySelector(".sl_data").insertAdjacentHTML("beforeend", chip(node.status));
   }
 
   root.addEventListener("input", function (e) {
     var cur = get(state.cur);
     if (!cur) return;
     if (e.target.id === "sl_title") cur.title = e.target.value;
+    else if (e.target.id === "sl_sport") cur.sport = e.target.value;
     else if (e.target.id === "sl_body") cur.body = e.target.value;
     else return;
     changed(cur);
@@ -204,20 +229,22 @@
       return view === "review" ? flush().then(loadReview) : load();
     }
     var cur = get(state.cur);
-    var pick = e.target.closest("[data-sport], [data-layout]");
-    if (pick && cur) {
-      var key = pick.hasAttribute("data-sport") ? "sport" : "layout";
-      cur[key] = pick.getAttribute("data-" + key);
-      pick.parentNode.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", String(b === pick)); });
-      document.getElementById("sl_hint").textContent = HINTS[cur.layout];
-      return changed(cur);
-    }
+    var tp = e.target.closest("[data-pick]");
+    if (tp && cur) { cur.layout = tp.getAttribute("data-pick"); cur.status = is_admin ? "approved" : "pending"; save(); return render(); }
     var btn = e.target.closest("[data-act]");
     if (!btn) return;
     if (btn.hasAttribute("data-confirm") && e.isTrusted) return;
     var act = btn.getAttribute("data-act");
     if (act === "retry") view === "review" ? loadReview() : load();
     else if (act === "approve" || act === "reject") decide(btn);
+    else if (act === "tpl-add" && is_admin) { tpl_form = !tpl_form; render(); }
+    else if (act === "tpl-save" && is_admin && cur) {
+      var nm = (document.getElementById("sl_tpl_name").value || "Custom").replace(/:/g, "").trim().slice(0, 20) || "Custom";
+      var id = "c:" + document.getElementById("sl_tpl_bg").value.slice(1) + ":" + document.getElementById("sl_tpl_accent").value.slice(1) + ":" + nm;
+      if (customs.indexOf(id) < 0) customs.push(id);
+      try { localStorage.setItem("sl_tpls", JSON.stringify(customs)); } catch (x) {}
+      tpl_form = false; cur.layout = id; cur.status = "approved"; save(); render();
+    }
     else if (act === "next") step(1);
     else if (act === "prev") step(-1);
     else if (act === "add" || act === "add-end") {
@@ -256,7 +283,7 @@
     if (dirty) return render();
     loading();
     request("/api/slides").then(function (data) {
-      state.nodes = (data.nodes || []).map(function (n) { return { id: n.id, title: n.title || "", body: n.body || "", sport: n.sport || "Other", layout: LAYOUTS[n.layout] ? n.layout : "facts", status: n.status || "pending", next: n.next || null }; });
+      state.nodes = (data.nodes || []).map(function (n) { return { id: n.id, title: n.title || "", body: n.body || "", sport: n.sport || "", layout: parseTpl(n.layout) ? n.layout : "aurora", status: n.status || "pending", next: n.next || null }; });
       state.head = data.head && get(data.head) ? data.head : (state.nodes[0] ? state.nodes[0].id : null);
       if (!get(state.cur)) state.cur = state.head;
       if (view === "deck") render();
