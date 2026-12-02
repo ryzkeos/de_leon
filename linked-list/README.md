@@ -14,6 +14,8 @@ The app is C# on .NET Razor Pages over SQLite through Entity Framework Core. The
 
 The shared pieces other systems can reuse are the tag helpers (`ui-button`, `ui-field`, `ui-icon`, `ui-page-head`, `ui-section-head`, `ui-table-wrapper`, `ui-empty-state`, `ui-chip`, `ui-modal`, `ui-image-field`), the `ui-row` Row for same-type children (`justify` defaults to evenly, children expand to fill the parent, a lone child spans the full width, and `wrap` is off by default), the `ui-date-field`, `ui-time-field` and `ui-date-time-field` pickers with their shared popover in `pickers.js` (stored values stay `YYYY-MM-DD`, `HH:mm` and `YYYY-MM-DDTHH:mm`), the `TextFormat.Format` title case rules, the one icon set, the token based styles, the `app.js` behaviors and the backend services.
 
+Signing in opens a sports slide deck. Each user adds, edits and deletes their own slides. New or changed slides stay pending until an admin approves or rejects them, and only approved slides are presented. Admin slides are approved on save.
+
 ## Credits
 
 - Author: ryzkeos

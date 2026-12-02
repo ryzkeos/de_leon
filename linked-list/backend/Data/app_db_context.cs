@@ -29,6 +29,9 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.NextId).HasMaxLength(40);
             e.Property(x => x.Title).HasMaxLength(200);
             e.Property(x => x.Body).HasMaxLength(4000);
+            e.Property(x => x.Sport).HasMaxLength(40);
+            e.Property(x => x.Layout).HasMaxLength(40);
+            e.Property(x => x.Status).HasMaxLength(10);
         });
 
         b.Entity<AppUser>(e =>

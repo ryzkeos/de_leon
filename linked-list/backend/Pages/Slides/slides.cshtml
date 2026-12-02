@@ -4,9 +4,9 @@
 }
 <link rel="stylesheet" href="~/_content/StudentTaskTracker.Ui/css/slides.css" />
 <div class="page_stack">
-    <ui-page-head title="Slides" subtitle="Each slide is a node. Click text to edit."></ui-page-head>
-    <div id="slides_root" class="slides"></div>
+    <ui-page-head title="Sports Slides" subtitle="Add sports information to your deck."></ui-page-head>
+    <div id="slides_root" class="slides" data-admin="@(User.IsAdmin() ? "true" : "false")"></div>
 </div>
 @section Scripts {
-    <script src="~/_content/StudentTaskTracker.Ui/js/slides.js"></script>
+    <script src="~/_content/StudentTaskTracker.Ui/js/slides.js" defer></script>
 }

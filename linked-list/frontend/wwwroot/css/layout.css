@@ -639,3 +639,11 @@
     color: var(--accent_text);
   }
 }
+
+.auth_grid {
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 0 7rem, color-mix(in srgb, var(--accent) 35%, transparent) 7rem calc(7rem + 2px), transparent calc(7rem + 2px)),
+    linear-gradient(to right, transparent calc(50% - 1px), color-mix(in srgb, var(--accent) 30%, transparent) 50%, transparent calc(50% + 1px)),
+    repeating-linear-gradient(to right, color-mix(in srgb, var(--accent) 7%, transparent) 0 4rem, transparent 4rem 8rem);
+  background-size: 100% 100%;
+}
