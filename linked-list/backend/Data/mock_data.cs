@@ -208,6 +208,41 @@ public static class MockData
         }
         db.SaveChanges();
 
+        AddDeck(db, admin.Id, new (string, string, string, string, string)[]
+        {
+            ("Basketball", "Inter Program League 2026", "Basketball", "aurora/cover", "approved"),
+            ("How the Game Works", "Players: 5 Per Team\nQuarters: 4 of 10 Minutes\nShot Clock: 24 Seconds\nFouls: 5 and You Sit Out", "Basketball", "aurora/list", "approved"),
+            ("Court and Gear", "Court: 28 × 15 M\nHoop: 3.05 M High\nBall: Size 7\nThree Point Line: 6.75 M", "Basketball", "aurora/grid", "approved"),
+            ("In Summary", "Basketball is a fast game of five against five. Teams score by shooting the ball through the hoop, and the team with more points after four quarters wins. Games are played at a quick pace.", "Basketball", "aurora/sum", "approved"),
+            ("Football", "The World Game on Our Grounds", "Football", "court/cover", "approved"),
+            ("Rules in Short", "Players: 11 Per Team\nMatch: 2 Halves of 45 Minutes\nOffside: Behind the Last Defender\nPenalty: 11 M", "Football", "court/list", "approved"),
+            ("Pitch Facts", "Pitch: 105 × 68 M\nGoal: 7.32 × 2.44 M\nBall: Size 5\nSubstitutes: 5 Allowed", "Football", "court/grid", "approved"),
+            ("In Summary", "Football is played by two teams of eleven. The goal is to put the ball in the other net, and the team with more goals after two halves wins. Draws can go to penalties.", "Football", "court/sum", "approved"),
+            ("Volleyball", "Spike. Set. Score.", "Volleyball", "noir/cover", "approved"),
+            ("Scoring and Rotation", "Sets: Best of 5\nPoints: First to 25\nTouches: 3 Per Side\nRotation: Clockwise After a Won Serve", "Volleyball", "noir/list", "approved"),
+            ("Net and Court", "Net Height: 2.43 M\nCourt: 18 × 9 M\nPlayers: 6 Per Team\nLibero: 1 Per Team", "Volleyball", "noir/grid", "approved"),
+            ("In Summary", "Volleyball is played over a net by two teams of six. A team scores by landing the ball on the other side, and the first to win three sets takes the match. Every rally counts.", "Volleyball", "noir/sum", "approved"),
+            ("Swimming", "Every Lap Counts", "Swimming", "aurora/cover", "approved"),
+            ("Four Strokes", "Freestyle: Fastest Stroke\nBackstroke: On Your Back\nBreaststroke: Frog Kick\nButterfly: Dolphin Kick", "Swimming", "aurora/list", "approved"),
+            ("Pool Records", "100m Free: 58.4 Seconds\n200m Back: 2:12\nLap Pool: 25 M\nLanes: 6", "Swimming", "aurora/grid", "approved"),
+            ("In Summary", "Swimming races test speed and technique over set distances. Each stroke has its own rules, and the swimmer who touches the wall first wins. Times are recorded to the tenth of a second.", "Swimming", "aurora/sum", "approved")
+        });
+        if (students.Count > 1)
+        {
+            AddDeck(db, students[0].Id, new (string, string, string, string, string)[]
+            {
+                ("Tennis", "Campus Ladder Season", "Tennis", "court/cover", "pending"),
+                ("Scoring", "Points: 15, 30, 40, Game\nSets: Best of 3\nTiebreak: First to 7\nServe: Two Tries", "Tennis", "court/list", "pending"),
+                ("Court Facts", "Court: 23.8 × 8.2 M\nNet: 0.91 M\nBall: 6.5 Centimeters\nSurface: Hard", "Tennis", "court/grid", "approved")
+            });
+            AddDeck(db, students[1].Id, new (string, string, string, string, string)[]
+            {
+                ("Badminton", "Open Tournament", "Badminton", "noir/cover", "pending"),
+                ("Match Rules", "Game: First to 21\nWin by: 2 Points\nMatch: Best of 3\nServe: Diagonal", "Badminton", "noir/list", "rejected")
+            });
+        }
+        db.SaveChanges();
+
         var events = new (string Title, string Description, int Days, int Hour, string Location)[]
         {
             ("Midterm Week", "Exams for all subjects.", 7, 8, "Main Building"),
@@ -225,8 +260,21 @@ public static class MockData
         db.ActivityLogs.Add(new ActivityLog { UserId = admin.Id, Action = "Create", EntityType = "Mock Data", Details = "Loaded the mock data.", CreatedAtUtc = now });
         db.SaveChanges();
 
-        return $"Mock data loaded: {programs.Length} programs, {sections.Count} sections, {subjects.Count} subjects, {teachers.Count} teachers, {students.Count} students, {taskCount} tasks, {events.Length} events.\n"
+        return $"Mock data loaded: {programs.Length} programs, {sections.Count} sections, {subjects.Count} subjects, {teachers.Count} teachers, {students.Count} students, {taskCount} tasks, {events.Length} events, 3 slide decks.\n"
             + $"Teachers: teacher1@local.com to teacher{teachers.Count}@local.com with {TeacherPassword}. Students: student1@local.com to student{students.Count}@local.com with {StudentPassword}.";
+    }
+
+    private static void AddDeck(AppDbContext db, int userId, (string Title, string Body, string Sport, string Layout, string Status)[] items)
+    {
+        var ids = items.Select((_, i) => $"m{userId}_{i}").ToArray();
+        for (var i = 0; i < items.Length; i++)
+        {
+            db.Slides.Add(new SlideNode
+            {
+                UserId = userId, Id = ids[i], Title = items[i].Title, Body = items[i].Body, Sport = items[i].Sport,
+                Layout = items[i].Layout, Status = items[i].Status, NextId = i + 1 < ids.Length ? ids[i + 1] : null, IsHead = i == 0
+            });
+        }
     }
 
     private static AcademicProgram ProgramFor(AppDbContext db, string code, string name) =>
