@@ -133,3 +133,7 @@
 .sl_tpl_add::before { display: none; }
 .sl_tpl_add:hover { border-color: var(--accent); color: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .sl_tpl, .sl_option { transition: none; } .sl_tpl:hover { transform: none; } }
+.sl_top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space_4); }
+.sl_top > :first-child { flex: 1 1 auto; min-width: 0; }
+.sl_tabs_slot { flex: 0 0 auto; }
+@media (max-width: 40rem) { .sl_tabs_slot { flex: 1 1 100%; } .sl_tabs { max-width: none; } }
