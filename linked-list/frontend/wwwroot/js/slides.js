@@ -156,7 +156,7 @@
 
   function tabs() {
     if (!is_admin) return "";
-    return '<div class="sl_options" role="group" aria-label="View">' + [["deck", "My Deck"], ["review", "Review"]].map(function (t) {
+    return '<div class="sl_options sl_tabs" role="group" aria-label="View">' + [["deck", "My Deck"], ["review", "Review"]].map(function (t) {
       return '<button type="button" class="sl_option" data-view="' + t[0] + '" aria-pressed="' + (view === t[0]) + '">' + t[1] + '</button>';
     }).join("") + '</div>';
   }
