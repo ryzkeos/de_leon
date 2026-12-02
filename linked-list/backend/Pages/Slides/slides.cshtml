@@ -1,0 +1,12 @@
+@page "/slides"
+@{
+    ViewData["Title"] = "Slides";
+}
+<link rel="stylesheet" href="~/_content/StudentTaskTracker.Ui/css/slides.css" />
+<div class="page_stack">
+    <ui-page-head title="Slides" subtitle="Each slide is a node. Click text to edit."></ui-page-head>
+    <div id="slides_root" class="slides"></div>
+</div>
+@section Scripts {
+    <script src="~/_content/StudentTaskTracker.Ui/js/slides.js"></script>
+}
