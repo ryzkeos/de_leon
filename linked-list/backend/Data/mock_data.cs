@@ -213,32 +213,52 @@ public static class MockData
             ("Basketball", "Inter Program League 2026", "Basketball", "aurora/cover", "approved"),
             ("How the Game Works", "Players: 5 Per Team\nQuarters: 4 of 10 Minutes\nShot Clock: 24 Seconds\nFouls: 5 and You Sit Out", "Basketball", "aurora/list", "approved"),
             ("Court and Gear", "Court: 28 × 15 M\nHoop: 3.05 M High\nBall: Size 7\nThree Point Line: 6.75 M", "Basketball", "aurora/grid", "approved"),
+            ("Positions", "Point Guard: Runs the Offense\nShooting Guard: Scores From Range\nSmall Forward: Flexible Scorer\nPower Forward: Inside Presence\nCenter: Rebounds and Blocks", "Basketball", "aurora/list", "approved"),
+            ("Scoring", "Free Throw: 1 Point\nField Goal: 2 Points\nThree Pointer: 3 Points\nOvertime: 5 Minutes", "Basketball", "aurora/grid", "approved"),
+            ("Common Violations", "Travel: Moving Without Dribbling\nDouble Dribble: Dribbling Twice\nBackcourt: No Return Over Half\nThree Seconds: Limit in the Paint", "Basketball", "aurora/list", "approved"),
+            ("Time Rules", "Quarter: 10 Minutes\nHalftime: 15 Minutes\nTimeouts: 7 Per Team\nShot Clock: 24 Seconds", "Basketball", "aurora/grid", "approved"),
+            ("Team Roles", "Coach: Plans the Game\nCaptain: Speaks to Referees\nReferee: Enforces Rules\nScorer: Tracks Points and Fouls", "Basketball", "aurora/list", "approved"),
             ("In Summary", "Basketball is a fast game of five against five. Teams score by shooting the ball through the hoop, and the team with more points after four quarters wins. Games are played at a quick pace.", "Basketball", "aurora/sum", "approved"),
             ("Football", "The World Game on Our Grounds", "Football", "court/cover", "approved"),
             ("Rules in Short", "Players: 11 Per Team\nMatch: 2 Halves of 45 Minutes\nOffside: Behind the Last Defender\nPenalty: 11 M", "Football", "court/list", "approved"),
             ("Pitch Facts", "Pitch: 105 × 68 M\nGoal: 7.32 × 2.44 M\nBall: Size 5\nSubstitutes: 5 Allowed", "Football", "court/grid", "approved"),
+            ("Positions", "Goalkeeper: Guards the Net\nDefender: Stops Attacks\nMidfielder: Links the Team\nForward: Scores Goals", "Football", "court/list", "approved"),
+            ("Match Cards", "Yellow: Warning\nRed: Sent Off\nTwo Yellows: One Red\nVAR: Reviews Key Calls", "Football", "court/grid", "approved"),
+            ("Restarts", "Kick Off: Starts Each Half\nThrow In: Ball Over Touchline\nGoal Kick: Ball Over Goal Line\nCorner Kick: Defender Last Touch", "Football", "court/list", "approved"),
+            ("Match Time", "Half: 45 Minutes\nHalftime: 15 Minutes\nExtra Time: 2 × 15 Minutes\nShootout: 5 Kicks Each", "Football", "court/grid", "approved"),
+            ("Team Roles", "Captain: Wears the Armband\nCoach: Sets the Tactics\nReferee: Controls the Match\nLinesman: Flags Offside", "Football", "court/list", "approved"),
             ("In Summary", "Football is played by two teams of eleven. The goal is to put the ball in the other net, and the team with more goals after two halves wins. Draws can go to penalties.", "Football", "court/sum", "approved"),
             ("Volleyball", "Spike. Set. Score.", "Volleyball", "noir/cover", "approved"),
             ("Scoring and Rotation", "Sets: Best of 5\nPoints: First to 25\nTouches: 3 Per Side\nRotation: Clockwise After a Won Serve", "Volleyball", "noir/list", "approved"),
             ("Net and Court", "Net Height: 2.43 M\nCourt: 18 × 9 M\nPlayers: 6 Per Team\nLibero: 1 Per Team", "Volleyball", "noir/grid", "approved"),
+            ("Positions", "Setter: Runs the Offense\nOutside Hitter: Main Attacker\nMiddle Blocker: Blocks at the Net\nOpposite: Attacks From the Right\nLibero: Defensive Specialist", "Volleyball", "noir/list", "approved"),
+            ("Basic Skills", "Serve: Starts the Rally\nPass: Receives the Serve\nSet: Places the Ball\nSpike: Attacks Over the Net", "Volleyball", "noir/grid", "approved"),
+            ("Common Faults", "Net Touch: Touching the Net\nFoot Fault: Stepping on the Line\nDouble Hit: Two Touches in a Row\nFour Touches: Limit is Three", "Volleyball", "noir/list", "approved"),
+            ("Match Time", "Set: First to 25\nFinal Set: First to 15\nWin By: 2 Points\nTimeouts: 2 Per Set", "Volleyball", "noir/grid", "approved"),
+            ("Team Roles", "Captain: Speaks to Referees\nCoach: Plans the Rotation\nReferee: Controls the Match\nScorer: Records Points", "Volleyball", "noir/list", "approved"),
             ("In Summary", "Volleyball is played over a net by two teams of six. A team scores by landing the ball on the other side, and the first to win three sets takes the match. Every rally counts.", "Volleyball", "noir/sum", "approved"),
             ("Swimming", "Every Lap Counts", "Swimming", "aurora/cover", "approved"),
             ("Four Strokes", "Freestyle: Fastest Stroke\nBackstroke: On Your Back\nBreaststroke: Frog Kick\nButterfly: Dolphin Kick", "Swimming", "aurora/list", "approved"),
             ("Pool Records", "100m Free: 58.4 Seconds\n200m Back: 2:12\nLap Pool: 25 M\nLanes: 6", "Swimming", "aurora/grid", "approved"),
+            ("Race Distances", "Sprint: 50 M\nMiddle: 100 M and 200 M\nDistance: 400 M and Above\nRelay: 4 Swimmers", "Swimming", "aurora/list", "approved"),
+            ("Starts and Turns", "Start: Dive From Block\nBackstroke Start: In the Water\nTurn: Touch the Wall\nFinish: Touch With Hand", "Swimming", "aurora/grid", "approved"),
+            ("Gear", "Cap: Reduces Drag\nGoggles: Protect the Eyes\nSuit: Streamlined Fit\nKickboard: For Training", "Swimming", "aurora/list", "approved"),
+            ("Race Rules", "False Start: Disqualified\nFreestyle: Any Stroke\nMedley: All Four Strokes\nLanes: Stay in Your Own", "Swimming", "aurora/grid", "approved"),
+            ("Team Roles", "Coach: Plans Training\nStarter: Begins the Race\nTimekeeper: Records Times\nJudge: Checks Strokes", "Swimming", "aurora/list", "approved"),
             ("In Summary", "Swimming races test speed and technique over set distances. Each stroke has its own rules, and the swimmer who touches the wall first wins. Times are recorded to the tenth of a second.", "Swimming", "aurora/sum", "approved")
         });
         if (students.Count > 1)
         {
             AddDeck(db, students[0].Id, new (string, string, string, string, string)[]
             {
-                ("Tennis", "Campus Ladder Season", "Tennis", "court/cover", "pending"),
-                ("Scoring", "Points: 15, 30, 40, Game\nSets: Best of 3\nTiebreak: First to 7\nServe: Two Tries", "Tennis", "court/list", "pending"),
-                ("Court Facts", "Court: 23.8 × 8.2 M\nNet: 0.91 M\nBall: 6.5 Centimeters\nSurface: Hard", "Tennis", "court/grid", "approved")
+                ("Fast Break", "Push: Move the Ball Up Court\nLead: Find the Wide Runner\nFinish: Layup or Pass\nGoal: Score Before the Defense Sets", "Basketball", "aurora/list", "pending"),
+                ("Zone Defense", "Base: 2-3 Zone\nGuard: Cover an Area\nBest Against: Weak Shooters\nWeak Spot: Corners", "Basketball", "aurora/list", "pending"),
+                ("Free Throws", "Distance: 4.6 M\nAttempts: 2 After a Foul\nTime: 10 Seconds\nRebound: Wait for the Miss", "Basketball", "aurora/grid", "approved")
             });
             AddDeck(db, students[1].Id, new (string, string, string, string, string)[]
             {
-                ("Badminton", "Open Tournament", "Badminton", "noir/cover", "pending"),
-                ("Match Rules", "Game: First to 21\nWin by: 2 Points\nMatch: Best of 3\nServe: Diagonal", "Badminton", "noir/list", "rejected")
+                ("Block and Dig", "Block: Stop the Spike at the Net\nDig: Save a Hard Hit\nCover: Back Up the Blocker\nCall: Talk Every Rally", "Volleyball", "noir/list", "pending"),
+                ("Serve Types", "Float: No Spin\nJump: Strong and Fast\nUnderhand: Easy Start\nAim: Open Spaces", "Volleyball", "noir/grid", "rejected")
             });
         }
         db.SaveChanges();
