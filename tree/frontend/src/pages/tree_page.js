@@ -59,7 +59,7 @@ export function mount_tree_page(container) {
     }
   }
 
-  const panel = create_node_panel({ model, state, on_select: (id) => activate(id), on_toggle_pick: toggle_pick });
+  const panel = create_node_panel({ model, state, on_select: (id) => activate(id), on_toggle_pick: toggle_pick, on_created: show_created });
   const pick_bar = create_pick_bar({ model, state, on_toggle_pick: toggle_pick });
 
   async function expand_with_feedback(id) {
@@ -100,6 +100,23 @@ export function mount_tree_page(container) {
       canvas.reveal([...path.map((step) => step.id), ...(model.get(id).children || [])]);
     } catch {
       toast('Could not open that node. Try again.', 'error');
+    }
+  }
+
+  async function show_created({ node, parent, stats }) {
+    if (destroyed) return;
+    toast(`${node.name} was added.`);
+    model.add_node(parent);
+    panel.invalidate();
+    apply_stats(stats);
+    try {
+      await model.refresh_children(parent.id);
+      await model.expand(parent.id);
+      select(node.id);
+      canvas.focus_node(node.id);
+      canvas.reveal([parent.id, node.id]);
+    } catch {
+      toast('The tree could not refresh. Reload the page to see the change.', 'error');
     }
   }
 
@@ -146,6 +163,13 @@ export function mount_tree_page(container) {
     players: stat_card('Players Available'),
     picked: stat_card('In Your Delegation')
   };
+  let tree_levels = 0;
+  const apply_stats = (stats) => {
+    tree_levels = stats.levels;
+    cards.levels.value.textContent = format_number(stats.levels);
+    cards.nodes.value.textContent = format_number(stats.nodes);
+    cards.players.value.textContent = format_number(stats.players);
+  };
   const stat_row = h('div', { class: 'stat_row' }, ...Object.values(cards).map((card) => card.el));
 
   const tree_body = h('div', { class: 'tree_body' });
@@ -171,9 +195,7 @@ export function mount_tree_page(container) {
     render_loading: tree_skeleton,
     render: (data) => {
       canvas?.destroy();
-      cards.levels.value.textContent = format_number(data.stats.levels);
-      cards.nodes.value.textContent = format_number(data.stats.nodes);
-      cards.players.value.textContent = format_number(data.stats.players);
+      apply_stats(data.stats);
       state.selected_id = data.root.id;
       state.focus_id = data.root.id;
       canvas = create_tree_canvas({
@@ -182,7 +204,7 @@ export function mount_tree_page(container) {
         on_activate: activate,
         on_key,
         on_layout: (deepest) => {
-          tree_note.textContent = text(`Level ${deepest} of ${data.stats.levels} open`);
+          tree_note.textContent = text(`Level ${deepest} of ${tree_levels} open`);
         }
       });
       requestAnimationFrame(() => {

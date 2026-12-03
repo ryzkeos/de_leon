@@ -6,7 +6,7 @@ export function route(method, pattern, handler, options = {}) {
     keys.push(key);
     return '([^/]+)';
   });
-  routes.push({ method, regex: new RegExp(`^${source}$`), keys, handler, auth: options.auth !== false });
+  routes.push({ method, regex: new RegExp(`^${source}$`), keys, handler, auth: options.auth !== false, admin: options.admin === true });
 }
 
 export function find_route(method, pathname) {

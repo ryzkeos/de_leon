@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS users (
   avatar_file TEXT,
   avatar_name TEXT,
   avatar_size INTEGER,
+  is_admin INTEGER NOT NULL DEFAULT 0,
   created_at TEXT NOT NULL,
   last_login_at TEXT
 );
@@ -56,6 +57,10 @@ CREATE TABLE IF NOT EXISTS picks (
 );
 CREATE INDEX IF NOT EXISTS idx_picks_user ON picks(user_id);
 `);
+
+if (!db.prepare('PRAGMA table_info(users)').all().some((column) => column.name === 'is_admin')) {
+  db.exec('ALTER TABLE users ADD COLUMN is_admin INTEGER NOT NULL DEFAULT 0');
+}
 
 export function transaction(work) {
   db.exec('BEGIN');

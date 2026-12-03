@@ -38,6 +38,14 @@ export function create_tree_model(on_change = () => {}) {
     return node.promise;
   }
 
+  async function refresh_children(id) {
+    const list = await fetch_children(id);
+    const node = nodes.get(id);
+    node.children = list.map((child) => add_node(child).id);
+    node.child_count = list.length;
+    node.failed = false;
+  }
+
   function close(id) {
     open.delete(id);
     const node = nodes.get(id);
@@ -129,6 +137,7 @@ export function create_tree_model(on_change = () => {}) {
     path_to,
     layout,
     load_children,
+    refresh_children,
     expand,
     collapse,
     collapse_below,

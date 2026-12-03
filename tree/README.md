@@ -20,6 +20,7 @@ The app is plain Node 22 with the built in `node:sqlite` and a frontend of vanil
 - Open Team Sports, then a sport, a division and a role. Search finds a sport, a role or a player and opens its path.
 - Select a player to see the profile and the stats, then add the player to your delegation.
 - Open Delegation to review or remove your picks.
+- As the admin, select any node and use Add (a child on the next level) or Add Another (a node on the same level) in the side panel.
 - Use the profile popout in the header to go Home, open Profile or log out.
 
 ### Seed scripts
@@ -49,3 +50,7 @@ Run these in the `tree` folder. Every script is safe to run again, nothing gets 
 
 - Split the seed into `seed` (admin only), `seed:info` (the tree and a demo delegation) and `seed:reset` (wipe everything).
 - The server now creates only the admin on start, so the tree is loaded with `seed:info`.
+
+### v0.3 (2026-12-03)
+
+- Added admin controls to add nodes on any level of the tree.

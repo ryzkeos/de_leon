@@ -7,6 +7,8 @@ import { button } from '../common/button.js';
 import { empty_state } from '../common/states.js';
 import { skeleton } from '../common/states.js';
 import { node_name } from './tree_canvas.js';
+import { session } from '../../state/session.js';
+import { open_node_form } from './node_form.js';
 
 const HINTS = {
   event: 'Open a sport type to start.',
@@ -23,7 +25,7 @@ function fact_row(label, value) {
   return h('div', { class: 'fact_row' }, h('dt', { class: 'fact_key' }, text(label)), h('dd', { class: 'fact_value', title: value instanceof Node ? null : or_placeholder(value) }, content));
 }
 
-export function create_node_panel({ model, state, on_select, on_toggle_pick }) {
+export function create_node_panel({ model, state, on_select, on_toggle_pick, on_created }) {
   const el = h('section', { class: 'card node_panel', 'aria-label': 'Node details' });
   const cache = new Map();
   let request = 0;
@@ -114,6 +116,17 @@ export function create_node_panel({ model, state, on_select, on_toggle_pick }) {
     return h('div', { class: 'node_panel_action' }, h('div', { class: 'row' }, action), full ? h('p', { class: 'node_panel_note' }, text(`${role.name} is full. Remove a player first.`)) : null);
   }
 
+  function admin_block(node) {
+    if (!session.get().user?.is_admin) return null;
+    const parent = model.parent_of(node.id);
+    const add_button = (target, label) => button({ label, icon: 'plus', variant: 'secondary', on_click: () => open_node_form({ parent: target, on_created }) });
+    const buttons = [
+      node.depth < MAX_LEVEL ? add_button(node, `Add ${level_for_depth(node.depth + 1).label}`) : null,
+      parent ? add_button(parent, `Add Another ${level_for_depth(node.depth).label}`) : null
+    ].filter(Boolean);
+    return h('div', { class: 'node_panel_block' }, h('h3', { class: 'node_panel_subhead' }, text('Admin')), h('div', { class: 'node_panel_admin' }, ...buttons));
+  }
+
   function update() {
     const node = model.get(state.selected_id);
     if (!node) {
@@ -140,7 +153,8 @@ export function create_node_panel({ model, state, on_select, on_toggle_pick }) {
         node.kind === 'player' ? player_block(node) : null,
         node.kind === 'stat' ? stat_block(node) : null,
         h('p', { class: 'node_panel_hint' }, text(HINTS[node.kind])),
-        action_block(node)
+        action_block(node),
+        admin_block(node)
       );
     };
 

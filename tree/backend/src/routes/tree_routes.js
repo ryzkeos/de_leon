@@ -1,6 +1,7 @@
 import { route } from '../lib/router.js';
-import { send_json } from '../lib/http.js';
+import { send_json, read_json } from '../lib/http.js';
 import { bad_request, not_found } from '../lib/api_error.js';
+import { add_child_node } from '../services/node_service.js';
 import { get_children, get_node_details, get_path, get_root, search_nodes, tree_stats } from '../services/tree_service.js';
 
 function node_id(params) {
@@ -38,3 +39,13 @@ route('GET', '/api/tree/nodes/:id/path', ({ res, params }) => {
   if (path.length === 0) throw not_found();
   send_json(res, 200, { path });
 });
+
+route(
+  'POST',
+  '/api/tree/nodes/:id/children',
+  async ({ req, res, params }) => {
+    const id = node_id(params);
+    send_json(res, 201, add_child_node(id, await read_json(req)));
+  },
+  { admin: true }
+);
