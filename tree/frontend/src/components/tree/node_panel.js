@@ -46,14 +46,14 @@ export function create_node_panel({ model, state, on_select, on_toggle_pick, on_
   function facts_block(node, details, failed, retry) {
     const level = level_for_depth(node.depth);
     const parent = model.parent_of(node.id);
-    const siblings = parent?.children ? parent.children.length - 1 : 0;
+    const siblings = model.siblings_of(node.id).length - 1;
     const waiting = h('span', { class: 'fact_wait' }, skeleton('skeleton_inline'));
     const unavailable = 'Unavailable';
     const rows = [
       fact_row('Level', `${node.depth} of ${MAX_LEVEL}`),
       fact_row('Parent', parent ? node_name(parent) : 'None, this is the root'),
       fact_row('Children', format_number(node.child_count)),
-      fact_row('Siblings', parent ? format_number(siblings) : 'None'),
+      fact_row('Siblings', siblings ? format_number(siblings) : 'None'),
       fact_row('Subtree Size', details ? format_number(details.subtree_size) : failed ? unavailable : waiting.cloneNode(true)),
       fact_row('Height', details ? format_number(details.height) : failed ? unavailable : waiting)
     ];
@@ -122,7 +122,7 @@ export function create_node_panel({ model, state, on_select, on_toggle_pick, on_
     const add_button = (target, label) => button({ label, icon: 'plus', variant: 'secondary', on_click: () => open_node_form({ parent: target, on_created }) });
     const buttons = [
       node.depth < MAX_LEVEL ? add_button(node, `Add ${level_for_depth(node.depth + 1).label}`) : null,
-      parent ? add_button(parent, `Add Another ${level_for_depth(node.depth).label}`) : null
+      add_button(parent ?? null, `Add Another ${level_for_depth(node.depth).label}`)
     ].filter(Boolean);
     return h('div', { class: 'node_panel_block' }, h('h3', { class: 'node_panel_subhead' }, text('Admin')), h('div', { class: 'node_panel_admin' }, ...buttons));
   }
