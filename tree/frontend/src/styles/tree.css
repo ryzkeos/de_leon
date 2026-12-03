@@ -432,6 +432,13 @@
   font-weight: 700;
 }
 
+.node_panel_admin,
+.node_form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space_2);
+}
+
 .node_panel_block {
   display: flex;
   flex-direction: column;

@@ -4,8 +4,13 @@ import { hash_password } from '../services/password_service.js';
 import { create_user, find_user_by_email } from '../services/user_service.js';
 import { EVENT, make_generator } from './tree_data.js';
 
+const grant_admin = (email) => db.prepare('UPDATE users SET is_admin = 1 WHERE email = ?').run(email);
+
 export async function seed_admin() {
-  if (find_user_by_email(config.seed_admin_email)) return false;
+  if (find_user_by_email(config.seed_admin_email)) {
+    grant_admin(config.seed_admin_email);
+    return false;
+  }
   const user = create_user({
     email: config.seed_admin_email,
     password_hash: await hash_password(config.seed_admin_password),
@@ -13,6 +18,7 @@ export async function seed_admin() {
     last_name: 'Ruenz',
     school: 'College of Computing'
   });
+  grant_admin(config.seed_admin_email);
   return Boolean(user);
 }
 

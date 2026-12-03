@@ -1,7 +1,7 @@
 import http from 'node:http';
 import { config } from './config.js';
 import './db.js';
-import { ApiError } from './lib/api_error.js';
+import { ApiError, forbidden } from './lib/api_error.js';
 import { parse_cookies, send_json } from './lib/http.js';
 import { find_route } from './lib/router.js';
 import { serve_static } from './lib/static_files.js';
@@ -60,6 +60,7 @@ async function handle(req, res) {
   if (entry.auth) {
     user = user_for_token(parse_cookies(req.headers.cookie)[SESSION_COOKIE]);
     if (!user) throw new ApiError(401, 'unauthorized', 'Log in to continue.');
+    if (entry.admin && !user.is_admin) throw forbidden();
   }
   await entry.handler({ req, res, url, params, user });
 }

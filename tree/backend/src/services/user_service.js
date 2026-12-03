@@ -11,6 +11,7 @@ export function public_user(row) {
   return {
     id: row.id,
     email: row.email,
+    is_admin: Boolean(row.is_admin),
     first_name: row.first_name,
     last_name: row.last_name,
     school: row.school || '',
