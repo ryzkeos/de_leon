@@ -43,9 +43,8 @@ public class ProfileModel(AppDbContext db, PasswordService passwords, ActivityLo
         [StringLength(60, ErrorMessage = "Use 60 characters or less.")]
         public string LastName { get; set; } = "";
 
-        [Required(ErrorMessage = "Enter your school number.")]
         [StringLength(30, ErrorMessage = "Use 30 characters or less.")]
-        public string SchoolNumber { get; set; } = "";
+        public string? SchoolNumber { get; set; }
 
         [StringLength(30, ErrorMessage = "Use 30 characters or less.")]
         public string? Phone { get; set; }
@@ -82,7 +81,7 @@ public class ProfileModel(AppDbContext db, PasswordService passwords, ActivityLo
             FirstName = user.FirstName,
             MiddleName = user.MiddleName,
             LastName = user.LastName,
-            SchoolNumber = user.Profile?.SchoolNumber ?? "",
+            SchoolNumber = user.Profile?.SchoolNumber,
             Phone = user.Profile?.Phone,
             Department = user.Profile?.Department,
             ProgramId = user.Profile?.ProgramId,
@@ -101,14 +100,21 @@ public class ProfileModel(AppDbContext db, PasswordService passwords, ActivityLo
         if (user is null) return NotFound();
         await LoadOptionsAsync(user);
 
-        var number = Input.SchoolNumber.Trim();
-        if (await db.Profiles.AnyAsync(p => p.SchoolNumber == number && p.UserId != user.Id))
+        var number = (Input.SchoolNumber ?? "").Trim();
+        if (IsStudent && number.Length == 0)
+            ModelState.AddModelError("Input.SchoolNumber", "Enter your school number.");
+        if (number.Length > 0 && await db.Profiles.AnyAsync(p => p.SchoolNumber == number && p.UserId != user.Id))
             ModelState.AddModelError("Input.SchoolNumber", "This number is already registered.");
         if (Input.ProgramId is not null && !await db.Programs.AnyAsync(p => p.Id == Input.ProgramId))
             ModelState.AddModelError("Input.ProgramId", "Pick a program from the list.");
         if (Input.SectionId is not null && !await db.Sections.AnyAsync(s => s.Id == Input.SectionId))
             ModelState.AddModelError("Input.SectionId", "Pick a section from the list.");
-        if (!ModelState.IsValid) return Page();
+        if (!ModelState.IsValid)
+        {
+            TempData["toast_kind"] = "error";
+            TempData["toast"] = "Check the marked fields.";
+            return Page();
+        }
 
         user.FirstName = Input.FirstName.Trim();
         user.MiddleName = PageHelpers.Clean(Input.MiddleName);
@@ -143,7 +149,7 @@ public class ProfileModel(AppDbContext db, PasswordService passwords, ActivityLo
             FirstName = user.FirstName,
             MiddleName = user.MiddleName,
             LastName = user.LastName,
-            SchoolNumber = user.Profile?.SchoolNumber ?? "",
+            SchoolNumber = user.Profile?.SchoolNumber,
             Phone = user.Profile?.Phone,
             Department = user.Profile?.Department,
             ProgramId = user.Profile?.ProgramId,
