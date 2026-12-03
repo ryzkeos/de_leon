@@ -95,6 +95,7 @@ export function complete_registration(ticket_id: number, user: SessionUser, acce
 
 export function check_in(ticket_id: number, user: SessionUser) {
   const ticket = get_ticket(ticket_id);
+  assert_owner_or_staff(user, ticket);
   if (ticket.status !== "registered") throw conflict("Only registered tickets can join the event.");
   if (get_event(ticket.event_id).status !== "running") throw conflict("The event is not running.");
   db.prepare("UPDATE tickets SET status = 'joined', joined_at = ? WHERE id = ?").run(now_iso(), ticket_id);

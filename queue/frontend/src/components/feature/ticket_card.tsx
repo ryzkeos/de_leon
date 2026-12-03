@@ -17,7 +17,7 @@ import type { EventItem, Ticket } from "@/types/models";
 
 const STEP_HELP: Record<string, string> = {
   issued: "Finish your registration to confirm this ticket.",
-  registered: "You are registered. Check in at the event to join.",
+  registered: "You are registered. Join the event when it is running.",
   joined: "You have joined. Your number is queued after you finish.",
   finished: "You finished. The next free booth will call your number.",
   claimed: "Claimed. Nothing else to do.",
@@ -71,6 +71,19 @@ export function TicketCard({ ticket, on_changed, show_event_link = true }: { tic
     }
   }
 
+  async function join() {
+    set_busy(true);
+    try {
+      await api_post(`/tickets/${ticket.id}/check_in`);
+      toast("You joined the event.");
+      on_changed();
+    } catch (error) {
+      toast(error_message(error), "error");
+    } finally {
+      set_busy(false);
+    }
+  }
+
   async function cancel() {
     set_busy(true);
     try {
@@ -112,9 +125,10 @@ export function TicketCard({ ticket, on_changed, show_event_link = true }: { tic
         </div>
       ) : null}
       <p className="muted">{format_text("Issued")} {format_date_time(ticket.created_at)}</p>
-      {ticket.status === "issued" || can_cancel ? (
+      {ticket.status === "issued" || ticket.status === "registered" || can_cancel ? (
         <Row>
           {ticket.status === "issued" ? <Button variant="primary" loading={busy} onClick={() => void start_registration()}>Finish Registration</Button> : null}
+          {ticket.status === "registered" ? <Button variant="primary" loading={busy} disabled={ticket.event.status !== "running"} onClick={() => void join()}>Join Event</Button> : null}
           {can_cancel ? <Button variant="danger" onClick={() => set_cancel_open(true)}>Cancel Ticket</Button> : null}
         </Row>
       ) : null}

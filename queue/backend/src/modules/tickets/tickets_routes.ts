@@ -57,7 +57,7 @@ export async function tickets_routes(app: FastifyInstance): Promise<void> {
   });
 
   app.post("/api/tickets/:id/check_in", async (request) => {
-    const user = require_user(request, "admin", "staff");
+    const user = require_user(request);
     const { id } = parse_input(params_schema, request.params);
     return { ticket: check_in(id, user) };
   });
