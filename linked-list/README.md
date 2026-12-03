@@ -1,20 +1,33 @@
-# Student Task Tracker
+# Sports Deck
 
-Keep every school task in one place.
+Build, review and present sports slides.
 
 ## About
 
-Student Task Tracker replaces scattered notes with one system. Students list their tasks, break them into subtasks, set due dates and reminders, link each task to a subject, and see what is late, due today or done. Teachers send one task to every student in a subject. Admins manage users, programs, sections, terms, subjects and read the activity log.
+Sports Deck is a slide app for sports information. Signing in opens the user's own deck. The left navigation shows the slides as a tree grouped by sport, and each slide can be added, edited, deleted and presented. A slide uses a cover, info, grid or summary layout with a template.
 
-The roles are student, teacher and admin, and the backend enforces every permission through the page folder policies, the authorize attributes on the page models and a check of the account on every request. The student owns the tasks and the subtasks, enrolls in subjects, and sees the schedule and the events. The teacher sees everything a student sees, assigns tasks to a subject's students and manages the events. The admin also manages the users, the roles, the programs, the sections, the terms, the subjects and the activity log.
+New or changed slides stay pending until an admin approves or rejects them, and only approved slides are presented. Admin slides are approved on save. The review tab lists only the pending slides whose sport already exists in the reviewing admin's deck.
 
-The school data is stored in a SQLite file at `backend/data/student_task_tracker.db`, created on the first run. The tables cover the users, the profiles, the programs, the sections, the terms, the subjects, the weekly meetings, the enrollments, the tasks, the subtasks, the events and the activity logs. Dates are stored in UTC and shown in the time zone set by `App:TimeZoneId`.
+The backend still holds the earlier task, subject, schedule and event pages, but the navigation shows only Slides, plus Users for admins. The roles are student, teacher and admin, and the backend enforces the permissions.
+
+## Usage
+
+Run these inside `linked-list`:
+
+- `npm start` runs the app on port 5080.
+- `npm run seed` creates the admin.
+- `npm run seed:info` adds the demo data, including the sports decks.
+- `npm run seed:reset` wipes all data.
+
+Pick a slide in the tree, then edit the sport, title and details. For the info and grid layouts, write one item per line, such as `Players: 5 Per Team`. Admins can add custom templates, which are listed only in the browser that made them.
+
+## Technical notes
+
+The school data is stored in a SQLite file at `backend/data/student_task_tracker.db`, created on the first run. The tables cover the users, the profiles, the programs, the sections, the terms, the subjects, the weekly meetings, the enrollments, the tasks, the subtasks, the events, the activity logs and the slides. Dates are stored in UTC and shown in the time zone set by `App:TimeZoneId`.
 
 The app is C# on .NET Razor Pages over SQLite through Entity Framework Core. The backend folder holds the web app, the database and the JSON API. The frontend folder is a Razor class library with the shared tag helpers, the icons, the design tokens, the styles and the scripts. The app listens on `http://0.0.0.0:5080`, and a JSON API sits under `/api` behind the session cookie.
 
 The shared pieces other systems can reuse are the tag helpers (`ui-button`, `ui-field`, `ui-icon`, `ui-page-head`, `ui-section-head`, `ui-table-wrapper`, `ui-empty-state`, `ui-chip`, `ui-modal`, `ui-image-field`), the `ui-row` Row for same-type children (`justify` defaults to evenly, children expand to fill the parent, a lone child spans the full width, and `wrap` is off by default), the `ui-date-field`, `ui-time-field` and `ui-date-time-field` pickers with their shared popover in `pickers.js` (stored values stay `YYYY-MM-DD`, `HH:mm` and `YYYY-MM-DDTHH:mm`), the `TextFormat.Format` title case rules, the one icon set, the token based styles, the `app.js` behaviors and the backend services.
-
-Signing in opens a sports slide deck. Each user adds, edits and deletes their own slides. New or changed slides stay pending until an admin approves or rejects them, and only approved slides are presented. Admin slides are approved on save.
 
 ## Credits
 
@@ -60,3 +73,8 @@ Signing in opens a sports slide deck. Each user adds, edits and deletes their ow
 - Made sport, title and details plain inputs and simplified the slide cards.
 - Added demo slide decks to the mock data with approved, pending and rejected slides for the review demo.
 - Added cover, info, grid and summary slide layouts, with sports decks in the mock data that go cover, info, grid per sport.
+- Added a slide tree in the left navigation grouped by sport, with edit and delete icons.
+- Expanded the demo decks to nine slides per sport.
+- Limited the review list to sports already in the admin's deck.
+- Moved the deck and review tabs to the page header and applied a green theme.
+- Fixed profile saving for staff and admins without a school number.
