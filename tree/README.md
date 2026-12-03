@@ -4,7 +4,7 @@ Pick the players who represent you at the IT Olympics.
 
 ## About
 
-Sports Delegation turns the picking of players into a tree you can walk. The event sits at the top. Open it to see the types of sport, open a sport to see its divisions, open a division to see the roles, and open a role to see every player who plays it. A player opens into the stats, so a pick is made with the numbers in front of you.
+Sports Delegation turns the picking of players into a tree you can walk. Events sit at the top, and the admin can add more than one. Open it to see the types of sport, open a sport to see its divisions, open a division to see the roles, and open a role to see every player who plays it. A player opens into the stats, so a pick is made with the numbers in front of you.
 
 The tree has seven levels: the event, the type, the sport, the division, the role, the player and the stat. Only the branch you open is drawn, and opening one node closes its siblings, so the path you follow stays in focus. A ruler above the tree marks the level you reached, the lines between nodes show the parent and child links, and the side panel shows the path, the number of nodes below and the height of the node you selected.
 
@@ -20,7 +20,7 @@ The app is plain Node 22 with the built in `node:sqlite` and a frontend of vanil
 - Open Team Sports, then a sport, a division and a role. Search finds a sport, a role or a player and opens its path.
 - Select a player to see the profile and the stats, then add the player to your delegation.
 - Open Delegation to review or remove your picks.
-- As the admin, select any node and use Add (a child on the next level) or Add Another (a node on the same level) in the side panel.
+- As the admin, select any node and use Add (a child on the next level) or Add Another (a node on the same level) in the side panel. Select an event and use Add Another Event to create a new one with its venue, dates and host.
 - Use the profile popout in the header to go Home, open Profile or log out.
 
 ### Seed scripts
@@ -54,3 +54,7 @@ Run these in the `tree` folder. Every script is safe to run again, nothing gets 
 ### v0.3 (2026-12-03)
 
 - Added admin controls to add nodes on any level of the tree.
+
+### v0.4 (2026-12-03)
+
+- Added the Add Another Event control for the admin, so the tree can hold more than one event.

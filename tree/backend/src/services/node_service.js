@@ -46,6 +46,28 @@ function refresh_headline(player_id) {
   db.prepare('UPDATE nodes SET meta = ? WHERE id = ?').run(JSON.stringify(meta), player_id);
 }
 
+export function add_event_node(body) {
+  const level = LEVELS[0];
+  const fields = {};
+  const name = clean_text(body.name, 60);
+  const meta = { venue: clean_text(body.venue, 80), dates: clean_text(body.dates, 60), host: clean_text(body.host, 80) };
+  if (!name) fields.name = 'Enter a name.';
+  if (!meta.venue) fields.venue = 'Enter the venue.';
+  if (!meta.dates) fields.dates = 'Enter the dates.';
+  if (!meta.host) fields.host = 'Enter the host.';
+  if (Object.keys(fields).length > 0) throw bad_request('Check the highlighted fields.', fields);
+
+  const duplicate = db.prepare('SELECT id FROM nodes WHERE parent_id IS NULL AND lower(name) = lower(?)').get(name);
+  if (duplicate) throw conflict('Check the highlighted fields.', { name: 'This name is already used here.' });
+
+  const { next } = db.prepare('SELECT COALESCE(MAX(position) + 1, 0) AS next FROM nodes WHERE parent_id IS NULL').get();
+  const result = db
+    .prepare('INSERT INTO nodes (parent_id, kind, name, depth, position, meta) VALUES (NULL, ?, ?, ?, ?, ?)')
+    .run(level.kind, name, level.depth, next, JSON.stringify(meta));
+
+  return { node: get_node(Number(result.lastInsertRowid)), parent: null, stats: tree_stats() };
+}
+
 export function add_child_node(parent_id, body) {
   const parent = get_node(parent_id);
   if (!parent) throw not_found();

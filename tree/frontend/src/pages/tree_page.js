@@ -106,15 +106,18 @@ export function mount_tree_page(container) {
   async function show_created({ node, parent, stats }) {
     if (destroyed) return;
     toast(`${node.name} was added.`);
-    model.add_node(parent);
+    if (parent) model.add_node(parent);
+    else model.add_root(node);
     panel.invalidate();
     apply_stats(stats);
     try {
-      await model.refresh_children(parent.id);
-      await model.expand(parent.id);
+      if (parent) {
+        await model.refresh_children(parent.id);
+        await model.expand(parent.id);
+      }
       select(node.id);
       canvas.focus_node(node.id);
-      canvas.reveal([parent.id, node.id]);
+      canvas.reveal(parent ? [parent.id, node.id] : [node.id]);
     } catch {
       toast('The tree could not refresh. Reload the page to see the change.', 'error');
     }
@@ -151,9 +154,10 @@ export function mount_tree_page(container) {
     icon: 'collapse',
     variant: 'secondary',
     on_click: () => {
-      model.collapse_all();
-      select(model.root_id);
-      canvas?.reveal([model.root_id]);
+      const event_id = model.path_to(state.selected_id)[0]?.id ?? model.root_ids[0];
+      model.collapse_all(event_id);
+      select(event_id);
+      canvas?.reveal([event_id]);
     }
   });
 
@@ -188,16 +192,16 @@ export function mount_tree_page(container) {
   view = async_view(tree_body, {
     loader: async () => {
       const data = await fetch_root();
-      model.set_root(data.root);
-      await model.expand(data.root.id);
+      data.roots.forEach(model.add_root);
+      await model.expand(data.roots[0].id);
       return data;
     },
     render_loading: tree_skeleton,
     render: (data) => {
       canvas?.destroy();
       apply_stats(data.stats);
-      state.selected_id = data.root.id;
-      state.focus_id = data.root.id;
+      state.selected_id = data.roots[0].id;
+      state.focus_id = data.roots[0].id;
       canvas = create_tree_canvas({
         model,
         state,

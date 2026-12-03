@@ -96,7 +96,7 @@ export function mount_delegation_page(container) {
     h(
       'div',
       { class: 'page_stack' },
-      page_head({ title: 'Delegation', subtitle: 'Review the players you picked for the IT Olympics.', actions: button({ label: 'Open Tree', icon: 'tree', variant: 'secondary', href: '/' }) }),
+      page_head({ title: 'Delegation', subtitle: 'Review the players you picked.', actions: button({ label: 'Open Tree', icon: 'tree', variant: 'secondary', href: '/' }) }),
       stats,
       h('section', { class: 'card', 'aria-label': 'Roster' }, section_head({ title: 'Roster', note }), body)
     )

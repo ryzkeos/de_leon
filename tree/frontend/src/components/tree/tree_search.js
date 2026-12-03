@@ -61,12 +61,12 @@ export function create_tree_search({ on_reveal }) {
     }
     items.forEach((item, index) => {
       const level = level_for_kind(item.node.kind);
-      const path = item.path.slice(1).join(' / ');
+      const path = item.path.join(' / ');
       const row = h(
         'li',
         { class: 'search_option', role: 'option', id: `${list_id}_${index}`, 'aria-selected': 'false' },
         h('span', { class: `search_badge level_${item.node.depth}` }, icon(level.icon)),
-        h('span', { class: 'search_text' }, h('span', { class: 'search_name', title: node_name(item.node) }, node_name(item.node)), h('span', { class: 'search_path', title: path }, path || 'IT Olympics')),
+        h('span', { class: 'search_text' }, h('span', { class: 'search_name', title: node_name(item.node) }, node_name(item.node)), h('span', { class: 'search_path', title: path }, path || 'Top Level')),
         h('span', { class: 'chip' }, text(level.label))
       );
       row.addEventListener('mousedown', (event) => event.preventDefault());

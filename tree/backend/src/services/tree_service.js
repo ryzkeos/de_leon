@@ -19,9 +19,8 @@ export function shape_node(row) {
   };
 }
 
-export function get_root() {
-  const row = db.prepare(`SELECT ${COLUMNS} FROM nodes n WHERE n.parent_id IS NULL ORDER BY n.id LIMIT 1`).get();
-  return row ? shape_node(row) : null;
+export function get_roots() {
+  return db.prepare(`SELECT ${COLUMNS} FROM nodes n WHERE n.parent_id IS NULL ORDER BY n.position, n.id`).all().map(shape_node);
 }
 
 export function get_node(id) {
@@ -64,9 +63,7 @@ export function get_node_details(id) {
        SELECT COUNT(*) AS size, MAX(depth) AS deepest FROM sub`
     )
     .get(id);
-  const siblings = node.parent_id
-    ? db.prepare('SELECT COUNT(*) AS total FROM nodes WHERE parent_id = ?').get(node.parent_id).total - 1
-    : 0;
+  const siblings = db.prepare('SELECT COUNT(*) AS total FROM nodes WHERE parent_id IS ?').get(node.parent_id).total - 1;
   return {
     node,
     path,

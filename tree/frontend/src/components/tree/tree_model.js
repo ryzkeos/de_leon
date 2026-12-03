@@ -4,7 +4,7 @@ import { MAX_LEVEL } from '../../shared/constants.js';
 export function create_tree_model(on_change = () => {}) {
   const nodes = new Map();
   const open = new Set();
-  let root_id = null;
+  const root_ids = [];
 
   function add_node(raw) {
     const existing = nodes.get(raw.id);
@@ -56,8 +56,7 @@ export function create_tree_model(on_change = () => {}) {
     const node = nodes.get(id);
     if (!node || node.child_count === 0) return;
     await load_children(id);
-    const parent = nodes.get(node.parent_id);
-    parent?.children?.forEach((sibling) => {
+    siblings_of(id).forEach((sibling) => {
       if (sibling !== id) close(sibling);
     });
     open.add(id);
@@ -75,20 +74,20 @@ export function create_tree_model(on_change = () => {}) {
     on_change();
   }
 
-  function collapse_all() {
+  function collapse_all(keep_id) {
     open.clear();
-    if (root_id !== null) open.add(root_id);
+    if (keep_id !== undefined) open.add(keep_id);
     on_change();
   }
 
-  function set_root(raw) {
-    root_id = raw.id;
+  function add_root(raw) {
+    if (!root_ids.includes(raw.id)) root_ids.push(raw.id);
     add_node(raw);
   }
 
   const get = (id) => nodes.get(id);
   const parent_of = (id) => nodes.get(nodes.get(id)?.parent_id);
-  const siblings_of = (id) => parent_of(id)?.children || [id];
+  const siblings_of = (id) => (nodes.get(id)?.parent_id === null ? root_ids : parent_of(id)?.children || [id]);
 
   function path_to(id) {
     const path = [];
@@ -124,7 +123,7 @@ export function create_tree_model(on_change = () => {}) {
       return y;
     }
 
-    if (root_id !== null) place(root_id);
+    root_ids.forEach(place);
     const width = pad * 2 + MAX_LEVEL * w + (MAX_LEVEL - 1) * gap_x;
     const height = pad * 2 + ruler + Math.max(rows, 1) * h + Math.max(rows - 1, 0) * gap_y;
     return { positions, order, edges, width, height, deepest };
@@ -142,11 +141,11 @@ export function create_tree_model(on_change = () => {}) {
     collapse,
     collapse_below,
     collapse_all,
-    set_root,
+    add_root,
     add_node,
     is_open: (id) => open.has(id),
-    get root_id() {
-      return root_id;
+    get root_ids() {
+      return root_ids;
     }
   };
 }
