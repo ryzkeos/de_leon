@@ -100,6 +100,9 @@ public class ProfileModel(AppDbContext db, PasswordService passwords, ActivityLo
         if (user is null) return NotFound();
         await LoadOptionsAsync(user);
 
+        var shown = new[] { "Input.FirstName", "Input.MiddleName", "Input.LastName", "Input.SchoolNumber", "Input.Phone", "Input.Department", "Input.ProgramId", "Input.SectionId", "Input.YearLevel" };
+        foreach (var key in ModelState.Keys.Where(k => !shown.Contains(k) || (!IsStudent && k is "Input.ProgramId" or "Input.SectionId" or "Input.YearLevel")).ToList()) ModelState.Remove(key);
+
         var number = (Input.SchoolNumber ?? "").Trim();
         if (IsStudent && number.Length == 0)
             ModelState.AddModelError("Input.SchoolNumber", "Enter your school number.");
@@ -112,7 +115,7 @@ public class ProfileModel(AppDbContext db, PasswordService passwords, ActivityLo
         if (!ModelState.IsValid)
         {
             TempData["toast_kind"] = "error";
-            TempData["toast"] = "Check the marked fields.";
+            TempData["toast"] = ModelState.Values.SelectMany(v => v.Errors).Select(e => e.ErrorMessage).FirstOrDefault(m => !string.IsNullOrEmpty(m)) ?? "Check the marked fields.";
             return Page();
         }
 
